@@ -6,21 +6,79 @@
     ['CurseForge', 'https://mediafilez.forgecdn.net/files/8037/481/' + file]
   ];
 
-  async function verified(url) {
+  const english=()=>document.documentElement.dataset.siteLang === 'en';
+  const modSize=1249099;
+  let verifiedMod;
+  async function checkMod(data) {
+    if (data.size!==modSize) throw Error('size');
+    const digest=await crypto.subtle.digest('SHA-256',await data.arrayBuffer());
+    if (Array.from(new Uint8Array(digest), b=>b.toString(16).padStart(2,'0')).join('')!==sha256) throw Error('checksum');
+    return verifiedMod=data;
+  }
+  async function verified(url,name,status) {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 20000);
+    let timer;
+    const reset=()=>{clearTimeout(timer);timer=setTimeout(()=>controller.abort(),16000);};
+    const label=document.createElement('span');
+    const bar=document.createElement('progress');
+    bar.max=modSize;
+    bar.style.cssText='display:block;width:100%;height:0.65rem;accent-color:#07868d;margin:0.45rem 0;';
+    bar.setAttribute('aria-label',english()?'Mod download':'模组下载进度');
+    status.replaceChildren(label,bar);
+    function update(n){
+      bar.value=n;
+      label.textContent=(english()?'1/2 · Dreams & Desires':'1/2 · 梦想与欲望')+' · '+name+' · '+Math.floor(100*n/modSize)+'%';
+    }
+    update(0);
+    reset();
     try {
       const res = await fetch(url, { signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
-      if (!res.ok || !res.url.startsWith('https:')) throw new Error('Network');
-      const bytes = await res.arrayBuffer();
-      if (bytes.byteLength !== 1249099) throw new Error('Size');
-      const digest = await crypto.subtle.digest('SHA-256', bytes);
-      const hex = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, '0')).join('');
-      if (hex !== sha256) throw new Error('Checksum');
-      return new Blob([bytes], { type: 'application/octet-stream' });
+      if (!res.ok || !res.body || !res.url.startsWith('https:')) throw Error('Network');
+      const reader=res.body.getReader(),parts=[];
+      let n=0;
+      while (true) {
+        const {done,value}=await reader.read();
+        if(done) break;
+        n+=value.length;
+        if(n>modSize) throw Error('size');
+        if(value.length){parts.push(value);reset();update(n);}
+      }
+      return await checkMod(new Blob(parts));
     } finally {
       clearTimeout(timer);
+      controller.abort();
     }
+  }
+
+  function offerLocal(status,link){
+    const info=document.createElement('span'),actions=document.createElement('span');
+    info.textContent=english()?'Automatic download failed. Download the original JAR below, then choose it here to continue. The file stays on your device.':'未能自动取得模组。请从下方任选一个来源下载原版 JAR，再选择文件继续。仅在本机校验，不会上传。';
+    actions.className='download-primary-actions';
+    for(const [name,url] of [...sources].reverse()){
+      const a=document.createElement('a');
+      a.href=url;a.className='action-link';a.rel='noreferrer';a.target='_blank';
+      a.textContent=name+' · JAR';
+      actions.append(a);
+    }
+    const pick=document.createElement('input'),button=document.createElement('button');
+    pick.type='file';pick.hidden=true;
+    button.className='action-link';button.type='button';
+    button.textContent=english()?'Choose downloaded JAR':'选择已下载的 JAR';
+    button.onclick=()=>pick.click();
+    pick.onchange=async()=>{
+      if(!pick.files.length || active) return;
+      const selected=pick.files[0];
+      pick.value='';
+      try {
+        await checkMod(new Blob([selected.size===modSize?await selected.arrayBuffer():'']));
+      } catch {
+        info.textContent=english()?'Wrong file. Choose the original '+file:'校验失败，请选择作者发布的 '+file;
+        return;
+      }
+      if(!active)link.click();
+    };
+    actions.append(pick,button);
+    status.replaceChildren(info,actions);
   }
 
 const packs = {
@@ -305,9 +363,123 @@ async function buildLocal(source, m, mod, tempfile) {
 
 let active = false;
 let previousSave;
+const blockSize = 8 * 1024 * 1024;
+class UntrustedPackage extends Error {}
+class LocalWriteError extends Error {}
 async function validateChunk(blob, expected) {
   const hash = new Uint8Array(await crypto.subtle.digest('SHA-256',blob));
-  if (Array.from(hash,x=>x.toString(16).padStart(2,'0')).join('') !== expected) throw Error('package checksum');
+  if (Array.from(hash,x=>x.toString(16).padStart(2,'0')).join('') !== expected) throw new UntrustedPackage('package checksum');
+}
+
+function transferProgress(status,total) {
+  const note = document.createElement('span');
+  const bar = document.createElement('progress');
+  const numbers = document.createElement('span');
+  // Announce changes in transfer state. Leave continuous measurements to
+  // the accessible progress control instead of reading them on every tick.
+  numbers.setAttribute('aria-live','off');
+  numbers.style.fontVariantNumeric = 'tabular-nums';
+  bar.style.cssText = 'display:block;width:100%;height:0.65rem;accent-color:#07868d;margin:0.45rem 0;';
+  bar.max = total;
+  status.replaceChildren(note,bar,numbers);
+  let updateAt = 0;
+  const mib = n => (n/1048576).toFixed(2);
+  return (received,retrying = false) => {
+    const now = performance.now();
+    if (!retrying && received && received < total && now < updateAt) return;
+    updateAt = now+250;
+    const en = document.documentElement.dataset.siteLang === 'en';
+    const message = retrying && !received
+      ? (en ? 'Retrying the ZIP download…' : '正在重试下载安装包…') : retrying
+      ? (en ? 'Retrying from the last verified block…' : '正在从上次校验通过的位置重试…')
+      : (en ? '2/2 · Downloading the ZIP. Keep this page open.' : '2/2 · 正在下载安装包，请保持本页打开。');
+    if (note.textContent !== message) note.textContent = message;
+    bar.setAttribute('aria-label',en ? 'ZIP download' : '安装包下载进度');
+    bar.value = received;
+    const pct = Math.floor(100*received/total);
+    numbers.textContent = pct+'% · '+mib(received)+' / '+mib(total)+' MiB';
+  };
+}
+
+// Resume within this preparation, keeping only complete, signed-off chunks in
+// the open OPFS writer. A new source must pass exactly the same hashes.
+async function downloadPack(m, writer, original, mirror, progress, peer) {
+  const routes = [original];
+  if (peer) routes[peer.first?'unshift':'push'](peer.url);
+  if (mirror && mirror !== original && /^https:\/\//i.test(mirror)) routes.unshift(mirror);
+  const block = new Uint8Array(blockSize);
+  let saved = 0;
+  let failures = 0;
+  let badOriginal = false;
+  for (let attempt = 0; routes.length && failures < 4 && attempt < 12; attempt++) {
+    const url = routes.shift();
+    const offset = saved;
+    const controller = new AbortController();
+    let deadline;
+    const reset = () => {
+      clearTimeout(deadline);
+      deadline = setTimeout(() => controller.abort(), 60000);
+    };
+    try {
+      progress(saved, attempt > 0);
+      if (attempt) await new Promise(resolve => setTimeout(resolve, 500 * (1 + failures)));
+      reset();
+      const res = peer && url===peer.url ? await peer.request(offset,controller.signal) : await fetch(url, {
+        signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer',
+        headers: offset ? {Range: 'bytes='+offset+'-'} : {}
+      });
+      if (!res.ok || !res.body) throw Error('network');
+      if (res.status !== 200 && res.status !== 206) throw new UntrustedPackage('response');
+      // A server may ignore Range. Recheck its prefix without appending it.
+      let pos = res.status === 206 ? offset : 0;
+      const range = res.headers.get('Content-Range');
+      if (res.status === 206 && range !== 'bytes '+pos+'-'+(m.length-1)+'/'+m.length) {
+        throw new UntrustedPackage('wrong range');
+      }
+      const length = res.headers.get('Content-Length');
+      if (length !== null && Number(length) !== m.length-pos) throw new UntrustedPackage('wrong length');
+      const reader = res.body.getReader();
+      let used = 0;
+      while (pos < m.length) {
+        const {value,done} = await reader.read();
+        if (done) throw Error('interrupted');
+        if (!value.length) continue;
+        reset(); // A slow link can take much longer than a minute per 8 MiB.
+        if (pos+value.length > m.length) throw new UntrustedPackage('overflow');
+        for (let start = 0; start < value.length;) {
+          const count = Math.min(block.length-used, value.length-start);
+          block.set(value.subarray(start,start+count),used);
+          used += count;
+          start += count;
+          pos += count;
+          if (used === block.length || pos === m.length) {
+            const part = block.subarray(0,used);
+            await validateChunk(part,m.chunks[(pos-used)/blockSize]);
+            if (pos > saved) {
+              try { await writer.write(part); } catch { throw new LocalWriteError(); }
+              saved = pos;
+            }
+            used = 0;
+          }
+        }
+        progress(Math.max(saved,pos));
+      }
+      return;
+    } catch (err) {
+      if (err instanceof LocalWriteError) throw err;
+      if (err instanceof UntrustedPackage) {
+        if (url === original) badOriginal = true;
+      } else {
+        routes.push(url);
+      }
+      failures = saved > offset ? 0 : failures+1;
+    } finally {
+      clearTimeout(deadline);
+      controller.abort();
+    }
+  }
+  if (badOriginal) throw new UntrustedPackage('original rejected');
+  throw Error('download retries exhausted');
 }
 
 document.addEventListener('click', async event => {
@@ -328,7 +500,6 @@ document.addEventListener('click', async event => {
   if (previousSave) previousSave();
   link.setAttribute('aria-busy','true');
   const say = (zh,en) => {status.textContent = document.documentElement.dataset.siteLang === 'en' ? en : zh;};
-  const controller = new AbortController();
   const cleanup=[];
   let writer;
   let directory;
@@ -339,10 +510,9 @@ document.addEventListener('click', async event => {
     cleanup.push(name);
     return handle;
   };
-  let deadline;
-  const reset = () => { clearTimeout(deadline); deadline=setTimeout(()=>controller.abort(),60000); };
   let base;
   let saved;
+  let route;
   try {
     directory=await (await navigator.storage.getDirectory()).getDirectoryHandle('motiquies-rc2',{create:true});
     for await (const name of directory.keys()) {
@@ -351,48 +521,21 @@ document.addEventListener('click', async event => {
     }
     const free=await navigator.storage.estimate();
     if (free.quota-free.usage < m.length+(m===packs.portable?packs.standard.length:0)+50000000) throw Error('local space');
+    let mod=verifiedMod;
+    if (!mod) for (const [name,url] of sources) {
+      try { mod=await verified(url,name,status); break; } catch { continue; }
+    }
+    if (!mod) {offerLocal(status,link);return;}
+    if(window.openRc2Route){
+      say('模组校验通过，正在比较两条官网下载线路…','Mod verified. Comparing website routes…');
+      route=await window.openRc2Route(m.name).catch(()=>null);
+    }
     const temp=await tempfile('base');
     writer=await temp.createWritable();
-    let mod;
-    for (const [name,url] of sources) {
-      say('正在从 '+name+' 获取梦想与欲望，失败会自动换源。','Fetching Dreams & Desires from '+name+'. Retries automatically.');
-      try { mod=await verified(url); break; } catch { continue; }
-    }
-    if (!mod) throw Error('no upstream available');
-    reset();
-    const res = await fetch(raw.href,{signal:controller.signal});
-    if (!res.ok || !res.body) throw Error('base');
-    let done=0, index=0, used=0;
-    const reader=res.body.getReader();
-
-    let block=new Uint8Array(8388608);
-    // Never materialise a whole client in one JS ArrayBuffer on a phone.
-    while (true) {
-      const {value,done:ended}=await reader.read();
-      if (ended) break;
-      if (done+value.length>m.length) throw Error('length');
-      for (let start=0; start<value.length;) {
-        const count=Math.min(block.length-used,value.length-start);
-        block.set(value.subarray(start,start+count),used);
-        start+=count;
-        used+=count;
-        done+=count;
-        if (used===block.length || done===m.length) {
-          const part=block.subarray(0,used);
-          await validateChunk(part,m.chunks[index++]);
-          await writer.write(part);
-          used=0;
-          reset();
-          const pct=Math.floor(100*done/m.length);
-          say('正在准备安装包 '+pct+'%，请保持本页打开。','Preparing download '+pct+'%. Keep this page open.');
-        }
-      }
-    }
-    if (done!==m.length || index!==m.chunks.length) throw Error('incomplete');
+    await downloadPack(m,writer,raw.href,link.dataset.packMirror,transferProgress(status,m.length),route);
     await writer.close();
     writer=null;
     base=await temp.getFile();
-    clearTimeout(deadline);
     say('正在本机校验和整理文件…','Verifying files on your device…');
     const local=await buildLocal(base,m,mod,tempfile);
     saved=URL.createObjectURL(local);
@@ -411,11 +554,14 @@ document.addEventListener('click', async event => {
 
     if (writer) await writer.abort().catch(()=>{});
     dispose();
-    controller.abort();
+    if (err instanceof UntrustedPackage) {
+      say('原包校验失败，已停止下载。请刷新页面后重试。','Original ZIP verification failed. Reload this page and retry.');
+      return;
+    }
     say('自动准备未完成，已改用官网原包。启动器会继续获取模组。','Falling back to the original ZIP. Your launcher will fetch the mod.');
     raw.click();
   } finally {
-    clearTimeout(deadline);
+    if(route)route.close();
     link.removeAttribute('aria-busy');
     active=false;
   }
