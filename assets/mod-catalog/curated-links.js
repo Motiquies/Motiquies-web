@@ -11,20 +11,20 @@
     zstdnet: 'https://github.com/YU322142/zstdnet-frame-compat',
     barched: `${base}projects/ports/barched`,
     backport: `${base}projects/ports/content-backport-cat-serializer-fix`,
-    cctweaked_startup_guard: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/server-guards',
+    cctweaked_startup_guard: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/server-guards/cctweaked-startup-shutdown-guard',
     colorizer: 'https://github.com/YU322142/Chest-Colorizer-NeoForge',
     create_nerfad: `${base}projects/ports/create-nerfad-1.21.1-neoforge`,
-    create_carriage_orientation_guard: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/server-guards',
-    create_chute_unload_guard: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/server-guards',
+    create_carriage_orientation_guard: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/server-guards/create-carriage-orientation-guard',
+    create_chute_unload_guard: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/server-guards/create-chute-unload-guard',
     create_dynamic_blocking: 'https://github.com/YU322142/Create-Dynamic-Blocking',
     create_saveddata_probe: 'https://github.com/YU322142/Create-SavedData-Probe',
-    deferred_content_protection: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/server-guards',
-    happyghast_equivalence: `${base}outputs/projects/happy-ghast-1.21.1-equivalence`,
+    deferred_content_protection: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/server-guards/deferred-content-protection',
+    happyghast_equivalence: `${base}projects/ports/happy-ghast-1.21.1-equivalence`,
     hardcore_revival_death_fix: 'https://github.com/YU322142/Hardcore-Revival-Death-Message-Fix',
-    heightmap_384_to_544_compat: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/server-guards',
+    heightmap_384_to_544_compat: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/server-guards/heightmap-384-to-544-compat',
     hotbath: `${base}projects/ports/hotbath-trigger-registry-fix`,
     kaleidoscope_cookery: `${base}projects/ports/kaleidoscope-cookery-1.21.1-neoforge`,
-    kaleidoscope_cookery_scarecrow_compat: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/server-guards',
+    kaleidoscope_cookery_scarecrow_compat: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/server-guards/kaleidoscope-cookery-scarecrow-compat',
     kaleidoscope_end: `${base}projects/ports/kaleidoscope-end-1.21.1-equivalence`,
     kaleidoscope_nether_equivalence: 'https://github.com/YU322142/Kaleidoscope-Nether-Backport',
     kaleidoscope_tavern: `${base}projects/ports/kaleidoscope-tavern-1.21.1`,
@@ -35,11 +35,30 @@
     recipe_set_diagnostic: 'https://github.com/YU322142/Recipe-Set-Diagnostic',
     mr_potted_farms: 'https://github.com/YU322142/Potted-Farms-1.21.1-Equivalence',
     respawn_pitch_compat: `${base}projects/ports/respawn-pitch-compat`,
-    waypoint_fire_equivalence: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/server-guards',
+    waypoint_fire_equivalence: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/server-guards/waypoint-fire-equivalence',
     worldedit: 'https://github.com/YU322142/WorldEdit-Direction-Property-Fix',
     xiyuslogin: 'https://github.com/YU322142/XiyusLogin-Auto-Session-OTA',
     yuushya: 'https://github.com/YU322142/Yuushya-2.3.0-Patchouli-Safety'
   };
+
+  // Links follow RC3 file hashes, with upstream credits retained separately.
+  Object.assign(links, {
+    motiquies_android_client_compat: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/rc3/android-compat',
+    moti_fluid_cardboard_compat: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/rc3/fluid-cardboard',
+    motiquies_tab_count: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/rc3/gd656-online-roster',
+    motiquies_punchy_tacz_lookup: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/rc3/lookup-cache',
+    motiquies_map_facing: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/rc3/map-facing',
+    motiquies_menus: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/rc3/menus',
+    motiquies_mobile_lite: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/rc3/mobile-lite',
+    motiquies_wilderness: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/rc3/motiquies-wilderness',
+    immersive_paintings: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/rc3/painting-key',
+    motiquies_phantom_fluid_compat: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/rc3/phantom-fluid',
+    motiquies_pottery_compat: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/rc3/pottery',
+    motiquies_railways_atlas: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/rc3/railways-atlas-compat',
+    motiquies_updater: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/rc3/updater',
+    motiquies_wilderness_jei: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/rc3/wilderness-dynamic-jei',
+    motiquies_sable_portal_compat: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/rc3/wilderness-sable-portal-compat'
+  });
 
   const upstreamLinks = {
     backport: 'https://modrinth.com/mod/content-backport',
@@ -64,10 +83,19 @@
   };
 
   const maintenanceLabels = {
+    immersive_paintings: ['F7 翻译改动', 'F7 translation changes'],
     yuushya: ['Patchouli 补丁', 'Patchouli patch']
   };
 
   const descriptions = {
+    immersive_paintings: {
+      zh: '上传图片时可保留原色。对准画框按 F7 请求 MineAstr 翻译，再按一次取消。',
+      en: 'Upload full-colour pictures. Look at a painting and press F7 for a MineAstr translation. Press again to cancel.'
+    },
+    motiquies_mobile_lite: {
+      zh: '普通轻量最多 5 区块。流畅优先最多 4 区块，关闭光影和 DH，保留地图同步。可在选项里恢复设置。',
+      en: 'Lite mode caps view distance at 5 chunks. Smooth mode caps it at 4, disables shaders and DH, and keeps map sync. Restore settings in Options.'
+    },
     barched: {
       zh: '添加 Parched、骆驼尸壳与长矛等内容。',
       en: 'Adds Parched, camel husks and spears.'
@@ -92,7 +120,12 @@
 
   for (const item of catalog) {
     const link = links[item.id];
-    if (link) item.website = link;
+    if (link) {
+      item.website = link;
+      if (link.includes('/Motiquies-OpenSource/tree/main/modules/rc3/')) {
+        item.websiteKind = item.id === 'motiquies_android_client_compat' ? 'partial-source' : 'maintained-source';
+      }
+    }
     const upstream = upstreamLinks[item.id];
     if (upstream && upstream !== item.website) item.upstreamWebsite = upstream;
     const label = maintenanceLabels[item.id];

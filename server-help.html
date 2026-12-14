@@ -346,6 +346,14 @@
                 <p class="article-wide"><span class="text-zh">展开错误详情，保留首个失败文件名或网址、完整错误、启动器版本和发生时间。核对失败的是 Minecraft 文件、NeoForge、模组文件还是启动器公告。如果只有启动器公告报错，先查看安装任务是否还在进行。等安装任务完成并生成版本 JSON，再启动游戏。</span><span class="text-en" lang="en">Expand the error details and keep the first failed filename or URL, full error, launcher version and time. Check whether it was a Minecraft, NeoForge, mod file or launcher notice request. If only the notice failed, check whether the installation is still running. Let it complete and wait for the version JSON before launching.</span></p>
               </div>
             </details>
+            <details class="guide-disclosure" id="rc3-update">
+              <summary><span class="text-zh">RC2 怎样升级？能否关闭自动更新？</span><span class="text-en" lang="en">How do I upgrade from RC2 or turn off auto-update?</span></summary>
+              <div class="guide-disclosure-body">
+                <p class="article-wide"><span class="text-zh">RC2 只有版本提醒。首次升级请另装 RC3，保留原目录。从新实例的标题页进入「选项 → Motiquies 数据迁移」，预览后导入。核对个人设置和存档后再整理旧实例。</span><span class="text-en" lang="en">RC2 only shows update notices. Install RC3 separately and keep the original folder. From the new title screen, open Options → Motiquies Data Migration and review the preview. Check your settings and saves before retiring the old instance.</span></p>
+                <p class="article-wide"><span class="text-zh">RC3 默认开启自动更新。要暂停，请在标题页进入「选项」，点击「自动更新」切换到「关」。已下载的更新会保留，重新开启后再处理。仍可手动查看官网。</span><span class="text-en" lang="en">RC3 enables auto-update by default. From the title screen, open Options and set Auto-update to Off. Downloaded updates stay on disk until you turn it back on. You can still check the website manually.</span></p>
+                <p class="article-wide"><span class="text-zh">如果尝试增量安装到 RC3，旧版确认逻辑可能因缺少已撤下的标识牌组件而回退。请使用完整包另装，无需寻找该模组。直接安装 RC3 不受影响。遇到反复回退时，保留旧实例和当次日志，暂停自动更新后再反馈。</span><span class="text-en" lang="en">An incremental install targeting RC3 can roll back because the old check still expects a retired sign component. Install the full package separately. A full RC3 installation is unaffected. If rollbacks repeat, keep the old instance and logs, pause auto-update and report the issue.</span></p>
+              </div>
+            </details>
             <details class="guide-disclosure" id="local-install">
               <summary><span class="text-zh">能用本地文件安装整合包吗？</span><span class="text-en" lang="en">Can I install the pack from local files?</span></summary>
               <div class="guide-disclosure-body">
@@ -389,6 +397,13 @@
             <h2 class="content-title" id="android-title"><span class="text-zh">安卓启动与性能</span><span class="text-en" lang="en">Android launch and performance</span></h2>
           </div>
           <div class="guide-disclosures">
+            <details class="guide-disclosure" id="android-smooth">
+              <summary><span class="text-zh">轻量和流畅优先怎么选？为什么远景关闭了？</span><span class="text-en" lang="en">Should I choose Lite or Smooth? Why is DH off?</span></summary>
+              <div class="guide-disclosure-body">
+                <p class="article-wide"><span class="text-zh">从游戏标题页进入「选项 → 轻量模式」。想保留远景就用普通轻量。仍然卡顿时，可选「流畅优先 → 启用流畅」。两种模式都将帧率上限设为最多 40 帧，实际帧率取决于设备和场景。</span><span class="text-en" lang="en">Open Options → Lite mode from the title screen. Choose Lite to keep distant terrain or Smooth mode → Apply Smooth for lower load. Both limit FPS to 40 or less. Actual performance depends on your device and scene.</span></p>
+                <p class="article-wide"><span class="text-zh">流畅优先会暂停 DH，保留地图同步。要切换方案，请先在同一页面点「恢复原设置」，再选择另一种模式。电脑端不会自动套用这些预设。</span><span class="text-en" lang="en">Smooth mode pauses DH while retaining map sync. Select Restore settings on the same screen before switching presets. These presets do not apply automatically on desktop.</span></p>
+              </div>
+            </details>
             <details class="guide-disclosure" id="android-sfpew-setting">
               <summary><span class="text-zh">找不到渲染器或 SFPEW 开关</span><span class="text-en" lang="en">The renderer or SFPEW switch is missing</span></summary>
               <div class="guide-disclosure-body">
