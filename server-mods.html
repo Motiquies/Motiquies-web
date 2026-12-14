@@ -7,7 +7,7 @@
   <meta name="description" content="动静交映 Motiquies 模组与玩法：NeoForge 1.21.1 的工业、交通、冒险、生活、探索与客户端组件。">
   <title>动静交映 · 模组与玩法</title>
   <link rel="stylesheet" href="assets/site-tokens.css?v=20261201e">
-  <link rel="stylesheet" href="assets/pages/mods.css?v=20261201e">
+  <link rel="stylesheet" href="assets/pages/mods.css?v=20261214h">
   <link rel="stylesheet" href="assets/content-system.css?v=20261201e">
   <link rel="stylesheet" href="assets/site-shell.css?v=20261201d">
   <link rel="stylesheet" href="assets/site-unified.css?v=20261201e">
@@ -95,6 +95,7 @@
             <p><span class="text-zh">Mechanomania 让安山机械在切石机上直接做成磨石、冲压机或齿轮。做大以后，可以用钻机从铁矿脉取得粗铁。把冷却液送到金矿钻机，再把矿料运回工坊。机械动力也能把金合欢原木锯成木拱，或加热搅拌出黑色瓦片，为下一座建筑备料。</span><span class="text-en" lang="en">Mechanomania lets a stonecutter turn an andesite machine into a millstone, a press or a cogwheel. Later, drills can bring up raw iron from a vein. Run a coolant supply line to the gold drill and bring the ore back to the workshop. Create can also saw acacia logs into brackets or mix black roof tiles with heat, ready for your next build.</span></p>
             <p><span class="text-zh">如果铁锭都堆在压机前，可以用 Create: Speed+ 的高速齿轮和高速轴只给这一段提速。接好支线后，先看看动力余量和出料端能不能跟上。<a href="server-help.html?article=gameplay-recipes#gameplay-recipes-speedplus">查看高速传动与高压灌注</a>。</span><span class="text-en" lang="en">If ingots pile up at the press, use Create: Speed+ high-speed gears and shafts to speed up that branch. Check your stress capacity and whether the output can keep up. <a href="server-help.html?article=gameplay-recipes#gameplay-recipes-speedplus">See high-speed gearing and high-pressure spouting</a>.</span></p>
             <p><span class="text-zh">「梦想与欲望」增加了工业风扇、液压机和斯特林引擎。产线多起来后，可以用 Factory Controller 集中查看各处的工厂仪表。</span><span class="text-en" lang="en">Dreams &amp; Desires adds industrial fans, hydraulic presses and Stirling engines. As your factory grows, use Factory Controller to view its gauges together.</span></p>
+            <p><span class="text-zh">仓库扩到 32,767 个槽位以上，汤姆存储仍能统计容量。大型网络会分批扫描，同一份库存只统计一次。终端和 JEI 分开接收搜索输入，查配方时可以保留仓库筛选。</span><span class="text-en" lang="en">Tom’s Storage tracks capacity beyond 32,767 slots. Large networks scan in batches and count each inventory once. The terminal and JEI accept separate searches so you can keep your storage filter while looking up recipes.</span></p>
           </div>
           <div class="mod-grid">
             <article class="mod-card" data-mod-ids="create">
@@ -126,6 +127,27 @@
               <a class="mod-card-link" href="https://modrinth.com/mod/cc-tweaked" target="_blank" rel="noreferrer">项目主页 / Project <span aria-hidden="true">↗</span></a>
             </article>
           </div>
+          <details class="project-disclosure pc-comparison" id="desktop-rc3">
+            <summary><span class="text-zh">工业区实测 · 电脑 RC2 与 RC3</span><span class="text-en" lang="en">Industrial district on desktop · RC2 vs RC3</span></summary>
+            <div class="project-disclosure-content">
+              <p><span class="text-zh">刚进车间时，两版都出现明显掉帧。开启光影后的车间转动镜头，RC3 平均帧率从 51.2 增至 55.9，低帧却从 6.2 降到 6.1。只看平均值会漏掉短时卡顿。</span><span class="text-en" lang="en">Both versions stuttered when entering the shop. With shaders on, panning inside averaged 55.9 FPS in RC3 against 51.2 in RC2. The 1% low slipped from 6.2 to 6.1 FPS. Averages alone miss those stalls.</span></p>
+              <table><caption><span class="text-zh">上行为平均帧率，下行为 1% 低帧，单位为 FPS。</span><span class="text-en" lang="en">Average FPS above, 1% low FPS below.</span></caption><thead><tr><th scope="col"><span class="text-zh">夜间场景</span><span class="text-en" lang="en">Night scene</span></th><th scope="col">RC2</th><th scope="col">RC3</th></tr></thead>
+              <tbody><tr><th scope="row"><span class="text-zh">室外 · 静止</span><span class="text-en" lang="en">Exterior · Still</span></th><td>51.3<small>5.4</small></td><td>55.3<small>6.5</small></td></tr>
+<tr><th scope="row"><span class="text-zh">室外 · 转动</span><span class="text-en" lang="en">Exterior · Pan</span></th><td>48.3<small>4.3</small></td><td>45.5<small>5.7</small></td></tr>
+<tr><th scope="row"><span class="text-zh">初到车间 · 静止</span><span class="text-en" lang="en">Entering the shop · Still</span></th><td>16.5<small>3.6</small></td><td>14.9<small>2.7</small></td></tr>
+<tr><th scope="row"><span class="text-zh">初到车间 · 转动</span><span class="text-en" lang="en">Entering the shop · Pan</span></th><td>27.0<small>3.5</small></td><td>26.6<small>3.6</small></td></tr>
+<tr><th scope="row"><span class="text-zh">车间 · 垂直同步 · 静止</span><span class="text-en" lang="en">Shop · VSync · Still</span></th><td>53.3<small>5.0</small></td><td>56.0<small>5.9</small></td></tr>
+<tr><th scope="row"><span class="text-zh">车间 · 垂直同步 · 转动</span><span class="text-en" lang="en">Shop · VSync · Pan</span></th><td>53.8<small>6.0</small></td><td>52.3<small>4.7</small></td></tr>
+<tr><th scope="row"><span class="text-zh">车间 · 光影 · 静止</span><span class="text-en" lang="en">Shop · Shaders · Still</span></th><td>52.6<small>5.7</small></td><td>53.4<small>6.5</small></td></tr>
+<tr><th scope="row"><span class="text-zh">车间 · 光影 · 转动</span><span class="text-en" lang="en">Shop · Shaders · Pan</span></th><td>51.2<small>6.2</small></td><td>55.9<small>6.1</small></td></tr>
+<tr><th scope="row"><span class="text-zh">室外 · 光影 · 静止</span><span class="text-en" lang="en">Exterior · Shaders · Still</span></th><td>47.7<small>6.2</small></td><td>49.8<small>6.3</small></td></tr>
+<tr><th scope="row"><span class="text-zh">室外 · 光影 · 转动</span><span class="text-en" lang="en">Exterior · Shaders · Pan</span></th><td>46.1<small>6.2</small></td><td>49.4<small>6.0</small></td></tr>
+</tbody></table>
+              <p><span class="text-zh">2026 年 12 月 14 日，Radeon 890M，1280 × 720，视距 8 区块。电脑同时运行本地隔离服。两版使用同一份世界备份，各跑一轮，每个镜头采样 12 秒。光影为 Nostalgia 5.1，未标注时关闭光影和垂直同步。</span><span class="text-en" lang="en">December 14, 2026. Radeon 890M at 1280 × 720, 8 chunks. The same PC hosted a local server. One run per version using copies of the same world, 12 seconds per shot. Nostalgia 5.1 and VSync were off unless marked.</span></p>
+              <p><span class="text-zh">低帧按最慢 1% 的平均帧耗时换算。两版都有远景下载和地图转换延期，后台负载随时间变化。这组数据无法单独证明版本或某个画质开关带来的提升。</span><span class="text-en" lang="en">The 1% low uses the average time of the slowest 1% of frames. Both runs had DH downloads, deferred map conversions and changing background load. These measurements cannot isolate a version or graphics setting as the cause.</span></p>
+              <div class="release-actions"><a class="action-link" href="https://github.com/YU322142/Motiquies-OpenSource/blob/main/rebuild/rc3/desktop.md" target="_blank" rel="noreferrer"><span class="text-zh">查看帧时间与方法</span><span class="text-en" lang="en">Frame times and method</span></a><a class="action-link" href="server-help.html?article=common-questions#android-smooth"><span class="text-zh">安卓轻量模式</span><span class="text-en" lang="en">Android Lite mode</span></a></div>
+            </div>
+          </details>
           <details class="project-disclosure">
             <summary><span class="text-zh">这一类的联动与兼容</span><span class="text-en" lang="en">Integrations and compatibility</span></summary>
             <div class="adaptation-list">
@@ -206,7 +228,7 @@
           <div class="gameplay-copy">
             <h3><span class="text-zh">建筑：从建材到街区</span><span class="text-en" lang="en">Building: From materials to neighbourhoods</span></h3>
             <p><span class="text-zh">想盖站厅、街道或店面，可以从 Dawn of Time、迷上城建和方块小镇挑建材。迷上城建的苍白橡木部件也能用来搭街景。你可以在工坊批量备料，也可以先从一盏街灯或一个店面开始。</span><span class="text-en" lang="en">For a station hall, street or shopfront, choose blocks from Dawn of Time, Mishang Urban Construction and Yuushya. Mishang’s pale oak pieces can help shape a streetscape. Batch-produce materials in a workshop or start with a single streetlight or shopfront.</span></p>
-            <p><span class="text-zh">移植进来的羊毛和混凝土楼梯、台阶可以搭出连续的色块。屋里可以摆坐垫、稻草床和带不同陶纹的陶罐。沉浸画框也可以用「保留原色」展示照片。</span><span class="text-en" lang="en">Backported wool and concrete stairs and slabs let you carry a colour across a build. Furnish interiors with cushions, straw beds and differently patterned pots. Immersive Paintings can display photos with their original colours.</span></p>
+            <p><span class="text-zh">用 26.3 回移的羊毛楼梯给看台铺色，或用混凝土台阶把门廊和街道接起来。屋里可以摆坐垫、稻草床和带不同陶纹的陶罐。还可以用<a href="https://sign.motiquies.yuchan.moe/">网页编辑器</a>制作门牌，导出 PNG 后在沉浸画框里选择「保留原色」。</span><span class="text-en" lang="en">Colour a grandstand with wool stairs or connect a porch to the street with concrete slabs backported from 26.3. Decorate with cushions, straw beds and patterned pots. Design a door plate in the <a href="https://sign.motiquies.yuchan.moe/">web editor</a>, export a PNG and keep its original colours in Immersive Paintings.</span></p>
           </div>
           <div class="mod-grid">
             <article class="mod-card" data-mod-ids="dawnoftimebuilder">
@@ -248,6 +270,7 @@
             <h3><span class="text-zh">探索：沿着地图往外走</span><span class="text-en" lang="en">Exploration: Follow the map beyond town</span></h3>
             <p><span class="text-zh">用 Xaero 大地图查看已绘出的地表和洞穴图层，沿路给下次要去的地方留个路标。用 DH 看更远的地形，也能为计划铺设的铁路挑个走向。想开始下一条产线，可以去找新的矿脉，或到末地城探一趟，带回分支需要的材料。</span><span class="text-en" lang="en">Use Xaero’s World Map to browse mapped surface and cave layers and mark places to revisit. See farther with DH, or use the wider view to plan a railway route. Scout another ore vein or visit an End City to find materials for your next production line.</span></p>
             <p><span class="text-zh">本服的 Motiquies Wilderness 把 26.3 的部分地形和探索玩法带回了 1.21.1。向新地区走，可以遇到三色杨树和随群系变化的废弃营地。找到营地后翻找补给，箱子有机会开出探索地图。</span><span class="text-en" lang="en">Motiquies Wilderness brings selected 26.3 terrain and exploration features to 1.21.1. In newly explored terrain, look for three kinds of poplar and abandoned camps that vary by biome. Search a camp for supplies and you may find an explorer map.</span></p>
+            <p><span class="text-zh">开箱后可以把探索地图先收进背包，服务器会在后台找营地。多人同时开箱时，相同区域和目标的查找可以共用，地图仍各有自己的编号。换线路后也能继续用已下载的 Xaero 地图。</span><span class="text-en" lang="en">You can put a new explorer map in your inventory while the server locates the camp. Nearby players looking for the same target can share a search while keeping separate maps. Downloaded Xaero maps also carry across connection routes.</span></p>
             <p><a href="help/distant-horizons.html"><span class="text-zh">查看地图与远景设置</span><span class="text-en" lang="en">Set up maps and distant terrain</span></a></p>
           </div>
           <div class="mod-grid">
@@ -373,7 +396,7 @@
         <section class="gameplay-story gameplay-story-text gameplay-area" id="social">
           <div class="gameplay-copy">
             <h3><span class="text-zh">社交：把街区过成日常</span><span class="text-en" lang="en">Social: Spend time together</span></h3>
-            <p><span class="text-zh">用 MineAstr 把游戏聊天接到社区，按玩家语言翻译，也可以把游戏里拍的照片分享出来。可以在街区开餐厅、做料理，或在战绩页看在线玩家和分数。</span><span class="text-en" lang="en">Connect game chat to the community with MineAstr, translate messages into each player’s language and share in-game photos. Open a restaurant, cook together or see online players and scores on the scoreboard.</span></p>
+            <p><span class="text-zh">MineAstr 把 QQ、Discord 和游戏聊天连起来，图片能直接出现在聊天框里。文字可以按玩家语言翻译，看不懂墙上的画框时，对准它按 F7 请求译文。可以在街区开餐厅、做料理，或在战绩页看在线玩家和分数。</span><span class="text-en" lang="en">MineAstr connects QQ, Discord and game chat with inline images and message translation in your language. Look at a picture in a frame and press F7 to request a translation. Open a restaurant, cook together or see online players and scores on the scoreboard.</span></p>
           </div>
           <div class="mod-grid">
             <article class="project-feature mineastr-feature" id="mineastr" data-mod-ids="mineastr">
@@ -488,7 +511,7 @@
           <p class="catalog-empty" id="mod-catalog-empty"><span class="lang-zh">没有匹配的模组。</span><span class="lang-en" lang="en">No matching mods.</span></p>
           <noscript><p class="catalog-empty is-visible">完整目录需要启用 JavaScript / JavaScript is required for the complete catalog.</p></noscript>
         </section>
-        <div class="hero-actions"><a class="action-link" href="https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/rc3" target="_blank" rel="noreferrer"><span class="text-zh">RC3 组件与服务端补丁</span><span class="text-en" lang="en">RC3 components and server patches</span></a><a class="action-link" href="https://github.com/YU322142/Motiquies-OpenSource" target="_blank" rel="noreferrer"><span class="text-zh">统一公开源码目录</span><span class="text-en" lang="en">Unified source directory</span></a><a class="action-link" href="https://github.com/YU322142/Motiquies-OpenSource/blob/main/docs/REPRODUCTION-GAPS.md" target="_blank" rel="noreferrer"><span class="text-zh">公开复现范围</span><span class="text-en" lang="en">Reproduction scope</span></a></div>
+        <div class="hero-actions"><a class="action-link" href="https://github.com/YU322142/Motiquies-OpenSource/tree/main/rebuild/rc3" target="_blank" rel="noreferrer"><span class="text-zh">从 RC2 重建 RC3</span><span class="text-en" lang="en">Rebuild RC3 from RC2</span></a><a class="action-link" href="https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/rc3" target="_blank" rel="noreferrer"><span class="text-zh">组件与服务端补丁</span><span class="text-en" lang="en">RC3 components and server patches</span></a><a class="action-link" href="https://github.com/YU322142/Motiquies-OpenSource" target="_blank" rel="noreferrer"><span class="text-zh">统一公开源码目录</span><span class="text-en" lang="en">Unified source directory</span></a><a class="action-link" href="https://github.com/YU322142/Motiquies-OpenSource/blob/main/docs/REPRODUCTION-GAPS.md" target="_blank" rel="noreferrer"><span class="text-zh">公开复现范围</span><span class="text-en" lang="en">Reproduction scope</span></a></div>
 
 
         <div class="mods-footer-cta">
@@ -509,6 +532,11 @@
   <script>
     (() => {
       const root = document.documentElement;
+      const showComparison = () => {
+        if (location.hash === '#desktop-rc3') document.getElementById('desktop-rc3').open = true;
+      };
+      showComparison();
+      window.addEventListener('hashchange', showComparison);
       const catalog = Array.isArray(window.MOTIQUIES_MOD_CATALOG)
         ? window.MOTIQUIES_MOD_CATALOG
         : [];
