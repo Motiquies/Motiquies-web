@@ -83,8 +83,8 @@
 
 const packs = {
  "standard": {
-  "name": "Motiquies-3.4.0-RC2-CurseForge.zip",
-  "length": 737820183,
+  "name": "Motiquies-3.4.0-RC3-CurseForge.zip",
+  "length": 738575761,
   "chunks": [
    "2dfa181bd0331c01841f49798ed5f11b933b35e83ea8b930a01926f49ac04eaa",
    "02972fc1355e0f5d146f5894e727fd456d17324d936c22137878e5206e7de78c",
@@ -165,27 +165,28 @@ const packs = {
    "f0129827cc9b3c6969eb23a85f01a35b437908ef07163bdd335ed630659ee77f",
    "55f4fae5b27ba3dfcd7981a7f428ea85204d61888d953e78246f1d817baa6597",
    "e52f8d8d5dfc45803a855b8efdaadca0aaea8405fcb9908edda88bfaa293aa8f",
-   "dc2b9a7ada1b7e3fc7318718a2015ccb09ed898bf3124771fe436afbc1ffb9ee",
-   "3b8ce98e8fa23a0d652fc9edc48d6fd4aaa21f9e029c40628cbf3a2643007902",
-   "f060f2ee5e1c6cf80e155768fdeaca0e6a823d559265382006104f0f266b14ad",
-   "1c5da1f2b2ce4aa1be15e9d698a881f6ab976bb8add0928a8e76c2d11e9a3753",
-   "fb5f04105cfc7d74c125650e77724b57bf9a4446cdce93c54ed755e2d4c26548",
-   "2b1db568ffe2ce38e581cf473717c262b6eabbb75eec8116769c4d6260f535ae",
-   "75108112ff6f425f349b95f5d46ed65f9c141295457650d5d3a331e6f2f2921f",
-   "03e41bda82ed98ad69d8e117ac3b4d0b93193662d5c3ede3ebd1cc8423fa0c16",
-   "ad394e537f094082ef209f24d8572dca70995162864dfb277a29bc57467d71d7"
+   "167022853247ebe4f399976089bcb96bb3aa13fe71f2ea8fc83ecfb8f3fdd35e",
+   "3566ac003756e364f5a2c25a55e71fc7faecc8c2dcc6867c7244d1eb4e5fbf02",
+   "efb7cd90cde21754df437569dbc16aab780f50e1062327cfe0f8d3aa62233183",
+   "fc60f95b177cf4808e95cfba6c3a0fdbaaa35a4e2eab6f760192330fb67a1dad",
+   "f805a531e4eea1020c8b462796fdf0ad55a9d65d7aa8a0c70167facd0b6e055a",
+   "50b92b1ef41d469ff5b45ffc503eb5f5c881dbefd81ac1390a72b213ee8415da",
+   "bce5d68c9ad76079c6360123bfa0415fb13ccd59c44d66e484e11545a71c880c",
+   "0f6428561069e427da8c98e7d3caec1de947a6be5ece5a2ab4e3585d351ccdd5",
+   "0ce4f7be238541ca54dc5408c488983c35d05e33a3ff951a856a0ef91e414197",
+   "6095f8f6c557fbeaef6fa33042e24bc893ae87fb9b7e4d609dd2f55e95d84e8a"
   ],
-  "start": 664492539,
-  "raw": 664492582,
-  "end": 664492823,
-  "cd": 737204028,
+  "start": 735765037,
+  "raw": 735765080,
+  "end": 735765321,
+  "cd": 737959353,
   "entry": "manifest.json",
-  "manifest": "{\n  \"author\": \"Motiquies\",\n  \"files\": [],\n  \"manifestType\": \"minecraftModpack\",\n  \"manifestVersion\": 1,\n  \"minecraft\": {\n    \"modLoaders\": [\n      {\n        \"id\": \"neoforge-21.1.248\",\n        \"primary\": true\n      }\n    ],\n    \"version\": \"1.21.1\"\n  },\n  \"name\": \"Motiquies 3.4.0-RC2\",\n  \"overrides\": \"overrides\",\n  \"version\": \"3.4.0-RC2\"\n}",
+  "manifest": "{\n  \"author\": \"Motiquies\",\n  \"files\": [],\n  \"manifestType\": \"minecraftModpack\",\n  \"manifestVersion\": 1,\n  \"minecraft\": {\n    \"modLoaders\": [\n      {\n        \"id\": \"neoforge-21.1.248\",\n        \"primary\": true\n      }\n    ],\n    \"version\": \"1.21.1\"\n  },\n  \"name\": \"Motiquies 3.4.0-RC3\",\n  \"overrides\": \"overrides\",\n  \"version\": \"3.4.0-RC3\"\n}",
   "add": [
    [
     "manifest.json",
     339,
-    2666096115
+    1821510917
    ],
    [
     "overrides/mods/DnDesires-1.21.1-2.3a-BETA.jar",
@@ -193,111 +194,118 @@ const packs = {
     623692064
    ]
   ],
-  "hash": "de64d31217457b73c811afcd4a5a1bc7bf8a04cdb1fc5c805eb977372673dc80",
-  "outSize": 739069546
+  "hash": "f3aac5dec40b9f314b6ac512ecdd3447668cc3c5a27ee43d1808bc9a26562422",
+  "outSize": 739825124
  },
  "portable": {
-  "name": "Motiquies-3.4.0-RC2-PCL2-portable.zip",
-  "length": 695432554,
+  "name": "Motiquies-3.4.0-RC3-PCL2-portable.zip",
+  "length": 753844852,
   "chunks": [
    "31cb9de76444cf6909dfe90a07b7debd7cfb37ed60264ee66ae7ab66e1ef5af9",
-   "12db37d91f3ec5a3342b02ceebaeffdf7c024a8d8f20e22d28e187593b545544",
-   "1dbf42bb049289989beb31c5748ecca28af4d7b823f7892c862ee771782e89e7",
-   "8054dac3e8dbb64da200b7cd702193727f2ed714d84ae4a065289c280518a753",
-   "e0cb3fdce23186e1ef6b09f10d2fb5412ad6aaab755e28236a47e4c04215f895",
-   "f6a32d97ad309a4c51223591aec5feaed12492245444ac36a1d86cae581ab1f4",
-   "b2728ae45ee732d42b0c6e056b630671f9f7b9e79ac3b074f53e50b61b8e126b",
-   "c8787788598c7f8bc461fc6728dae24772aef88fdbdc08ac44ece05e3be78496",
-   "71303093fbb83cedd52db801130daa5a8b1b3d0e7e90fc4a471ecedb61e46710",
-   "c2f3f83e22999cd4924172a210df5347568015e513aec37e6e98b79e2a375250",
-   "123d983646a2a7055bacad5a6e2444060a353f885598e827c81196fa5345bc23",
-   "7c395f105055ff423f2a8934878c8a424a08e7b6729ea5f9c2d74ddd099b334e",
-   "d6f98e387b7eb64bc2264f6eaa53cc9abdd0f9e369a40222bd7ea27122b941d5",
-   "ba09411ee95de3a8ea22570ec6d0fb44c74a4b534431d768633d87f66a70e0b1",
-   "48878a1c2922376ee945653640c00e69e579e750261c0b6f0fe7caaeac149357",
-   "ba1c6cee6b3825b16064680b58881413426b472d51ee8ec7e2d1177f846d6228",
-   "997e3b016c60dfce37c17bf6d86803189aa9dd5a2dc1b8dd1e66bfde645c48b4",
-   "eadc9641a3d5cd0d2eb25974a7f689378f876c0aff454715179453d907e17ca6",
-   "d4adf31b76b838646af81fecf85271ffb1db5fb361db6a33efde3f1db06fc7e3",
-   "7f53ea7e0ae6aecb4057452c33d59fe1d276073f68a523ac7a8d1dc6ff2bd4cf",
-   "594c7abb7b1994dbcc8fbe2ee3e22a87f0f0075efbabff2e1e635fd9bf71e429",
-   "2090b5316c80dcaafa45a406441c9773c2b1efd2d1a4f86d81f08370f155985b",
-   "524dafef51b85533c86a2b75c00328b067f08cb097dcd8b869c3d8b1c887f946",
-   "556694fa633039e6b9412bb5f44dbc3c95bc12c782bdecc789f90ce5f72f5c3b",
-   "92eb804176e2a454c3e916faa11e9682faf3e140bfa3d1c00011770dceacbcfe",
-   "cd86285e74625d875c7d050576a228813ad0c1995a066993b19d05b2819af31e",
-   "6a3a56ccb743a02a91c0ac177ab5fb0e17810248ab1f0fe8c592de7ad26aaa97",
-   "68192db0941d0324f78ccb18be61f4416caad78bf2e9b6fe125114fd0bfc4e45",
-   "c4de28cede728ffca0ebdc61a8f60c94e501de70de5095eb50bde2ce53c32f86",
-   "03849e53cca213dd9bd441acef3553228961eb8221ac7e8ce7520461e3a4742a",
-   "7aed82c969d4f98daae06f9c5b4380194677daf1c8c7886345893b30cb0c686d",
-   "10083d9bd4d58eeed28090af5fab5b68d85b841c4e5376b5935f7c548f844529",
-   "2fc8f7e3519d40aaaecc368e8df20ac54c3ef4b415a9738984c8e1c4563fbb94",
-   "5b2b877621a53a96cdb9d1ddf1d53f353f97d4da1eb3fe4f6ff53dea85ab9441",
-   "3893c7372743654dd5d07fadbd4f0033d6aead20df42a26d01d2d3b3e182b890",
-   "03d92917d73cfae9bf12e3994f302d42f013a8eac54952cca0dfe0d1f0683f22",
-   "309ee5867489e4188828acae591973bff1d1f9505138304e19bc7f978352c4cc",
-   "f6ad2e43363029bbef902d8d214b29c57e2e0089c35a23c62e8c1d5a1d8df822",
-   "a45783b109ffe57393743e3a74ed7dd1a270e7bb96e1914d8c88d8f09f4b96e9",
-   "2527e06f9c9a92719d4f48e7eea47651d53e502898f7cdf7a2e203625caf098b",
-   "a0560c9b385b9112171853316f4adb0141f1624980a114128a30c2d98dcaff44",
-   "1f9fad911e82f12b99e0c5b0ae044b2c0f5e0dbbccdfaea4d206308e3f859313",
-   "534f736b2f9f7ff22a5515bcf2198221ba5af4c80ccd1afff7e4619b9cc166ce",
-   "2f3bbd123956facd9d24e6a6106360ac8cb054348ed9c019d2b8899f08bd69e7",
-   "b0554e7cfb4eeaa3785df7a23c6bfad9907e27a80b46876fbc8461b8fac42142",
-   "f2fd07f4ef410b71a0e0bd41288f1538385bb17b99881d9414ba9acdd3fae7b2",
-   "712ef995cc21d4d713f4dbb1bbded88fb9c84186d27a354ce2b46654ee7f9522",
-   "dcbe8f4b7a71c03fc4fcb3d9a4cb87dae02915fb06be4f86c3c75435ce57e838",
-   "52a85e72e29f9c596c359fc25e79b5384fe753a4dc6244918d7c7005b93851b5",
-   "31c5736f541ebcc67ce50bbad8004de06067be465b99a55b78239de45abccf46",
-   "5adbfa2f99785fa01a28232aaa1a134bec8288a137b74863c5fffaec112669e1",
-   "67d6b684a3376fedad7026e672080171a1426ddb3cc1756d52d6c59fc8766cf3",
-   "623b018051914b5af20fd24274dc0a20f955553ab408442fe6690ee0cd332203",
-   "352ad0bdc15c685483a95bb3c00932552519646d8fe9a58a0c98cc9a0f3f49f5",
-   "50eb27f8dd71672a9b36ca9059867be52afd1d67dd5623274e9a350d39021091",
-   "a0dfb4e46eaf0414ba3dbdf05455b3333c3fc7b252a6f784e657bd1b1efee989",
-   "909e2f897f32bb383cde1a6272fef0235b7a7df95b766671bcdfd1534c081f2d",
-   "fbc460d415c0f675b61db3fcada744d30cadd8efe1ef1cfc9ef5c3601fabe0a3",
-   "d1eab2db46428c585e10d84507cded33ef36fe2d86f605d23bd95c26d92abb2b",
-   "33f14a39708796b5759fed357a0b27b22e102ff08c4ca73897afacecdc0acda4",
-   "33788ff05b864be714a4f1ad4334ab183af454c84f93df0dd1a7fdeb3d53945e",
-   "9d726a93ee582ffaf77d17d1b6c499be1ed6b1ad253d22b417d6e7886b1da177",
-   "b7841a8c831afea6ef369e590df6fd97be5711da15d40188980743bd253add12",
-   "4a2d95c43d6a680b98337ca3c7346274763fa806fccb11594552a9d5a3883de3",
-   "fb3c25f5308610802f1aa969fe7a913e45a78c005df04bc65d739c30aa13c720",
-   "38302a855c33859bad65213748d35895e1d0da946f8ab0d2a572dbcaec628f25",
-   "73c40b620bdc0480dcf4eb706b2affd6bcde67eaa5881ea5c03355f3f0384814",
-   "c784a619633f6e3394cef4c4bde09265960042631a02faa3dafcf2f7f4f7bd64",
-   "93f0895eac0d73c566fc5de6fe4ccb30465940b454ac9f3c1c92aba2023f56e6",
-   "492e48974acbd42c20319be4414faba17b4d05d03547a8aab40495f927fffec0",
-   "25084185681e9832284164e40e44aa5f8f741fdba7608a94328e31ea9bff0d85",
-   "eab142735f5450c15ad82c2860b2e6b38da36e39f904b8315e4743ac9e90317f",
-   "5796d92441d01e22e28b6c5816a85dfacce51201025b78f5a5a01eda782a90c0",
-   "aab7be7cda21f7087144f36f53c5dfeac6faee0f7ea9a34a509050c5189f6e9c",
-   "362bc5f00c0536fdfeabef4a4dc067d4abff02468a5aea776ed8943a078aa4d7",
-   "ba12ff6677cf929d2ab3a8f02b4f8e4ad6374689db7b3c8e0018c25fbd1e118e",
-   "59b3b605bb159f4bfaf50ad757beb97eea5bb6f8df7dfe9b2617c9e00d41cfa1",
-   "9405f88269f8e2cd65595d4e4f1eb6e29aa17f5b0d1fe556a48ee86eb3c323c9",
-   "8965b7d9e5cbb55ba7b5575a592de2eafd18934473b8d1f2f3f877e8921cd692",
-   "9c1384146407762db07c0325875ba0caf7c028ada393e1b8f7f61de4380a06e5",
-   "a0cbd699d65ca6013f87c8d130c1a30c812d366e705a77952b03895bdb1fa58d",
-   "84e3c394292c5690fcacbfafe427a3d0944e9a581710d91da2464baa7e2481e4",
-   "19e93228649ada853bc579520cbcd31a6cf2e5259e299264418393b6e562eed2"
+   "8baddafba3408a62c4414beeba4ae4e45154c8e08ce82d247e695ffc6a907850",
+   "b730bece2938927c0c073dacdf1ed004fcf15c798637cf9bda422bdc613a4252",
+   "57c2be8a5224dfca59944c97a0fa270755aa1e2d28d772e711221f24007f70eb",
+   "12c62bf25cde3cb9fc43b2b97524740cefe1ab835ce754770a2dd082985d88db",
+   "ba23d98eccc2a92517a6b4feffe27eb8593376046448d0b8937bafa92d6e4220",
+   "37c29a1afd52d28f7b3bccfd81acb55eee2fce939b134bfc713eec6ed39f1274",
+   "70852616f7f456d0b9ac8e8f13d5df23cc82d2929ac7a816a929d865da77fb89",
+   "cad663dd2a78f547e7df97e111145156be3a76eae2e4c7537ea2716b50fa7b55",
+   "81eb20b8ae3bb3248adf45a4a57183663c5e48fb92977fae131d1e79fef0ec8f",
+   "f49eda2e61fd3e78d8fe55bd9bc5f56d1ff8d5f074a80a65f24183d8b15f6299",
+   "5f2e0da2f286ee4c9316f58f81e18c30637fd7f9ee494e96825b6139e1d561db",
+   "6d7f4d84282206366fabd104c5d81e5f59f4402bbf0353ed36b6be713fd7904e",
+   "f68f06f67f842f89bb3ad9e33ec51c3587011541fa9499fbdbc15f9dfaac6431",
+   "33c20c731e9f3e23f5f17394ea949f49d94288173d4a51d70759630d43d83706",
+   "7ccbffa97b682f8ac9ec03980aae4442f8f0db667bba87f3b8e1de3004abd846",
+   "19d797445b39b8499e07619c99f3685b1808aed15e49870d50450c68d5a3f50e",
+   "7ee1fe1a32d152d5d8dde4dea41099e326c59926c2995963f64c401bc1933920",
+   "7916aa51d42f4a0648ff1f760a71dcc08933532aa5e2e692694a834b9c856b99",
+   "e426fea2e0b0485a5c2c1185450038146ea47e374df982008884eb98cdabf717",
+   "a421bf7045047a9ed2b0cecfc47e86b20d34f9709a52cb1c9f72c1b3aff9b02f",
+   "513359d8f51b8114ef3204091d13f837967bf143910a3f410c319564a92f5a2d",
+   "c9ee7a386032c5335209b020079e5940965155e9fac077311f33281b1014276b",
+   "99009c71d41b8a0f54ce0b5eb257d450765d79db781ad71deac8b29469066d9e",
+   "03b5c493e1f7e776081bab211c2f53221d602c16bfe1cbae02a3432aba1d9491",
+   "4e21b22434ccc871064d2af570d7e276c54c2e5325573f84526c5f7bdc68c834",
+   "2cf2acac23128cd09aa29caac7ddae245ac36a01e6efa61ba3ca902d472288d9",
+   "630736e59c4f66c244eb64ab38b7608920a04cbc080e7c5db9e4dbfea5381507",
+   "c16f8d1a90de4dd636efb13afd34955c977400d1645b873868be4830c78ffdd8",
+   "34131400354b5cbd6b795d27469dfcbc8bcf473e87118da4da2f2d3193ce5e65",
+   "113d6404225a3b30d6c1240e22671207e3d966dc68b6e08a88928295df4ba3ca",
+   "e0901396cca38e08de04a7b0486f55b8e6c8c769c40129d2b161468f4e8b8c9e",
+   "535b2aa430362544fd923c5896c0927d815f1b3e83c7bf62e961a63ecb7513ca",
+   "7c3897674a546307dacc03a55bf6549753aa49adcfb65d21c8be4d4baa2ef55b",
+   "6d66d375508011b9d2d0b38d4cc164fe7dfe475b9795eba1ba88b0f6420f11ce",
+   "e47c8157ad646a47613cb452b3381320a0696c1fd97cac2dc8a4a9678b9b2431",
+   "940ddd3188bf0639d60277fd289991bc1a7bb720035e28dec23d5d5e1ba0f144",
+   "143e49671496d3e4b936e7bc07798e2213f8acb3380080a13f4531bc7f93680b",
+   "3d429c449eca7adbfc84964419d822270b1bdf71923d09e420bb87b6237b32a2",
+   "26a2333b8b08ee1924862d79c7e198f55566bf291d6e6b0057b8888962aef7c5",
+   "9bd92183a4f11df5237e1e6e31e8f4732b1ffba68f1510ded1752cc1973cfc3f",
+   "802529e6c98b5ed9e1252b08ca7e705a2c52800d137cbb36df04df0da96f9579",
+   "40ad98a284051496efc4131bb499cb87c7381685b9e0bcebe0b86d0f1db8afa0",
+   "21d335c31ec3838db1973b70d0667c3d356928ecd9d863ac7733b168dd3774e9",
+   "7a48693a91cbde3890d76f1ecc1c8866ce6b07af4b1c387e5c0145f4d03f2707",
+   "3746ee68b38a85838972f770b827796537c17a24a1ac811e099aada3ea937981",
+   "db7135efa3f0fa6a3aa7f6bb2646063eb7cb33900d021f1c23a1f6a09c347c9e",
+   "1b78edec1a650a06900f13863f480116b4045b3afc8e88dd8226fd6cf277ac84",
+   "953e398fb5d5d274d27cb9ed1a41312657b4633c115e8475f0793f5bdf74a44d",
+   "6a9ceb2f3542bf57ed4f36cef6efa17c18fc38a74f7f4b5318023cce0124f716",
+   "2df44a97663a54bddd9c591b4a1d71faeb3a5816064f38d6cda8973b8d8a9a8a",
+   "c243bc913088468a959ea5e5db4a06d69b361154385f307e7644466b205e27ef",
+   "b1755a014c43bb4896b6609a5f643ea8309af08df88e0ea86bdbf764a36f99ce",
+   "9e0e8e165bb94e5ffb6620a80f5da4c49ff8353fdb82bb322cb89d671212e0cb",
+   "97e77eccc06ea45c179b483f87e85e8dd3b9d1477f8d15c8ec3c4be055a7d3cd",
+   "4a4baa880c5c5540e777f5b9d0f2bad6c1ccdbd9c12b04120d0799ade890d28f",
+   "c9ba51e7a331664392e6faaaa553bb5b68946659376e1337e24c293ec0e92e3f",
+   "b52cebffe980eef02d68aec0b6f3f869964c6695fd136107ec7be61bb845de5e",
+   "d6eee1d10705e53adbb83653816b7bcfeea62a9a33374c443c83acefcc259aef",
+   "386542108f5076106ad399c9a7705d79cf4e3b674225c1e3628b728e3437676f",
+   "4fff7adb3b59355eef00cfc1397b4debef5b8a0e95321bf5ffee6cd04d8c4292",
+   "ffd398b5cfee7bab4fa48cc648728192b6eb2000eb50ec1cb5c085d8ca170f31",
+   "459e84c7964e93c2246dcb9164c44eb4166cc27745da6b39b1864e2b7dd43f22",
+   "5ea93cabffe89dfacceefa2546702202773aff689eb44689191435316f7f11cb",
+   "8fd93b96eecdc4b069196207bafa9610a846a33266aa0ae49bac502e9c7d119f",
+   "d7cd1d202cb0832f010d8c39c81e65c8cf72625aed9464bc925cc9904b0f90e5",
+   "2a7b136519fd2e1fa2b5e2eb2a9ce71d257420d2159cf5f42fe97e094ad42394",
+   "d1b8db98af735bd3ef2c3eea46c66582b68ace8dabfda2ffc1a9d0419cb3ae4f",
+   "e38b431492afcaddc2889e1651c1d6e2040c58130ddc7cd39dfda5c8879021a5",
+   "862f4b3af47a3d199461ad5fe8444c392ad8a0a940e129bc4fbab92d88703e7c",
+   "4c24935a86cf7d5a9444cda29fa9df17891d88124c3a406c687da0fde0607b5a",
+   "d5c0893aa7192b62bcd92693faeea1bfeb3c4119f989eaacd59580db91fb0c9f",
+   "76b28c923fc6db459e60d726e55cdcbe84fe1810c653e3bfbdb3079c9406464e",
+   "0b3b4c544ed901e817e46a3a1a73591ff147297a51d1f7e404ba2a4b540b6da2",
+   "5597a55b2c6b14360a43a2c650a5993d59bfc44467367792679713728beb18f7",
+   "fc43e273b32b01b3db75c14c01b06f2424a68d866dfb9c729e269bd5bf63f251",
+   "b36ce6ba46a7d41bc51b3a40b45cae2431456e435bb43745a0152ac6bb768d6f",
+   "d9a64e6d1610b1592fa64d2fb3c1c5512161729859dd4620f36e0859e19a20cc",
+   "ec74b500ba063b575d44c1e487a19969fe333381fbccd3409b7ea4f6d4ec7219",
+   "42a2fdaa91757935f8de10613194f9e97b0ef1403bbd21e93461d56468eb2d23",
+   "75e4a99f45270ede2100ff9cd4fb13709b8ac47b067f8475a0efdaac9b7a2eab",
+   "d7f64bf5c6c56da448c0e9e74f4ff703c99b60909e6d360c4d88b0972a5b2aa4",
+   "522064a8cd804da440e0352816da7284830b54fc9585d77e4102812dd0277732",
+   "944d07c57eab9dbfe1fecc8282e8cf2e971c34165f8e4309d8a333bae18e2ed1",
+   "f0ab4bb4079c07b0aea4be32f0874362ccb14ca6c441fb388d9d4511b8884b8f",
+   "db51fec71c99d57d93ead6e21bb96be68cc353f9d33ec568e7b9eb157c600b8d",
+   "73a5b6a6645cc32d0e33d5b5d89259c327ddb3101f123551a2d3bbd8aac8c610",
+   "77aca99e19e1a7a2c9c4a0288f5be2447eb02d7249132b6d1a28346f169571ee",
+   "84647db7915ebe9c79124a0bb8b31894a9f6db8ac5dc6bd41563a62636cec1c1",
+   "896019d195daa351ffd9dbb853261500c629d1ed50f4bad469122f2db81398c1"
   ],
-  "start": 15247609,
-  "raw": 15247650,
-  "end": 695412358,
-  "cd": 695428142,
+  "start": 15264638,
+  "raw": 15264679,
+  "end": 753840440,
+  "cd": 753840440,
   "entry": "modpack.zip",
   "add": [
    [
     "modpack.zip",
-    739069546,
-    3332940019
+    739825124,
+    1167581649
    ]
   ],
-  "hash": "0861117627009aed9e16162f870d7f1418336a2c244768e2f738f8c7283b97ab",
-  "outSize": 754337392
+  "hash": "68b65cc937e94641f3777cafea35789370853606627d8dd7f8c0265aab6940f0",
+  "outSize": 755094215
  }
 };
 // The server stores only the original ZIP. Fetch the mod on the user's device.
@@ -353,9 +361,9 @@ async function buildLocal(source, m, mod, tempfile) {
   const nested = m === packs.portable;
   let standard=source;
   if (nested) {
-    const file=await tempfile('inner');
-    await source.slice(m.raw,m.end).stream().pipeThrough(new DecompressionStream('deflate-raw')).pipeTo(await file.createWritable());
-    standard=await file.getFile();
+    // The portable archive stores the exact standard ZIP without a deflate layer.
+    standard=source.slice(m.raw,m.end);
+    if (standard.size!==packs.standard.length) throw Error('invalid inner ZIP');
   }
   const ready = await assemble(standard,packs.standard,[new Blob([bytes(packs.standard.manifest)]),mod]);
   return nested ? assemble(source,m,[ready]) : ready;
@@ -384,7 +392,7 @@ function transferProgress(status,total) {
   status.replaceChildren(note,bar,numbers);
   let updateAt = 0;
   const mib = n => (n/1048576).toFixed(2);
-  return (received,retrying = false) => {
+  return (received,retrying = false,lanes = 1) => {
     const now = performance.now();
     if (!retrying && received && received < total && now < updateAt) return;
     updateAt = now+250;
@@ -397,8 +405,77 @@ function transferProgress(status,total) {
     bar.setAttribute('aria-label',en ? 'ZIP download' : '安装包下载进度');
     bar.value = received;
     const pct = Math.floor(100*received/total);
-    numbers.textContent = pct+'% · '+mib(received)+' / '+mib(total)+' MiB';
+    numbers.textContent = pct+'% · '+mib(received)+' / '+mib(total)+' MiB'+
+      (lanes>1 ? (en ? ' · '+lanes+' streams' : ' · '+lanes+' 路并行') : '');
   };
+}
+
+function streamLimit() {
+  const nav = globalThis.navigator;
+  const net = nav?.connection;
+  if (!nav || net?.saveData || ['slow-2g','2g','3g'].includes(net?.effectiveType) ||
+      net?.downlink < 2 || nav.deviceMemory <= 2) return 1;
+  return nav.userAgentData?.mobile || /Android|iPhone|iPad|Mobile/i.test(nav.userAgent) ||
+    (nav.maxTouchPoints > 1 && /Macintosh/.test(nav.userAgent)) || globalThis.innerWidth <= 768 ? 2 : 3;
+}
+
+// Confirm support with the first real block. Keep a sliding window of at
+// most one 8 MiB buffer per stream, even if the earliest request stalls.
+async function parallelBlocks(m, lanes, controller, request, first, commit, progress) {
+  const queue = [];
+  let received = 0;
+  let next = 0;
+  let slow = false;
+  async function read(start, response) {
+    const end = Math.min(start+blockSize,m.length)-1;
+    const length = end-start+1;
+    const started = performance.now();
+    let timer;
+    const reset = () => {
+      clearTimeout(timer);
+      timer = setTimeout(()=>controller.abort(),30000);
+    };
+    try {
+      reset();
+      const res = response || await request(start,end);
+      if (res.status !== 206 || !res.body) throw Error('range unavailable');
+      const size = res.headers.get('Content-Length');
+      if (res.headers.get('Content-Range') !== 'bytes '+start+'-'+end+'/'+m.length ||
+          (size!==null && Number(size)!==length)) throw new UntrustedPackage('wrong range');
+      const data = new Uint8Array(length);
+      const reader = res.body.getReader();
+      let pos = 0;
+      while (pos < length) {
+        const {value,done} = await reader.read();
+        if (done || controller.signal.aborted) throw Error('interrupted');
+        if (!value.length) continue;
+        if (pos+value.length > length) throw new UntrustedPackage('overflow');
+        reset();
+        data.set(value,pos);
+        pos += value.length;
+        received += value.length;
+        progress(received,false,queue.length);
+      }
+      await validateChunk(data,m.chunks[start/blockSize]);
+      if (performance.now()-started > 12000) slow = true;
+      return {data};
+    } catch (error) {
+      return {error}; // Consume errors in order, retaining the longest verified prefix.
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  while (queue.length || (!slow && next < m.length)) {
+    const limit = next ? lanes : 1;
+    while (!slow && next < m.length && queue.length < limit) {
+      queue.push(read(next,next===0 ? first : null));
+      next += blockSize;
+    }
+    const {data,error} = await queue[0];
+    if (error) throw error;
+    await commit(data);
+    queue.shift();
+  }
 }
 
 // Resume within this preparation, keeping only complete, signed-off chunks in
@@ -407,7 +484,6 @@ async function downloadPack(m, writer, original, mirror, progress, peer) {
   const routes = [original];
   if (peer) routes[peer.first?'unshift':'push'](peer.url);
   if (mirror && mirror !== original && /^https:\/\//i.test(mirror)) routes.unshift(mirror);
-  const block = new Uint8Array(blockSize);
   let saved = 0;
   let failures = 0;
   let badOriginal = false;
@@ -423,12 +499,25 @@ async function downloadPack(m, writer, original, mirror, progress, peer) {
     try {
       progress(saved, attempt > 0);
       if (attempt) await new Promise(resolve => setTimeout(resolve, 500 * (1 + failures)));
-      reset();
-      const res = peer && url===peer.url ? await peer.request(offset,controller.signal) : await fetch(url, {
+      const request = (start,end) => peer && url===peer.url ? peer.request(start,controller.signal,end) : fetch(url, {
         signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer',
-        headers: offset ? {Range: 'bytes='+offset+'-'} : {}
+        headers: start || end!=null ? {Range:'bytes='+start+'-'+(end??'')} : {}
       });
+      const lanes = attempt || m.length <= blockSize ? 1 : streamLimit();
+      reset();
+      const res = await request(offset,lanes>1 ? blockSize-1 : undefined);
       if (!res.ok || !res.body) throw Error('network');
+      if (lanes > 1 && res.status === 206) {
+        clearTimeout(deadline);
+        await parallelBlocks(m,lanes,controller,request,res,async part=>{
+          try { await writer.write(part); } catch { throw new LocalWriteError(); }
+          saved += part.length;
+        },progress);
+        if (saved === m.length) return;
+        // Slow stream: stop scheduling new blocks and continue in one request.
+        routes.unshift(url);
+        continue;
+      }
       if (res.status !== 200 && res.status !== 206) throw new UntrustedPackage('response');
       // A server may ignore Range. Recheck its prefix without appending it.
       let pos = res.status === 206 ? offset : 0;
@@ -439,6 +528,7 @@ async function downloadPack(m, writer, original, mirror, progress, peer) {
       const length = res.headers.get('Content-Length');
       if (length !== null && Number(length) !== m.length-pos) throw new UntrustedPackage('wrong length');
       const reader = res.body.getReader();
+      const block = new Uint8Array(blockSize);
       let used = 0;
       while (pos < m.length) {
         const {value,done} = await reader.read();
@@ -487,9 +577,6 @@ document.addEventListener('click', async event => {
   if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
   const m = packs[link.dataset.prepare];
   if (!m || !window.crypto?.subtle || !window.ReadableStream || !Blob.prototype.stream) return;
-  if (m === packs.portable) {
-    try { new DecompressionStream('deflate-raw'); } catch { return; }
-  }
   const panel = link.closest('article');
   const status = panel.querySelector('[data-prep-status]');
   const raw = panel.querySelector('a[data-original]');

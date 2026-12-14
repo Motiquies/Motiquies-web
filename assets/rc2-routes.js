@@ -4,8 +4,9 @@
   const origins = ['https://motiquies.yuchan.moe','https://mc.yzstu.top'];
   if (!origins.includes(location.origin)) return;
   const peer = origins.find(o => o !== location.origin);
-  const files = ['Motiquies-3.4.0-RC2-CurseForge.zip','Motiquies-3.4.0-RC2-PCL2-portable.zip'];
+  const files = ['Motiquies-3.4.0-RC3-CurseForge.zip','Motiquies-3.4.0-RC3-PCL2-portable.zip'];
   const probe = 'bytes=0-131071';
+  const zipBlock = /^bytes=(\d{1,9})-(\d{1,9})$/;
   const options = (range,signal) => ({
     credentials:'omit', referrerPolicy:'no-referrer', redirect:'error',
     headers:range ? {Range:range} : {}, signal
@@ -15,8 +16,12 @@
       const port=e.ports[0];
       if (e.origin !== peer || e.source !== parent || !port || !e.data) return;
       const {name,range}=e.data;
-      if (!files.includes(name) || typeof range!=='string' ||
-          (range && range!==probe && !/^bytes=\d{1,9}-$/.test(range))) return;
+      if (!files.includes(name) || typeof range!=='string') return;
+      if (range && range!==probe && !/^bytes=\d{1,9}-$/.test(range)) {
+        const chunk=zipBlock.exec(range);
+        if (!chunk || Number(chunk[1])%8388608 || Number(chunk[2])<Number(chunk[1]) ||
+            Number(chunk[2])-Number(chunk[1])>=8388608) return;
+      }
       const ctrl=new AbortController();
       port.onmessage=()=>ctrl.abort();
       try {
@@ -90,7 +95,7 @@
     if (!Number.isFinite(alt)) {frame.remove();return;}
     return {
       url:peer+'/downloads/'+name, first:alt<direct,
-      request:(start,signal)=>remote(start?'bytes='+start+'-':'',signal),
+      request:(start,signal,end)=>remote(start||end!=null?'bytes='+start+'-'+(end??''):'',signal),
       close:()=>frame.remove()
     };
   };

@@ -29,19 +29,19 @@ function response(parts, contentRange, length) {
   return {ok:true,status:contentRange?206:200,headers,body};
 }
 
-function run(replies, alternate, diskError = false) {
-  const writes = [], calls = [], live = new Set();
+function run(replies, alternate, diskError = false, extra={}, spec=pack) {
+  const writes = [], calls = [], live = new Set(), updates = [];
   let idleTimers = 0;
   const ctx = {
-    AbortController, crypto:webcrypto,
+    AbortController, crypto:webcrypto, performance, ...extra,
     fetch:async (url, opts)=>{
       calls.push([url,opts.headers.Range]);
       const r = replies.shift();
       if (r instanceof Error) throw r;
-      return r;
+      return typeof r==='function' ? r() : r;
     },
     setTimeout(fn, ms){
-      if (ms < 60000) { fn(); return; } // fast backoff
+      if (ms < 30000) { fn(); return; } // fast backoff
       live.add(++idleTimers);
       return idleTimers;
     },
@@ -50,8 +50,8 @@ function run(replies, alternate, diskError = false) {
   const code = js.slice(js.indexOf('const blockSize ='),js.indexOf("document.addEventListener('click', async event",js.indexOf('const blockSize =')));
   vm.runInNewContext(code, ctx);
   const writer = {async write(b){if (diskError) throw Error('disk full'); writes.push(Buffer.from(b));}};
-  const transfer = ctx.downloadPack(pack, writer, main, alternate, ()=>{});
-  return {transfer,calls,writes,live,idle:()=>idleTimers};
+  const transfer = ctx.downloadPack(spec, writer, main, alternate, (...args)=>updates.push(args));
+  return {transfer,calls,writes,live,updates,idle:()=>idleTimers};
 }
 
 test('partial chunk lost during network failure resumes at the verified boundary',async ()=>{
@@ -107,4 +107,56 @@ test('bounded failures and writer errors',async ()=>{
   const d = run([response([zip])],mirror,true);
   await assert.rejects(d.transfer);
   assert.equal(d.calls.length,1);
+});
+
+const desktop = {navigator:{connection:{effectiveType:'4g'},userAgent:'Windows NT 10.0',maxTouchPoints:10}};
+const head = () => response([zip.subarray(0,size)],'bytes 0-'+(size-1)+'/'+zip.length);
+test('weak link, data saver and low memory use a single stream',async()=>{
+  for (const nav of [{connection:{effectiveType:'3g'}},{connection:{saveData:true}},{deviceMemory:2}]){
+    const t = run([response([zip])],null,false,{navigator:nav});
+    await t.transfer;
+    assert.deepEqual(t.calls,[[main,undefined]]);
+  }
+});
+test('a slow first block switches to a single open-ended request',async()=>{
+  let now = 0;
+  const t = run([head(),response([rest],range)],null,false,{...desktop,performance:{now:()=>now+=13000}});
+  await t.transfer;
+  assert.deepEqual(t.calls,[[main,'bytes=0-8388607'],[main,'bytes=8388608-']]);
+  assert.deepEqual(Buffer.concat(t.writes),zip);
+});
+test('a 200 response to the initial range uses that body without redownloading',async()=>{
+  const t = run([response([zip])],null,false,desktop);
+  await t.transfer;
+  assert.deepEqual(t.calls,[[main,'bytes=0-8388607']]);
+  assert.deepEqual(Buffer.concat(t.writes),zip);
+});
+test('bad concurrent block drops mirror, starts alternate at signed prefix',async()=>{
+  const bad = response([Buffer.alloc(rest.length)],range);
+  const t = run([head(),bad,response([rest],range)],mirror,false,desktop);
+  await t.transfer;
+  assert.deepEqual(t.calls,[[mirror,'bytes=0-8388607'],[mirror,'bytes=8388608-8389634'],[main,'bytes=8388608-']]);
+  assert.deepEqual(Buffer.concat(t.writes),zip);
+  assert.equal(t.live.size,0);
+});
+test('out-of-order completion keeps writes ordered, and progress counts bytes only once',async()=>{
+  const pages=[1,2,3,4].map(n=>Buffer.alloc(size,n));
+  const spec={length:size*4,chunks:pages.map(digest)};
+  const readers = pages.map((b,i)=>()=>response([b],'bytes '+(size*i)+'-'+(size*i+size-1)+'/'+spec.length));
+  const second=readers[1];
+  readers[1]=async()=>{await new Promise(resolve=>setTimeout(resolve,75)); return second();};
+  const t = run(readers,null,false,desktop,spec);
+  await t.transfer;
+  assert.deepEqual(t.writes.map(digest),spec.chunks);
+  const counts=t.updates.map(u=>u[0]);
+  assert.deepEqual(counts,[0,size,size*2,size*3,size*4]);
+  assert.ok(t.updates.some(u=>u[2]===3));
+  assert.equal(t.live.size,0);
+  for (const userAgent of ['Android 13','Macintosh']) {
+    const mobile = {navigator:{...desktop.navigator,userAgent},innerWidth:1280};
+    const replies = pages.map((b,i)=>()=>response([b],'bytes '+(size*i)+'-'+(size*i+size-1)+'/'+spec.length));
+    const limited = run(replies,null,false,mobile,spec);
+    await limited.transfer;
+    assert.equal(Math.max(...limited.updates.map(u=>u[2]||0)),2);
+  }
 });
