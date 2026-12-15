@@ -34,6 +34,7 @@
       <a class="action-link" href="help/asking-for-help.html#install-logs"><span class="text-zh">安装与下载</span><span class="text-en" lang="en">Installation and downloads</span></a>
       <a class="action-link" href="help/asking-for-help.html#crash-logs"><span class="text-zh">启动失败或崩溃</span><span class="text-en" lang="en">Launch failures and crashes</span></a>
       <a class="action-link" href="help/asking-for-help.html#connection-logs"><span class="text-zh">联机与地图</span><span class="text-en" lang="en">Multiplayer and maps</span></a>
+      <a class="action-link" href="help/asking-for-help.html#spark"><span class="text-zh">用 spark 记录卡顿</span><span class="text-en" lang="en">Profile stutters with spark</span></a>
       <a class="action-link" href="help/asking-for-help.html#template-title"><span class="text-zh">反馈模板</span><span class="text-en" lang="en">Report template</span></a>
     </nav>
   </div>
@@ -93,7 +94,22 @@
     </div>
   </div>
 </section>
-<section class="content-section article-content section-tone-light" aria-labelledby="template-title"><div class="content-inner article-inner"><div class="content-header"><h2 class="content-title" id="template-title"><span class="text-zh">反馈模板</span><span class="text-en" lang="en">Report template</span></h2><p class="content-lede"><span class="text-zh">公开发图或日志前，遮掉令牌、登录码、邮箱及不便公开的连接信息。</span><span class="text-en" lang="en">Before posting publicly, redact tokens, login codes, email addresses and private connection details.</span></p></div><div class="question-template"><pre><span class="text-zh">整合包版本与来源：
+<section class="content-section article-content section-tone-light" id="spark" aria-labelledby="spark-title">
+  <div class="content-inner article-inner">
+    <div class="content-header">
+      <h2 class="content-title" id="spark-title"><span class="text-zh">掉帧时，用 spark 记录现场</span><span class="text-en" lang="en">Record frame drops with spark</span></h2>
+      <p class="content-lede"><span class="text-zh">如果转身、经过工厂或打开界面时画面突然停一下，先保持当时的画质设置。电脑和安卓都在游戏聊天框输入下面的命令。<code>/sparkc</code> 记录自己的客户端。</span><span class="text-en" lang="en">If the picture freezes as you turn, walk through a factory or open a menu, keep your graphics settings as they were. On desktop or Android, enter these commands in Minecraft chat. <code>/sparkc</code> records your own client.</span></p>
+    </div>
+    <ol class="article-wide">
+      <li><span class="text-zh">到容易卡顿的位置，输入 <code>/sparkc profiler start --save-to-file</code>。看到开始提示后关闭聊天框。</span><span class="text-en" lang="en">Go to the affected area and run <code>/sparkc profiler start --save-to-file</code>. Close chat when recording starts.</span></li>
+      <li><span class="text-zh">照常操作约 30 秒。比如在同一排机器前走动、转身几次，记下哪一步最卡。没有复现可以输入 <code>/sparkc profiler cancel</code> 取消，再试一次。</span><span class="text-en" lang="en">Play for about 30 seconds. For example, walk past the same machines and turn several times. Note which action caused the worst stutter. If it didn’t happen, use <code>/sparkc profiler cancel</code> and try again.</span></li>
+      <li><span class="text-zh">输入 <code>/sparkc profiler stop --save-to-file</code>，等聊天框提示保存成功。按提示的路径找最新的 <code>.sparkprofile</code> 文件。通常在当前游戏实例的 <code>config/spark/</code> 里。安卓可从 Zalith 的「版本概览 → 版本文件夹」进入。</span><span class="text-en" lang="en">Run <code>/sparkc profiler stop --save-to-file</code> and wait for confirmation. Follow the path shown in chat to the latest <code>.sparkprofile</code> file, usually under <code>config/spark/</code> in that instance. In Zalith, open Version overview → Version folder.</span></li>
+      <li><span class="text-zh">把文件私发给维护人员，附上发生时间、整合包版本、设备、操作、卡顿前后的帧率，以及光影和 DH 是否开启、远景是否正在下载。报告可能包含本机路径和模组信息，分享前请留意隐私。</span><span class="text-en" lang="en">Send the file privately to the maintainers. Include the time, pack version, device, actions, FPS before and during the drop, shader and DH settings, and whether distant terrain was downloading. Profiles may include local paths and mod details.</span></li>
+    </ol>
+    <p class="article-wide"><span class="text-zh">如果提示未知命令，请核对是否使用本服完整客户端，并保留提示和当次日志。如果画面流畅，但机器停转、方块回弹或多名玩家同时卡住，请补充线路、地点和准确时间，方便维护人员查服务端。</span><span class="text-en" lang="en">If the command is unknown, check that you launched the full pack and save the error and game log. If FPS is steady but machines stop, blocks reappear or several players freeze together, include the route, location and exact time so maintainers can check the server.</span></p>
+  </div>
+</section>
+<section class="content-section article-content section-tone-muted" aria-labelledby="template-title"><div class="content-inner article-inner"><div class="content-header"><h2 class="content-title" id="template-title"><span class="text-zh">反馈模板</span><span class="text-en" lang="en">Report template</span></h2><p class="content-lede"><span class="text-zh">公开发图或日志前，遮掉令牌、登录码、邮箱及不便公开的连接信息。</span><span class="text-en" lang="en">Before posting publicly, redact tokens, login codes, email addresses and private connection details.</span></p></div><div class="question-template"><pre><span class="text-zh">整合包版本与来源：
 启动器／版本、系统、Java：
 设备型号、Android 版本、渲染器及版本、SFPEW 开关、DH 和光影状态（安卓）：
 模拟器名称、版本、架构（如适用）：
