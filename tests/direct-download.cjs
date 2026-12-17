@@ -1,0 +1,58 @@
+// NODE_PATH points to a local installation of Playwright.
+const {chromium}=require('playwright');
+const fs=require('node:fs'),path=require('node:path');
+const assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..');
+const packs=['CurseForge','PCL2-portable'].map(s=>'Motiquies-3.4.0-RC3-'+s+'.zip');
+(async()=>{
+  const browser=await chromium.launch({headless:true});
+  const transfers=[];
+  const server=require('node:http').createServer((req,res)=>{
+    const url=new URL(req.url,'http://localhost');
+    const file=path.resolve(root,'.'+decodeURIComponent(url.pathname));
+    if(packs.some(n=>url.pathname==='/downloads/'+n)){
+      transfers.push(url.pathname);
+      res.setHeader('Content-Type','application/zip');
+      return res.end('archive-fixture');
+    }
+    if(!file.startsWith(root+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile()){
+      res.writeHead(404);return res.end();
+    }
+    const types={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css'};
+    res.setHeader('Content-Type',types[path.extname(file)]||'application/octet-stream');
+    fs.createReadStream(file).pipe(res);
+  });
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const origin='http://127.0.0.1:'+server.address().port;
+  try {
+    for(const mobile of [false,true]) {
+      transfers.length=0;
+      const c=await browser.newContext({acceptDownloads:true,isMobile:mobile,hasTouch:mobile,viewport:{width:mobile?390:1440,height:880}});
+      const calls=[];
+      const page=await c.newPage();
+      page.setDefaultTimeout(7000);
+      page.on('request',r=>calls.push(r.url()));
+      await page.route(/^https:\/\//,r=>r.abort());
+      await page.goto(origin+'/server-download.html',{waitUntil:'domcontentloaded'});
+      for(const name of packs){
+        const direct=page.locator('a[download][href="downloads/'+name+'"]');
+        assert.equal(await direct.count(),1);
+        const got=page.waitForEvent('download');
+        await direct.first().click();
+        const item=await got;
+        assert.equal(item.suggestedFilename(),name);
+        assert.equal(item.url(),origin+'/downloads/'+name);
+        assert.equal(await item.failure(),null);
+        assert.equal(fs.readFileSync(await item.path(),'utf8'),'archive-fixture');
+      }
+      assert.equal(await page.locator('[data-prepare],[data-prep-status],a[data-original]').count(),0);
+      assert(!calls.some(k=>/rc2-(routes|prepare)|\.jar(\?|$)|rc2-route=/.test(k)));
+      assert.deepEqual(transfers,packs.map(n=>'/downloads/'+n));
+      for(const file of ['help/launcher-import.html','server-help.html','server-download.html']){
+        assert(!/(Local\.zip|data-prepare|rc2-prepare|rc2-routes|原包直下|选择已下载的 JAR)/i.test(fs.readFileSync(path.join(root,file),'utf8')));
+      }
+      console.log(mobile?'phone':'desktop','both ZIPs download directly');
+      await c.close();
+    }
+  }finally{server.close();await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
