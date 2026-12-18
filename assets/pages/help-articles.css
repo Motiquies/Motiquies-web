@@ -1,0 +1,122 @@
+/* Article titles and navigation share the FAQ header in site-unified.css. */
+body.help-article-page {
+  --article-gap: clamp(16px, 1.8vw, 24px);
+  --article-inset: clamp(18px, 2vw, 28px);
+}
+body.help-article-page .article-main .content-section:not(.article-intro) {
+  padding-block: clamp(40px, 5vw, 72px);
+}
+body.help-article-page .article-main .article-intro {
+  padding-bottom: clamp(36px, 4vw, 58px);
+}
+body.help-article-page .article-main .article-inner > :is(.content-header,.article-actions) {
+  margin-bottom: 0;
+}
+body.help-article-page .article-main .article-inner > .article-header {
+  margin-bottom: 28px;
+}
+body.help-article-page .article-main .article-inner > * + :is(.binding-captures,.media-grid,.article-step-list,.article-media,.guide-disclosure,.help-cards,.guide-overview,.article-note-grid,.question-template,.auth-flow,.auth-outcomes,.article-wide,.content-header + p),
+body.help-article-page .article-main .article-inner > .content-header + :is(ol,ul,dl,blockquote,details,div,figure),
+body.help-article-page .article-main .article-inner > .article-actions + :is(p,div,ol,figure) {
+  margin-block-start: var(--article-gap);
+}
+#common-questions .auth-flow + .binding-captures,
+#common-questions .binding-captures > figure + figure {
+  margin-block-start: var(--article-gap);
+}
+body.help-article-page .article-main :is(section[id], h2[id]) {
+  scroll-margin-top: calc(var(--site-header-height, 76px) + 20px);
+}
+body.help-article-page .article-main .article-inner > .help-cards,
+body.help-article-page .article-main .guide-overview {
+  display: grid;
+  min-width: 0;
+  max-width: none;
+  gap: var(--article-gap);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 294px), 1fr));
+}
+body.help-article-page .article-main .guide-overview {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.22fr);
+  align-items: start;
+}
+body.help-article-page .article-main .guide-overview > div {
+  display: grid;
+  gap: var(--article-gap);
+}
+body.help-article-page .article-main :is(.guide-overview > div > p,.help-cards > *, .article-step, .question-template, .article-note-grid > .content-card, .auth-outcomes > div) {
+  min-width: 0;
+  margin: 0;
+  border: 1px solid var(--site-line);
+  border-block-start: 2px solid var(--site-cyan-dark);
+  border-radius: var(--site-card-radius);
+  background: var(--content-surface);
+  overflow-wrap: anywhere;
+}
+body.help-article-page .article-main :is(.help-cards > *, .guide-overview > div > p, .auth-outcomes > div) {
+  padding: var(--article-inset);
+}
+body.help-article-page .article-main .guide-overview > div > p {
+  padding-block: clamp(14px, 1.4vw, 20px);
+}
+body.help-article-page .article-main :is(.help-cards > * > h3,.help-cards dt,.guide-overview p strong:first-child) {
+  margin: 0;
+  color: var(--site-ink);
+  font-size: clamp(18px, 1.5vw, 22px);
+  line-height: 1.4;
+}
+body.help-article-page .article-main :is(.help-cards dd,.help-cards > * > p) {
+  margin: 10px 0 0;
+}
+body.help-article-page .article-main .guide-overview p strong:first-child {
+  display: block;
+  margin: 0 0 8px;
+}
+body.help-article-page .article-main .help-cards .setting-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 18px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--site-muted);
+}
+body.help-article-page .article-main .setting-meta > span:first-child {
+  color: var(--site-cyan-dark);
+  font-weight: 600;
+}
+#gameplay-recipes .article-inner > dl.help-cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 370px), 1fr));
+}
+@media (min-width: 921px) {
+  html[data-site-lang="zh"] body.help-article-page .article-header {
+    grid-template-columns: minmax(0, 1.13fr) minmax(0, .87fr);
+    gap: clamp(20px, 3vw, 52px);
+  }
+  html[data-site-lang="zh"] body.help-article-page .article-header .article-title {
+    max-width: none;
+    font-size: clamp(44px, 5.65vw, 82px);
+  }
+}
+@media (min-width: 1000px) {
+  body.help-article-page .article-main .article-inner > .help-cards:not(dl) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 696px) and (max-width: 999px) {
+  body.help-article-page .article-main .article-inner > .help-cards:not(dl) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  body.help-article-page .article-main .article-inner > .help-cards:not(dl) > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 920px) {
+  body.help-article-page .article-main .guide-overview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 695px) {
+  body.help-article-page .article-main .article-inner > .help-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
