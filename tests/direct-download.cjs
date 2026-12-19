@@ -3,10 +3,10 @@ const {chromium}=require('playwright');
 const fs=require('node:fs'),path=require('node:path');
 const assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');
-const packs=['CurseForge','PCL2-portable'].map(s=>'Motiquies-3.4.0-RC4A-'+s+'.zip');
+const packs=['CurseForge','PCL2-portable'].map(s=>'Motiquies-3.4.0-RC4B-'+s+'.zip');
 (async()=>{
   const browser=await chromium.launch({headless:true});
-  const releases='https://github.com/YU322142/Motiquies-web/releases/download/v3.4.0-RC4A/';
+  const releases='https://github.com/YU322142/Motiquies-web/releases/download/v3.4.0-RC4B/';
   const local=n=>'/downloads/'+n.replace('CurseForge','Standard');
   const mirror='https://322142.xyz/d/%E5%AF%B9%E5%A4%96/%E7%8B%AC%E5%AE%B6%E8%B5%84%E6%BA%90/MC%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%AE%A2%E6%88%B7%E7%AB%AF/';
   const transfers=[];
