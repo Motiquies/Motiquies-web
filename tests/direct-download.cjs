@@ -3,9 +3,10 @@ const {chromium}=require('playwright');
 const fs=require('node:fs'),path=require('node:path');
 const assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..');
-const packs=['CurseForge','PCL2-portable'].map(s=>'Motiquies-3.4.0-RC3-'+s+'.zip');
+const packs=['CurseForge','PCL2-portable'].map(s=>'Motiquies-3.4.0-RC4-'+s+'.zip');
 (async()=>{
   const browser=await chromium.launch({headless:true});
+  const releases='https://github.com/YU322142/Motiquies-web/releases/download/v3.4.0-RC4/';
   const transfers=[];
   const server=require('node:http').createServer((req,res)=>{
     const url=new URL(req.url,'http://localhost');
@@ -32,22 +33,28 @@ const packs=['CurseForge','PCL2-portable'].map(s=>'Motiquies-3.4.0-RC3-'+s+'.zip
       const page=await c.newPage();
       page.setDefaultTimeout(7000);
       page.on('request',r=>calls.push(r.url()));
-      await page.route(/^https:\/\//,r=>r.abort());
+      await page.route(/^https:\/\//,async r=>{
+        const url=r.request().url();
+        const name=packs.find(n=>url===releases+n);
+        if(!name)return r.abort();
+        transfers.push(url);
+        return r.fulfill({status:200,headers:{'Content-Disposition':'attachment; filename="'+name+'"','Content-Type':'application/zip'},body:'archive-fixture'});
+      });
       await page.goto(origin+'/server-download.html',{waitUntil:'domcontentloaded'});
       for(const name of packs){
-        const direct=page.locator('a[download][href="downloads/'+name+'"]');
+        const direct=page.locator('a[href="'+releases+''+name+'"]');
         assert.equal(await direct.count(),1);
         const got=page.waitForEvent('download');
         await direct.first().click();
         const item=await got;
         assert.equal(item.suggestedFilename(),name);
-        assert.equal(item.url(),origin+'/downloads/'+name);
+        assert.equal(item.url(),releases+name);
         assert.equal(await item.failure(),null);
         assert.equal(fs.readFileSync(await item.path(),'utf8'),'archive-fixture');
       }
       assert.equal(await page.locator('[data-prepare],[data-prep-status],a[data-original]').count(),0);
       assert(!calls.some(k=>/rc2-(routes|prepare)|\.jar(\?|$)|rc2-route=/.test(k)));
-      assert.deepEqual(transfers,packs.map(n=>'/downloads/'+n));
+      assert.deepEqual(transfers,packs.map(n=>releases+n));
       for(const file of ['help/launcher-import.html','server-help.html','server-download.html']){
         assert(!/(Local\.zip|data-prepare|rc2-prepare|rc2-routes|原包直下|选择已下载的 JAR)/i.test(fs.readFileSync(path.join(root,file),'utf8')));
       }

@@ -48,8 +48,9 @@
     motiquies_tab_count: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/rc3/gd656-online-roster',
     motiquies_punchy_tacz_lookup: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/rc3/lookup-cache',
     motiquies_map_facing: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/rc3/map-facing',
+    motiquies_dnd: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/rc4/dnd-legacy-core',
     motiquies_menus: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/rc3/menus',
-    motiquies_mobile_lite: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/rc3/mobile-lite',
+    motiquies_mobile_lite: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/rc4/performance',
     motiquies_wilderness: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/rc3/motiquies-wilderness',
     immersive_paintings: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/rc3/painting-key',
     motiquies_phantom_fluid_compat: 'https://github.com/YU322142/Motiquies-OpenSource/tree/main/modules/rc3/phantom-fluid',
@@ -92,10 +93,7 @@
       zh: '上传图片时可保留原色。对准画框按 F7 请求 MineAstr 翻译，再按一次取消。',
       en: 'Upload full-colour pictures. Look at a painting and press F7 for a MineAstr translation. Press again to cancel.'
     },
-    motiquies_mobile_lite: {
-      zh: '普通轻量最多 5 区块。流畅优先最多 4 区块，关闭光影和 DH，保留地图同步。可在选项里恢复设置。',
-      en: 'Lite mode caps view distance at 5 chunks. Smooth mode caps it at 4, disables shaders and DH, and keeps map sync. Restore settings in Options.'
-    },
+
     barched: {
       zh: '添加 Parched、骆驼尸壳与长矛等内容。',
       en: 'Adds Parched, camel husks and spears.'
