@@ -7,11 +7,12 @@ const packs=['CurseForge','PCL2-portable'].map(s=>'Motiquies-3.4.0-RC4-'+s+'.zip
 (async()=>{
   const browser=await chromium.launch({headless:true});
   const releases='https://github.com/YU322142/Motiquies-web/releases/download/v3.4.0-RC4/';
+  const local=n=>'/downloads/'+n.replace('CurseForge','Standard');
   const transfers=[];
   const server=require('node:http').createServer((req,res)=>{
     const url=new URL(req.url,'http://localhost');
     const file=path.resolve(root,'.'+decodeURIComponent(url.pathname));
-    if(packs.some(n=>url.pathname==='/downloads/'+n)){
+    if(packs.some(n=>url.pathname===local(n))){
       transfers.push(url.pathname);
       res.setHeader('Content-Type','application/zip');
       return res.end('archive-fixture');
@@ -42,6 +43,14 @@ const packs=['CurseForge','PCL2-portable'].map(s=>'Motiquies-3.4.0-RC4-'+s+'.zip
       });
       await page.goto(origin+'/server-download.html',{waitUntil:'domcontentloaded'});
       for(const name of packs){
+        const button=page.locator('a[href="'+local(name).slice(1)+'"]');
+        assert.equal(await button.count(),1);
+        const started=page.waitForEvent('download');
+        await button.click();
+        const archive=await started;
+        assert.equal(archive.suggestedFilename(),name);
+        assert.equal(archive.url(),origin+local(name));
+        assert.equal(fs.readFileSync(await archive.path(),'utf8'),'archive-fixture');
         const direct=page.locator('a[href="'+releases+''+name+'"]');
         assert.equal(await direct.count(),1);
         const got=page.waitForEvent('download');
@@ -54,7 +63,7 @@ const packs=['CurseForge','PCL2-portable'].map(s=>'Motiquies-3.4.0-RC4-'+s+'.zip
       }
       assert.equal(await page.locator('[data-prepare],[data-prep-status],a[data-original]').count(),0);
       assert(!calls.some(k=>/rc2-(routes|prepare)|\.jar(\?|$)|rc2-route=/.test(k)));
-      assert.deepEqual(transfers,packs.map(n=>releases+n));
+      assert.deepEqual(transfers,packs.flatMap(n=>[local(n),releases+n]));
       for(const file of ['help/launcher-import.html','server-help.html','server-download.html']){
         assert(!/(Local\.zip|data-prepare|rc2-prepare|rc2-routes|原包直下|选择已下载的 JAR)/i.test(fs.readFileSync(path.join(root,file),'utf8')));
       }
