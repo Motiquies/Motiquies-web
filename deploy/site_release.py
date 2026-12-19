@@ -1,6 +1,7 @@
 """Package the public Motiquies site and publish it on a Linux server."""
 
 import argparse
+import json
 import os
 import re
 import shutil
@@ -53,16 +54,39 @@ class Page(HTMLParser):
         super().__init__()
         self.base = ""
         self.references = []
+        self.release_ids = []
+        self.current_ids = []
         self.feed(path.read_text(encoding="utf-8"))
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
+        classes = attrs.get("class", "").split()
+        if tag == "article" and "release-entry" in classes:
+            self.release_ids.append(attrs.get("id"))
+            if "is-current" in classes:
+                self.current_ids.append(attrs.get("id"))
         if tag == "base":
             self.base = attrs.get("href", "")
             return
         for attribute in ("href", "src", "data-href", "data-src"):
             if attrs.get(attribute):
                 self.references.append(attrs[attribute])
+
+
+def validate_release_notes(site_root, page):
+    # Early releases predate the mod catalog. Internal candidates never had public notes.
+    history = site_root / "assets/mod-catalog/client-history.json"
+    releases = json.loads(history.read_text(encoding="utf-8"))["releases"]
+    versions = ["3.0.0", "3.0.1", "3.0.2", "3.1.0", "3.2.0"]
+    versions.extend(r["id"] for r in releases if "-candidate" not in r["id"])
+    expected = ["release-" + v.lower().replace(".", "-") for v in versions]
+    absent = set(expected) - set(page.release_ids)
+    if absent:
+        raise ValueError(f"Missing release notes: {sorted(absent)}")
+    if None in page.release_ids or len(set(page.release_ids)) != len(page.release_ids):
+        raise ValueError("Release notes need unique anchors")
+    if page.current_ids != [expected[-1]] or page.release_ids[0] != expected[-1]:
+        raise ValueError("Only the newest release should be marked current and listed first")
 
 
 def validate_site(site_root, downloads=None):
@@ -72,6 +96,8 @@ def validate_site(site_root, downloads=None):
         if not page_path.is_file():
             continue
         page = Page(page_path)
+        if name == "server-download.html":
+            validate_release_notes(site_root, page)
         base = urljoin(f"{LOCAL_ORIGIN}/{name}", page.base)
         for reference in page.references:
             url = urlsplit(urljoin(base, reference))
