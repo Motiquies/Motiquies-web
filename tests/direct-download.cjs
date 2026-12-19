@@ -8,6 +8,7 @@ const packs=['CurseForge','PCL2-portable'].map(s=>'Motiquies-3.4.0-RC4-'+s+'.zip
   const browser=await chromium.launch({headless:true});
   const releases='https://github.com/YU322142/Motiquies-web/releases/download/v3.4.0-RC4/';
   const local=n=>'/downloads/'+n.replace('CurseForge','Standard');
+  const mirror='https://322142.xyz/d/%E5%AF%B9%E5%A4%96/%E7%8B%AC%E5%AE%B6%E8%B5%84%E6%BA%90/MC%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%AE%A2%E6%88%B7%E7%AB%AF/';
   const transfers=[];
   const server=require('node:http').createServer((req,res)=>{
     const url=new URL(req.url,'http://localhost');
@@ -43,6 +44,10 @@ const packs=['CurseForge','PCL2-portable'].map(s=>'Motiquies-3.4.0-RC4-'+s+'.zip
       });
       await page.goto(origin+'/server-download.html',{waitUntil:'domcontentloaded'});
       for(const name of packs){
+        const first=page.locator('a[href="'+mirror+name+'"]');
+        assert.equal(await first.count(),1);
+        assert(await first.evaluate(a=>a===a.parentElement.firstElementChild));
+        assert.equal(await first.getAttribute('rel'),'noopener noreferrer');
         const button=page.locator('a[href="'+local(name).slice(1)+'"]');
         assert.equal(await button.count(),1);
         const started=page.waitForEvent('download');
