@@ -1103,6 +1103,9 @@ body.download-page .download-flow-card {
 body.download-page #requirements .download-flow-card {
   grid-template-columns: minmax(0, 1fr);
 }
+body.download-page #requirements .download-flow + .content-lede {
+  margin-block-start: clamp(22px, 3vw, 36px);
+}
 body.download-page .download-package-options {
   display: grid;
   gap: 24px;
