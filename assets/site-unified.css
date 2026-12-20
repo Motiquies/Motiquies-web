@@ -1100,6 +1100,9 @@ body.download-page .download-flow-card {
   margin: 0;
   padding: clamp(22px, 2.4vw, 28px);
 }
+body.download-page #requirements .download-flow-card {
+  grid-template-columns: minmax(0, 1fr);
+}
 body.download-page .download-package-options {
   display: grid;
   gap: 24px;
