@@ -1,0 +1,120 @@
+[CmdletBinding()]
+param(
+    [Parameter(Mandatory = $true)][string]$Instance,
+    [switch]$Apply
+)
+
+$ErrorActionPreference = 'Stop'
+$keyHashes = @(
+    '880482F035D03A039F1B02179B8AE660590AC9B123F1B4D7C9487F4D48523476',
+    '524210631F539DF9B77C20EC670ACF4CA1797261294E3EBB496C46800996CECC'
+)
+
+function Get-Sha256([string]$Path) {
+    $stream = [IO.File]::OpenRead($Path)
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try {
+        return [BitConverter]::ToString($sha.ComputeHash($stream)).Replace('-', '')
+    } finally {
+        $sha.Dispose()
+        $stream.Dispose()
+    }
+}
+
+function Assert-UnlinkedPath([string]$Path, [string]$Root) {
+    while ($Path -and $Path -ne $Root) {
+        if (Test-Path -LiteralPath $Path) {
+            $item = Get-Item -Force -LiteralPath $Path
+            if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) {
+                throw "Linked path: $Path"
+            }
+        }
+        $Path = Split-Path -Parent $Path
+    }
+}
+
+$game = Get-Item -Force -LiteralPath $Instance
+if (!$game.PSIsContainer -or ($game.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+    throw 'Select the ordinary game instance directory containing mods and .motiquies-update.'
+}
+$root = $game.FullName
+$activeGame = Get-CimInstance Win32_Process -Filter "name = 'java.exe' OR name = 'javaw.exe'" |
+    Where-Object { $_.CommandLine -and $_.CommandLine.Replace('/', '\').IndexOf($root, [StringComparison]::OrdinalIgnoreCase) -ge 0 }
+if ($activeGame) { throw 'Quit this Minecraft instance normally before proceeding.' }
+
+$state = Join-Path $root '.motiquies-update'
+$updater = Join-Path $root 'mods/motiquies-updater.jar'
+Assert-UnlinkedPath $state $root
+Assert-UnlinkedPath $updater $root
+if ((Get-Sha256 $updater) -notin $keyHashes) {
+    throw 'This updater is outside the supported RC3 to RC4C recovery set.'
+}
+
+$lockPath = Join-Path $state 'lock'
+Assert-UnlinkedPath $lockPath $root
+$lock = [IO.File]::Open($lockPath, 'Open', 'ReadWrite', 'None')
+try {
+    $hold = Join-Path $state 'hold'
+    Assert-UnlinkedPath $hold $root
+    if (!(Test-Path -LiteralPath $hold -PathType Leaf) -or (Get-Item -LiteralPath $hold).Length -ne 0) {
+        throw 'No supported rollback hold was found.'
+    }
+    foreach ($name in 'pending','committed','healthy') {
+        if (Test-Path -LiteralPath (Join-Path $state $name)) {
+            throw 'The previous update transaction still needs normal startup recovery.'
+        }
+    }
+    $preference = Join-Path $root 'config/motiquies-auto-update.txt'
+    Assert-UnlinkedPath $preference $root
+    if ((Test-Path -LiteralPath $preference) -and (Get-Content -LiteralPath $preference -Raw).Trim() -ne 'on') {
+        throw 'Automatic updates are off. Enable them in the game settings before requesting a retry.'
+    }
+    $current = Join-Path $state 'current'
+    Assert-UnlinkedPath $current $root
+    if ((Test-Path -LiteralPath $current) -and (Get-Content -LiteralPath $current -Raw).Trim() -notmatch '^3\.4\.0-RC[3-7]$') {
+        throw 'This channel is outside the RC3 to RC4C recovery set.'
+    }
+    $journal = Join-Path $state 'journal.tsv'
+    Assert-UnlinkedPath $journal $root
+    $rows = @(Get-Content -LiteralPath $journal)
+    if (!$rows -or $rows.Count -gt 128) { throw 'Unexpected rollback journal size.' }
+    $paths = @{}
+    foreach ($row in $rows) {
+        $parts = $row.Split([char]9)
+        if ($parts.Length -ne 3 -or $parts[0] -notmatch '^(mods|kubejs|licenses)/[0-9A-Za-z_.+/-]+$' -or
+            $parts[0].Contains('..') -or $parts[0].Contains('//') -or
+            $parts[0] -ieq 'mods/motiquies-updater.jar' -or $paths.ContainsKey($parts[0]) -or
+            $parts[1] -notmatch '^(-|[a-f0-9]{64})$' -or $parts[2] -notmatch '^(-|[a-f0-9]{64})$') {
+            throw 'Unexpected rollback journal entry.'
+        }
+        $paths[$parts[0]] = $true
+        $live = Join-Path $root $parts[0]
+        Assert-UnlinkedPath $live $root
+        $digest = if (Test-Path -LiteralPath $live) { (Get-Sha256 $live) } else { '-' }
+        if ($digest -ine $parts[1]) { throw "Previous rollback is not intact: $($parts[0])" }
+    }
+    if (!$Apply) {
+        Write-Output "Verified $($rows.Count) rolled-back files. No changes were made."
+        return
+    }
+    $stateNames = @('stage','backup','journal.tsv','engine.bin','plan.txt','hold')
+    foreach ($name in $stateNames) { Assert-UnlinkedPath (Join-Path $state $name) $root }
+    $archive = Join-Path $state ('previous-rollback-' + [DateTime]::UtcNow.ToString('yyyyMMdd-HHmmss-fff'))
+    New-Item -ItemType Directory -Path $archive | Out-Null
+    $moved = @()
+    try {
+        foreach ($name in $stateNames) {
+            $source = Join-Path $state $name
+            if (Test-Path -LiteralPath $source) {
+                Move-Item -LiteralPath $source -Destination $archive
+                $moved = @($name) + $moved
+            }
+        }
+    } catch {
+        foreach ($name in $moved) { Move-Item -LiteralPath (Join-Path $archive $name) -Destination $state }
+        throw
+    }
+    Write-Output "Rollback archived to $archive. Start the same instance normally to retry the signed update."
+} finally {
+    $lock.Dispose()
+}
