@@ -1412,7 +1412,8 @@ body.help-article-page .article-main dt {
 body.help-article-page .article-main dd {
   margin: .35em 0 1em;
 }
-body.help-article-page .article-main :where(p, li, dd) code {
+body.help-article-page .article-main :where(p, li, dd) code,
+body.download-page .updater-guide-grid :where(p, li) code {
   padding: .1em .3em;
   border: 1px solid var(--site-line);
   border-radius: var(--site-card-radius);
@@ -1891,14 +1892,30 @@ body.download-page .updater-guide-grid {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   align-items: start;
-  gap: var(--space-4, 1rem);
+  gap: clamp(16px, 2vw, 24px);
 }
 
-body.download-page .updater-guide-grid .content-card code {
-  overflow-wrap: anywhere;
+body.download-page .updater-guide-grid > .content-card {
+  display: grid;
+  gap: 14px;
+  min-height: 0;
+  padding: clamp(20px, 2.4vw, 32px);
+  border: 1px solid var(--site-line);
+  background: var(--site-paper);
 }
 
-@media (max-width: 48rem) {
+body.download-page .updater-guide-grid > .content-card > :is(p, nav) {
+  margin: 0;
+}
+
+body.download-page .updater-guide-grid :where(p, li) code {
+  display: inline-block;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  line-height: 1.4;
+}
+
+@media (max-width: 60rem) {
   body.download-page .updater-guide-grid {
     grid-template-columns: minmax(0, 1fr);
   }
