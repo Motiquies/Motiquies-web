@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="assets/site-tokens.css?v=20261201e">
   <link rel="stylesheet" href="assets/content-system.css?v=20261202a">
   <link rel="stylesheet" href="assets/site-shell.css?v=20261201d">
-  <link rel="stylesheet" href="assets/site-unified.css?v=20261220-requirements-width">
+  <link rel="stylesheet" href="assets/site-unified.css?v=20261221-updater-cards">
   <link rel="stylesheet" href="assets/hero-effects.css?v=20261130a">
   <link rel="stylesheet" href="assets/scroll-cue.css?v=20261122b">
 </head>
@@ -78,22 +78,31 @@
           <h2 class="content-title" id="replace-updater-title"><span class="text-zh">更换游戏更新器</span><span class="text-en" lang="en">Replace the game updater</span></h2>
           <p class="content-lede"><span class="text-zh">从 RC3 到 RC4C 的任一版本，以及 3.4.0，都可在启用自动更新后直接升级到 3.4.1。全新安装 3.4.1 已内置新版更新器。</span><span class="text-en" lang="en">With automatic updates enabled, any release from RC3 through RC4C, as well as 3.4.0, can upgrade directly to 3.4.1. Fresh 3.4.1 installations already include the new updater.</span></p>
         </div>
-        <article class="content-card">
-          <h3><span class="text-zh">自动更换</span><span class="text-en" lang="en">Automatic replacement</span></h3>
-          <p><span class="text-zh">看到 3.4.1 主菜单后正常退出，下次启动会确认更新。随后正常退出时，客户端会备份并自动更换原版更新器。原来的存档、设置、地图、JEI 收藏和自加模组均保留。已经通过增量升级到 3.4.1 的玩家也会收到这项更新。</span><span class="text-en" lang="en">Quit normally after reaching the 3.4.1 title screen. The next launch confirms the update. On the following normal exit, the game backs up and replaces the original updater. Your saves, settings, maps, JEI bookmarks and extra mods are kept. Players who already upgraded in place to 3.4.1 will receive this update, too.</span></p>
-          <h3><span class="text-zh">手动恢复</span><span class="text-en" lang="en">Manual recovery</span></h3>
-          <p><span class="text-zh">如果自动更新曾因异常进入回退保护，或者使用的是自定义更新器，可以先用 3.4.1 的完整包建立新实例，再通过「Motiquies 数据迁移」导入个人资料。需要恢复同一实例时，也可使用下面的独立更新器。</span><span class="text-en" lang="en">If your instance is held after a failed update or uses a custom updater, you can import the full 3.4.1 pack into a new instance and use Motiquies Data Migration. The standalone updater below is also available for recovery within the same instance.</span></p>
-          <ol class="release-next-list">
-            <li><span class="text-zh">先启动当前实例，确认主菜单显示 3.4.1，再完全退出游戏。</span><span class="text-en" lang="en">Launch your current instance and check that the main menu shows 3.4.1. Then quit the game completely.</span></li>
-            <li><span class="text-zh">从启动器打开这个实例的游戏目录，再进入 <code>mods</code> 文件夹。把原来的 <code>motiquies-updater.jar</code> 复制到 <code>mods</code> 以外的位置备份。</span><span class="text-en" lang="en">Open the game directory for this instance from your launcher, then open <code>mods</code>. Back up the existing <code>motiquies-updater.jar</code> outside <code>mods</code>.</span></li>
-            <li><span class="text-zh">下载并解压独立更新器 ZIP，将里面的 <code>motiquies-updater.jar</code> 放进 <code>mods</code> 并覆盖同名文件。保留 <code>.motiquies-update</code>、个人配置和存档。</span><span class="text-en" lang="en">Download and extract the standalone updater ZIP. Copy its <code>motiquies-updater.jar</code> into <code>mods</code> and replace the existing file. Keep <code>.motiquies-update</code>, your settings and saves.</span></li>
-            <li><span class="text-zh">重新启动同一实例。若更换后启动异常，退出游戏，将备份的 JAR 放回原处。</span><span class="text-en" lang="en">Restart the same instance. If it fails to start after the replacement, quit and restore the JAR you backed up.</span></li>
-          </ol>
-          <nav class="download-primary-actions" aria-label="独立更新器 / Standalone updater">
-            <a class="action-link" href="https://github.com/Motiquies/Motiquies-web/releases/download/v3.4.1/Motiquies-Updater-3.4.1.zip"><span class="text-zh">下载独立更新器 ZIP</span><span class="text-en" lang="en">Download standalone updater ZIP</span></a>
-            <a class="action-link" href="https://github.com/Motiquies/Motiquies-web/releases/download/v3.4.1/Motiquies-Updater-3.4.1.sha256"><span class="text-zh">下载 SHA-256</span><span class="text-en" lang="en">Download SHA-256</span></a>
-          </nav>
-        </article>
+        <div class="updater-guide-grid">
+          <article class="content-card" aria-labelledby="automatic-updater-title">
+            <h3 id="automatic-updater-title"><span class="text-zh">自动更换</span><span class="text-en" lang="en">Automatic replacement</span></h3>
+            <ol class="release-next-list">
+              <li><span class="text-zh">开启自动更新，进入 3.4.1 主菜单后正常退出。</span><span class="text-en" lang="en">Enable automatic updates, reach the 3.4.1 title screen, then quit normally.</span></li>
+              <li><span class="text-zh">再次启动同一实例，让本次更新完成确认。</span><span class="text-en" lang="en">Launch the same instance again to confirm the update.</span></li>
+              <li><span class="text-zh">下次正常退出时，客户端会备份并自动更换旧更新器。</span><span class="text-en" lang="en">On the next normal exit, the client backs up and replaces the old updater.</span></li>
+            </ol>
+            <p><span class="text-zh">存档、设置、地图、JEI 收藏和自加模组均保留。已增量升级到 3.4.1 的玩家也会收到这项更新。</span><span class="text-en" lang="en">Your saves, settings, maps, JEI bookmarks and extra mods are kept. Players who already upgraded in place to 3.4.1 will receive this update, too.</span></p>
+          </article>
+          <article class="content-card" aria-labelledby="manual-updater-title">
+            <h3 id="manual-updater-title"><span class="text-zh">手动恢复</span><span class="text-en" lang="en">Manual recovery</span></h3>
+            <p><span class="text-zh">如果自动更新曾因异常进入回退保护，或者使用的是自定义更新器，可以先用 3.4.1 的完整包建立新实例，再通过「Motiquies 数据迁移」导入个人资料。需要恢复同一实例时，也可使用下面的独立更新器。</span><span class="text-en" lang="en">If your instance is held after a failed update or uses a custom updater, you can import the full 3.4.1 pack into a new instance and use Motiquies Data Migration. The standalone updater below is also available for recovery within the same instance.</span></p>
+            <ol class="release-next-list">
+              <li><span class="text-zh">先启动当前实例，确认主菜单显示 3.4.1，再完全退出游戏。</span><span class="text-en" lang="en">Launch your current instance and check that the main menu shows 3.4.1. Then quit the game completely.</span></li>
+              <li><span class="text-zh">从启动器打开这个实例的游戏目录，再进入 <code>mods</code> 文件夹。把原来的 <code>motiquies-updater.jar</code> 复制到 <code>mods</code> 以外的位置备份。</span><span class="text-en" lang="en">Open the game directory for this instance from your launcher, then open <code>mods</code>. Back up the existing <code>motiquies-updater.jar</code> outside <code>mods</code>.</span></li>
+              <li><span class="text-zh">下载并解压独立更新器 ZIP，将里面的 <code>motiquies-updater.jar</code> 放进 <code>mods</code> 并覆盖同名文件。保留 <code>.motiquies-update</code>、个人配置和存档。</span><span class="text-en" lang="en">Download and extract the standalone updater ZIP. Copy its <code>motiquies-updater.jar</code> into <code>mods</code> and replace the existing file. Keep <code>.motiquies-update</code>, your settings and saves.</span></li>
+              <li><span class="text-zh">重新启动同一实例。若更换后启动异常，退出游戏，将备份的 JAR 放回原处。</span><span class="text-en" lang="en">Restart the same instance. If it fails to start after the replacement, quit and restore the JAR you backed up.</span></li>
+            </ol>
+            <nav class="download-primary-actions" aria-label="独立更新器 / Standalone updater">
+              <a class="action-link" href="https://github.com/Motiquies/Motiquies-web/releases/download/v3.4.1/Motiquies-Updater-3.4.1.zip"><span class="text-zh">下载独立更新器 ZIP</span><span class="text-en" lang="en">Download standalone updater ZIP</span></a>
+              <a class="action-link" href="https://github.com/Motiquies/Motiquies-web/releases/download/v3.4.1/Motiquies-Updater-3.4.1.sha256"><span class="text-zh">下载 SHA-256</span><span class="text-en" lang="en">Download SHA-256</span></a>
+            </nav>
+          </article>
+        </div>
       </div>
     </section>
 

@@ -1886,3 +1886,20 @@ body:is(.home-page, .mods-page, .history-page, .join-page, .resource-page)
   }
   body.rules-page .rules-backdrop { height: 100%; }
 }
+
+body.download-page .updater-guide-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: var(--space-4, 1rem);
+}
+
+body.download-page .updater-guide-grid .content-card code {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 48rem) {
+  body.download-page .updater-guide-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
