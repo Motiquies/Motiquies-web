@@ -70,6 +70,7 @@
     recipe_set_diagnostic: 'https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/legacy/recipe-set-diagnostic',
     respawn_pitch_compat: 'https://github.com/Motiquies/Motiquies-OpenSource/tree/main/archive/migration-baseline/projects/ports/respawn-pitch-compat',
     toms_storage: 'https://github.com/Motiquies/Toms-Storage',
+    touhou_little_maid: 'https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/neoforge-1.21.1/tlm-patchouli-spawn-box-balance--main',
     waypoint_fire_equivalence: 'https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/server-guards/waypoint-fire-equivalence',
     worldedit: 'https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/neoforge-1.21.1/worldedit-direction-property-fix--main',
     xiyuslogin: 'https://github.com/Motiquies/XiyusLogin-Auto-Session-OTA',
@@ -96,6 +97,7 @@
     mishanguc_pale_oak_equivalence: 'https://github.com/SolidBlock-cn/mishanguc',
     mr_potted_farms: 'https://modrinth.com/datapack/potted-farms',
     toms_storage: 'https://github.com/tom5454/Toms-Storage',
+    touhou_little_maid: 'https://github.com/TartaricAcid/TouhouLittleMaid',
     worldedit: 'https://enginehub.org/worldedit/',
     yuushya: 'https://modrinth.com/mod/yuushya-townscape',
     zstdnet: 'https://www.curseforge.com/minecraft/mc-mods/zstdnet'
@@ -103,7 +105,8 @@
 
   const maintenanceLabels = {
     immersive_paintings: ['F7 翻译改动', 'F7 translation changes'],
-    yuushya: ['Patchouli 补丁', 'Patchouli patch']
+    yuushya: ['Patchouli 补丁', 'Patchouli patch'],
+    touhou_little_maid: ['Patchouli 修复', 'Patchouli fix']
   };
 
   const descriptions = {
@@ -127,6 +130,10 @@
     mineastr: {
       zh: 'Hgit-1 原作，由 Guliac_Chenut 与 YU322142 共同维护，连接 AstrBot 与游戏聊天，提供按玩家语言翻译、内联图片、告示牌与画框译文；F8 可设置图片接收、聊天外观和截图隐私。',
       en: 'A fork by Hgit-1, co-maintained by Guliac_Chenut and YU322142, bridging AstrBot and game chat, with per-player translation, inline images and sign/painting translations. F8 controls image reception, chat appearance and screenshot privacy.'
+    },
+    touhou_little_maid: {
+      zh: '东方女仆模组；本服客户端补丁修正 1.5.3 手册中指向已移除生成箱祭坛配方的两页内容，避免渲染报错。',
+      en: 'Touhou Little Maid; the client patch fixes two 1.5.3 guidebook pages that referenced the removed spawn-box altar recipe.'
     },
     zstdnet: {
       zh: '使用 ZSTD 压缩 Minecraft 连接流量并提供流量统计；当前为本地 framefix 兼容构建，链接指向独立帧兼容补丁工具。',
