@@ -7,6 +7,6 @@
 
 仓库收录正式导航中的页面、帮助文章和网页素材。客户端 ZIP 与 SHA-256 校验文件可从官网的 `/downloads/` 和 [GitHub Releases](https://github.com/Motiquies/Motiquies-web/releases) 下载。模组、字体、图标与上游项目的署名和许可见相应页面和素材目录。
 
-[RC3 离线复建工具和外部依赖](https://github.com/Motiquies/Motiquies-OpenSource/tree/main/rebuild/rc3) · [客户端、服务端组件与许可](https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/rc3) · [标识系统](https://github.com/Motiquies/Motiquies-Sign-System)
+[3.4.1 双端重建入口和外部依赖](https://github.com/Motiquies/Motiquies-OpenSource/blob/main/rebuild/stable-3.4.1/README.md) · [客户端、服务端组件与许可](https://github.com/Motiquies/Motiquies-OpenSource/blob/main/modules/README.md) · [标识系统](https://github.com/Motiquies/Motiquies-Sign-System)
 
 `main` 收到提交后，GitHub Actions 将网站发布到现有 Linux 服务器。部署方式及回退命令见[部署说明](deploy/README.md)，更新内容见[变更记录](CHANGELOG.md)。
