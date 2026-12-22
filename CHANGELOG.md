@@ -1,5 +1,9 @@
 # 官网变更记录
 
+## 2026-12-22
+
+- 模组目录的源码与项目链接统一指向 `Motiquies` 组织下的公开仓库：已整合进 `Motiquies-OpenSource` 的组件改用对应的规范模块或迁移归档路径，独立维护项目（MineAstr、Toms-Storage、ImmersivePaintings、Chest-Colorizer、Create-Dynamic-Blocking、XiyusLogin OTA、ZstdNet 工具）标明独立维护入口，并补齐所有此前缺少公开链接的模组条目；Touhou Little Maid 条目补充指向本服 Patchouli 修复源码及上游项目。
+
 ## 2026-12-19
 
 - RC4B 后台下载 Nostalgia v5.1，修复升级后的标题、绑定提示及 F8 冲突，保留已有配色。安卓端增加加载页点击保护。
