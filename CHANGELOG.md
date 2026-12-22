@@ -1,5 +1,9 @@
 # 官网变更记录
 
+## 2026-12-23
+
+- 模组页整理公开源码入口：移除过时的「从 RC2 重建 RC3」构建入口，将原四个按钮更新为「模组源码与许可」「3.4.1 来源核对」「公开复现范围」「完整公开源码」；同时将页面上方的复建说明更新到 3.4.1。以后发布新版本时需同步更新这组按钮的版本号与链接。
+
 ## 2026-12-22
 
 - 模组目录的源码与项目链接统一指向 `Motiquies` 组织下的公开仓库：已整合进 `Motiquies-OpenSource` 的组件改用对应的规范模块或迁移归档路径，独立维护项目（MineAstr、Toms-Storage、ImmersivePaintings、Chest-Colorizer、Create-Dynamic-Blocking、XiyusLogin OTA、ZstdNet 工具）标明独立维护入口，并补齐所有此前缺少公开链接的模组条目；Touhou Little Maid 条目补充指向本服 Patchouli 修复源码及上游项目。
