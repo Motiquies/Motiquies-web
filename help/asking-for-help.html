@@ -70,8 +70,18 @@
         </div>
         <figure class="media-frame article-media"><a href="assets/help/20261123/android-09-logs.png" target="_blank" rel="noreferrer"><img src="assets/help/20261123/android-09-logs.png" alt="MuMu 模拟器截图：Zalith 版本概览中的运行日志、日志文件夹和崩溃报告文件夹。" data-alt-zh="MuMu 模拟器截图：Zalith 版本概览中的运行日志、日志文件夹和崩溃报告文件夹。" data-alt-en="MuMu emulator screenshot: running logs, log folder and crash report folder in Zalith." loading="lazy" decoding="async"></a><figcaption class="media-caption"><span class="text-zh">MuMu 模拟器截图：Zalith 版本概览中的运行日志、日志文件夹和崩溃报告文件夹。</span><span class="text-en" lang="en">MuMu emulator screenshot: running logs, log folder and crash report folder in Zalith.</span></figcaption></figure>
       </article>
-      <article class="guide-step article-step" id="crash-logs">
+      <article class="guide-step article-step" id="updater-logs">
         <span class="step-number">02</span>
+        <div>
+          <h3><span class="text-zh">自动更新没有生效</span><span class="text-en" lang="en">Automatic updates did not apply</span></h3>
+          <p><span class="text-zh">先在主菜单的「选项」确认自动更新已开启，每次启动后正常退出。更新器会在启动时确认上一轮结果，下一次启动再检查新一步；从 RC3 至 3.4.0 升级还要经过 3.4.1 兼容通道，重复正常启动直到主菜单显示 3.4.3 属于正常流程。若刚看到更新提示，先按这个流程再启动两次，并记录每次主菜单显示的版本。</span><span class="text-en" lang="en">First check that automatic updates are on under Options and quit normally after each launch. The updater confirms the previous result at startup and checks for the next step on the following launch. RC3 through 3.4.0 also pass through the 3.4.1 compatibility channel, so repeating normal launches until the title screen shows 3.4.3 is expected. If an update was just offered, start and quit twice more and note the version shown on each title screen.</span></p>
+          <p><span class="text-zh">连续正常启动 3 次后仍停在旧版、更新下载失败或更新后回退时，先不要删除实例目录里的 <code>.motiquies-<wbr>update</code> 文件夹。把它里面的 <code>current</code>、<code>healthy</code>、<code>pending</code>、<code>hold</code>（存在时）、<code>events.log</code> 和 <code>journal.tsv</code> 原样复制出来，再附上当次的 <code>logs/<wbr>latest.log</code>。这些文件记录了更新器当前版本、待确认步骤、回退标记和每次检查结果。</span><span class="text-en" lang="en">If the game still shows an older version after three normal launches, or an update fails to download or rolls back, do not delete the <code>.motiquies-<wbr>update</code> folder in the instance directory. Copy <code>current</code>, <code>healthy</code>, <code>pending</code>, <code>hold</code> (if present), <code>events.log</code> and <code>journal.tsv</code> from it as they are, and attach <code>logs/<wbr>latest.log</code> from that attempt. These files record the updater’s current version, pending step, rollback marker and check results.</span></p>
+          <p><span class="text-zh">反馈时写明：实例来源（例如从 RC3 或 3.4.2 升级，或全新安装）、主菜单实际显示的版本、启动器和实例路径（可遮住用户名）、自动更新开关是否开启、已经正常启动和退出的次数，以及是否运行过更新重试脚本或手动替换过更新器。附上自动更新开关与主菜单版本截图；保存和发送前遮住账号、令牌与其他私人信息。</span><span class="text-en" lang="en">Include where the instance came from (for example upgraded from RC3 or 3.4.2, or a fresh install), the exact version shown on the title screen, your launcher and instance path (you may hide your username), whether automatic updates are on, how many normal launches and quits you completed, and whether you ran the update retry script or replaced the updater manually. Attach screenshots of the automatic-update switch and title-screen version. Redact accounts, tokens and other private details before saving or sharing.</span></p>
+          <p><span class="text-zh">Windows 上从 RC3 至 RC4C 升级后又退回旧版的实例，先按<a href="server-download.html#replace-updater">更新器教程</a>检查回退记录；反馈时注明是否运行过重试脚本和结果。安卓或手动替换更新器后仍无法更新时，可以保留旧实例，用 3.4.3 新包建立新实例，再通过「Motiquies 数据迁移」导入个人资料。整理好的资料按上面的反馈模板发到 QQ 或 Discord 群组。</span><span class="text-en" lang="en">On Windows, if an instance from RC3 through RC4C upgraded and later returned to the older version, use the <a href="server-download.html#replace-updater">updater guide</a> to check the rollback record first, and mention whether the retry script was run and what it reported. On Android or after manually replacing the updater, if updating still fails, keep the old instance, create a new 3.4.3 instance and import your personal data with Motiquies Data Migration. Post the collected files in the QQ or Discord group using the report template above.</span></p>
+        </div>
+      </article>
+      <article class="guide-step article-step" id="crash-logs">
+        <span class="step-number">03</span>
         <div>
           <h3><span class="text-zh">启动失败或崩溃</span><span class="text-en" lang="en">Launch failures and crashes</span></h3>
           <p><span class="text-zh">附 <code>logs/<wbr>latest.log</code>。如果生成了同一时间的 <code>crash-reports/<wbr>*.txt</code> 或 <code>hs_err_pid*.log</code>，也一起附上。没有游戏日志时，先发启动器日志。</span><span class="text-en" lang="en">Attach <code>logs/<wbr>latest.log</code> and any matching <code>crash-reports/<wbr>*.txt</code> or <code>hs_err_pid*.log</code>. If the game never created a log, send the launcher log.</span></p>
@@ -86,7 +96,7 @@
         </div>
       </article>
       <article class="guide-step article-step" id="connection-logs">
-        <span class="step-number">03</span>
+        <span class="step-number">04</span>
         <div>
           <h3><span class="text-zh">联机、地图与远景</span><span class="text-en" lang="en">Multiplayer, maps and distant terrain</span></h3>
           <p><span class="text-zh">写明服务器线路、维度和坐标，附出错那次的 <code>latest.log</code>。断线时请附上断线提示。Xaero 地图问题请补充下载范围、地表或洞穴层，以及是否暂停过或换过线。DH 远景问题请注明光影名称及版本，并提供同一位置关闭光影或 DH 绘制后的截图。</span><span class="text-en" lang="en">Include the server route, dimension, coordinates and <code>latest.log</code> from that session. If you were disconnected, include the disconnect message. For Xaero, list the download range, surface or cave layer, and whether you paused or switched routes. For DH, give the shader name and version and include comparison screenshots from the same spot with shaders or DH rendering turned off.</span></p>
@@ -116,6 +126,7 @@
 线路、维度、位置：
 复现步骤：
 最近的更新或设置改动：
+自动更新问题：实例来源、主菜单版本、自动更新开关、.motiquies-update 状态文件
 已尝试的方法与结果：
 预期结果：
 实际结果：
@@ -128,6 +139,7 @@ Time and frequency:
 Route, dimension, position:
 Steps to reproduce:
 Recent updates or settings changes:
+Auto-update issue: instance origin, title-screen version, auto-update switch, .motiquies-update state files
 What I tried and the result:
 Expected result:
 Actual result:
