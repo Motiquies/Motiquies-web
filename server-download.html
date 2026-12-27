@@ -460,8 +460,8 @@
               <h3>2.2.5</h3>
               <p><span class="text-zh">两种安装方式</span><span class="text-en" lang="en">Two ways to install</span></p>
               <ul class="release-changes">
-                <li><span class="text-zh">Full 版内置机械动力航空学、Sable 和汤姆存储的适配版本。Tiny 版只内置 MCSync 2.0.1，其他内容由启动器和同步服务获取。</span><span class="text-en" lang="en">Full bundles Create Aeronautics, Sable and an adapted build of Tom’s Simple Storage. Tiny bundles only MCSync 2.0.1 and relies on the launcher and sync service for the rest.</span></li>
-                <li><span class="text-zh">1.x 和 2.x 的记录根据留存客户端整理。部分旧包依赖当时的同步服务，今天可能无法完成安装。请用独立实例查看历史版本。</span><span class="text-en" lang="en">The 1.x and 2.x notes are based on archived clients. Some older packs depend on services that may no longer work. Use a separate instance for historical versions.</span></li>
+                <li><span class="text-zh">Full 版内置机械动力航空学、Sable 和汤姆存储的适配版本。Tiny 版只内置 MCSync 2.0.1，原先由启动器和同步服务获取其余内容。</span><span class="text-en" lang="en">Full bundles Create Aeronautics, Sable and an adapted build of Tom’s Simple Storage. Tiny bundles only MCSync 2.0.1 and relied on the launcher and sync service for the rest.</span></li>
+                <li><span class="text-zh">1.x 和 2.x 的记录根据留存客户端整理。<strong>MCSync 依赖的下载服务已终止。</strong>依赖该服务的旧包无法自动补齐文件。如有 Full 版，请优先选择。请用独立实例查看历史版本。</span><span class="text-en" lang="en">The 1.x and 2.x notes are based on archived clients. <strong>The download service used by MCSync has shut down.</strong> Older packs that rely on it can no longer fetch missing files. Choose Full when available. Use a separate instance for historical versions.</span></li>
               </ul>
             </div>
           </article>
@@ -471,7 +471,7 @@
               <h3>2.2.2</h3>
               <p><span class="text-zh">整合包分为 Full 和 Tiny</span><span class="text-en" lang="en">Full and Tiny packages</span></p>
               <ul class="release-changes">
-                <li><span class="text-zh">Full 版将 Connector 从 2.0.0-beta.16 更新到 beta.17。Tiny 版的下载清单列有 180 项依赖，Full 版列有 216 项。另有约 8.3 MB 的 Tiny 版，仅内置 MCSync 2.0.1，需联网获取其余内容。</span><span class="text-en" lang="en">Full updates Connector from 2.0.0-beta.16 to beta.17. The Tiny manifest lists 180 downloads and Full lists 216. A separate 8.3 MB Tiny build bundles only MCSync 2.0.1 and downloads the rest online.</span></li>
+                <li><span class="text-zh">Full 版将 Connector 从 2.0.0-beta.16 更新到 beta.17。Tiny 版的下载清单列有 180 项依赖，Full 版列有 216 项。另有约 8.3 MB 的 Tiny 版，仅内置 MCSync 2.0.1，所需的 MCSync 下载服务现已终止，无法自动补齐文件。</span><span class="text-en" lang="en">Full updates Connector from 2.0.0-beta.16 to beta.17. The Tiny manifest lists 180 downloads and Full lists 216. A separate 8.3 MB Tiny build bundles only MCSync 2.0.1 and can no longer fetch the rest because the MCSync download service has shut down.</span></li>
               </ul>
             </div>
           </article>
@@ -511,7 +511,7 @@
               <h3>2.0.2</h3>
               <p><span class="text-zh">增加独立安装包</span><span class="text-en" lang="en">Standalone package</span></p>
               <ul class="release-changes">
-                <li><span class="text-zh">除同步版外，还提供不依赖 MCSync 的完整版。完整版内置机械动力航空学和 Sable，启动器仍需联网下载清单中的依赖。</span><span class="text-en" lang="en">A Full build without MCSync joined the sync edition. It bundles Create Aeronautics and Sable. The launcher still needs an internet connection for the listed dependencies.</span></li>
+                <li><span class="text-zh">同步版依赖的 MCSync 下载服务已终止。当时还提供不依赖 MCSync 的完整版。完整版内置机械动力航空学和 Sable，启动器仍需联网下载清单中的依赖。</span><span class="text-en" lang="en">The MCSync download service has shut down. The Full build does not depend on it. It bundles Create Aeronautics and Sable. The launcher still needs an internet connection for the listed dependencies.</span></li>
               </ul>
             </div>
           </article>
@@ -521,7 +521,7 @@
               <h3>2.0.0 – 2.0.1</h3>
               <p><span class="text-zh">迁回 Minecraft 1.21.1</span><span class="text-en" lang="en">Moving back to Minecraft 1.21.1</span></p>
               <ul class="release-changes">
-                <li><span class="text-zh">客户端从 Fabric 1.21.11 转向 NeoForge 21.1.241，使用 MCModSync 1.9.3 同步模组、资源包和服务器列表。<a href="server-history.html">了解这次迁移</a>。</span><span class="text-en" lang="en">The client moved from Minecraft 1.21.11 on Fabric to 1.21.1 on NeoForge 21.1.241. MCModSync 1.9.3 handled mods, resource packs and server lists. <a href="server-history.html">Read the migration story</a>.</span></li>
+                <li><span class="text-zh">客户端从 Fabric 1.21.11 转向 NeoForge 21.1.241，曾使用 MCModSync 1.9.3 同步模组、资源包和服务器列表。MCSync 下载服务现已终止。<a href="server-history.html">了解这次迁移</a>。</span><span class="text-en" lang="en">The client moved from Minecraft 1.21.11 on Fabric to 1.21.1 on NeoForge 21.1.241. MCModSync 1.9.3 handled mods, resource packs and server lists. The MCSync download service has shut down. <a href="server-history.html">Read the migration story</a>.</span></li>
               </ul>
             </div>
           </article>
@@ -531,7 +531,7 @@
               <h3>1.5.0 – 1.5.1</h3>
               <p><span class="text-zh">轻量分发</span><span class="text-en" lang="en">Smaller downloads</span></p>
               <ul class="release-changes">
-                <li><span class="text-zh">1.5.0 Tiny 使用 Prism 实例格式，内置 MCModSync 1.8.4。1.5.1 留存的是带 manifest.json 的 ZIP，两版都使用 Fabric Loader 0.19.3。</span><span class="text-en" lang="en">The 1.5.0 Tiny Prism instance bundles MCModSync 1.8.4. The surviving 1.5.1 ZIP uses a manifest.json file. Both use Fabric Loader 0.19.3.</span></li>
+                <li><span class="text-zh">1.5.0 Tiny 使用 Prism 实例格式，内置 MCModSync 1.8.4。MCSync 下载服务现已终止。1.5.1 留存的是带 manifest.json 的 ZIP，两版都使用 Fabric Loader 0.19.3。</span><span class="text-en" lang="en">The 1.5.0 Tiny Prism instance bundles MCModSync 1.8.4. The MCSync download service has shut down. The surviving 1.5.1 ZIP uses a manifest.json file. Both use Fabric Loader 0.19.3.</span></li>
               </ul>
             </div>
           </article>
