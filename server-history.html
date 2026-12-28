@@ -14,7 +14,7 @@
     }
   </script>
   <link rel="stylesheet" href="assets/site-tokens.css?v=20261201e">
-  <link rel="stylesheet" href="assets/pages/history.css?v=20261201c">
+  <link rel="stylesheet" href="assets/pages/history.css?v=20261228a">
   <link rel="stylesheet" href="assets/content-system.css?v=20261201e">
   <link rel="stylesheet" href="assets/site-shell.css?v=20261201d">
   <link rel="stylesheet" href="assets/site-unified.css?v=20261201e">
@@ -47,7 +47,7 @@
       <div class="hero-note">
         <strong><span class="lang-zh">从一次月考后的提问开始</span><span class="lang-en" lang="en">A question after an exam</span></strong>
         <span class="hero-note-copy"><span class="text-zh">经历免费托管、雨云、Paper、Geyser 与 Fabric 后，现运行 NeoForge 1.21.1；每次迁移都保留了玩家数据。</span><span class="text-en" lang="en">After free hosting, RainYun, Paper, Geyser and Fabric, the server now runs NeoForge 1.21.1, with player data preserved through every migration.</span></span>
-        <span class="hero-range"><span class="lang-zh">2025.07.08 · 23:36 → 2026.12.13</span><span class="lang-en" lang="en">2025.07.08 · 23:36 → 2026.12.13</span></span>
+        <span class="hero-range"><span class="lang-zh">2025.07.08 · 23:36 至今</span><span class="lang-en" lang="en">Since 8 July 2025 · 23:36</span></span>
         <div class="hero-actions">
           <a class="action-link primary" href="server-join.html"><span class="lang-zh">加入服务器</span><span class="lang-en" lang="en">Join</span><span aria-hidden="true">↗</span></a>
           <a class="action-link" href="server-mods.html"><span class="lang-zh">浏览模组</span><span class="lang-en" lang="en">Explore mods</span><span aria-hidden="true">↗</span></a>
@@ -110,9 +110,10 @@
             <div class="section-kicker"><span class="lang-zh">时间线</span><span class="lang-en" lang="en">Timeline</span></div>
             <h2 id="timeline-title"><span class="lang-zh">从原版服，到今天。</span><span class="lang-en" lang="en">From vanilla to today.</span></h2>
           </div>
-          <p><span class="text-zh">托管掉线、性能限制和版本兼容问题推动了几次迁移。</span><span class="text-en" lang="en">We moved the server several times because of hosting outages, performance limits and version compatibility.</span></p>
+          <p><span class="text-zh">从第一次搬服到多人协作开发，这里记下改变服务器走向的时刻。</span><span class="text-en" lang="en">These milestones trace how the server changed, from our first move to a new host to building Motiquies as a team.</span></p>
         </div>
 
+        <!-- 只收录改变服务器发展方向的事件。常规版本发布、模组调整与修复写入 server-download.html#changelog。 -->
         <div class="timeline">
           <article class="history-event" id="opening">
             <div class="event-date">
@@ -248,7 +249,7 @@
             <div class="event-copy">
               <span class="event-index">07</span>
               <h3><span class="lang-zh">为更广玩法，决定回到 1.21.1</span><span class="lang-en" lang="en">Choosing 1.21.1 for a broader modded world</span></h3>
-              <p><span class="text-zh">2026 年 8 月 7 日，管理组正式决定将服务器降级至 NeoForge 1.21.1，并随即启动反向移植与数据转移。新的运行阶段迁入 Idad Wind 托管，社区参与捐助、测试和模组适配。</span><span class="text-en" lang="en">On August 7, 2026, the team formally decided to move the server back to NeoForge 1.21.1 and began the backporting and data-migration work. This new phase moved to Idad Wind hosting, with community contributions to donations, testing and mod adaptations.</span></p>
+              <p><span class="text-zh">2026 年 8 月 7 日，管理组正式决定将服务器降级至 NeoForge 1.21.1，并随即启动反向移植与数据转移。服务器迁往 IdadWind 托管。社区成员参与捐助、测试和模组适配，所有玩家的数据都随世界一起迁到了旧版本。</span><span class="text-en" lang="en">On August 7, 2026, the team formally decided to move the server back to NeoForge 1.21.1 and began the backporting and data-migration work. IdadWind took over hosting. Community members donated, tested the migration and helped port mods. The world and all player data made the move to the older version together.</span></p>
               <p><span class="text-zh">随着出生点重新规划，玩家陆续拆除了附近许多原版生电设施，为新的出生点建筑和工业产区腾出空间。原版物品分类设施则保留了下来，后来接入汤姆存储，成为大仓库里的一个分仓。</span><span class="text-en" lang="en">Players dismantled many of the original redstone builds around spawn to make room for new spawn buildings and an industrial district. They kept the vanilla item sorter and later connected it to the larger Tom’s Simple Storage warehouse.</span></p>
               <ul class="event-tags" aria-label="阶段标签 / Stage tags">
                 <li>NeoForge 1.21.1</li>
@@ -257,19 +258,37 @@
               </ul>
             </div>
           </article>
-          <article class="history-event is-current" id="today" data-history-snapshot>
+
+          <article class="history-event" id="shared-client">
             <div class="event-date">
-              <time datetime="2026-12-25">2026.12.25</time>
-              <span><span class="text-zh">当前正式版</span><span class="text-en" lang="en">Current release</span></span>
+              <time datetime="2026-11-26">2026.11.26</time>
+              <span><span class="lang-zh">跨平台游玩</span><span class="lang-en" lang="en">Cross-platform play</span></span>
             </div>
             <div class="event-copy">
-              <h3 id="current-title">3.4.3</h3>
-              <p><span class="text-zh">12 月 25 日发布 3.4.3 正式版。Gamma Zone 更新至 1.2.0（网络协议 10），新增虚拟补光 2.0、片区色彩调色、路径追踪光影保护、按片区防刷怪和自定义进出提示，并改进多人服务器的亮度生效确认与自动夜视兜底。3.4.2 可增量升级，3.4.1 可直接更新，RC3 至 3.4.0 经 3.4.1 兼容通道分步升级。</span><span class="text-en" lang="en">Motiquies 3.4.3 released on December 25. Gamma Zone updates to 1.2.0 (protocol 10) with virtual block-light 2.0, per-zone colour grading, path-tracing shader protection, per-zone mob-spawn blocking and custom entry/leave prompts, plus render confirmation and automatic night-vision fallback on modded servers. 3.4.2 updates incrementally, 3.4.1 updates directly, and RC3 through 3.4.0 upgrade in steps through the 3.4.1 compatibility channel.</span></p>
-              <p><span class="text-zh">此前，11 月 30 日开始测试，12 月 11 日发布首个候选版，12 月 13 日加入「梦想与欲望」和工厂控制器。3.4.0 将上游整合包升级到 Mechanomania 1.1.13.1，引入幻翼物流，并将 Minecraft 26.3 的部分玩法反向移植到 1.21.1，包括三色杨树、随群系变化的废弃营地，以及羊毛和混凝土楼梯、台阶。</span><span class="text-en" lang="en">Earlier, testing began on November 30, with RC1 on December 11 and Dreams &amp; Desires and Factory Controller on December 13. Motiquies 3.4.0 updated its upstream modpack to Mechanomania 1.1.13.1, adding Phantom logistics, and backported selected Minecraft 26.3 features to 1.21.1, including three poplar variants, biome-specific abandoned camps, and wool and concrete stairs and slabs.</span></p>
-              <p><span class="text-zh">12 月 14 日，RC3 将后续更新改为按需下载变动文件，为安卓加入可恢复的轻量模式。画框译文改由玩家按 F7 请求。</span><span class="text-en" lang="en">On December 14, RC3 added incremental downloads for future updates and reversible Lite settings on Android. Players can now request painting translations with F7.</span></p>
-            <p><span class="text-zh">同日从 RC2 原包和公开修改重建了 RC3 标准包、Windows 便携包及沿用的服务端升级包，三份文件逐字节一致。<a href="https://github.com/Motiquies/Motiquies-OpenSource/tree/main/rebuild/rc3">查看 RC3 复建步骤和外部依赖</a>。</span><span class="text-en" lang="en">On the same day, the RC2 archives and published changes reproduced the RC3 standard ZIP, Windows portable package and existing server overlay byte for byte. <a href="https://github.com/Motiquies/Motiquies-OpenSource/tree/main/rebuild/rc3">See the RC3 build steps and external inputs</a>.</span></p>
-              <p><a href="https://github.com/Motiquies/Motiquies-web/releases/tag/v3.4.3"><span class="text-zh">查看 3.4.3 更新记录</span><span class="text-en" lang="en">Read the 3.4.3 changes</span></a></p>
-              <p><a href="server-mods.html#gameplay"><span class="text-zh">查看现在的玩法</span><span class="text-en" lang="en">Explore the current gameplay</span></a></p>
+              <span class="event-index">08</span>
+              <h3><span class="lang-zh">电脑和安卓共用一份整合包</span><span class="lang-en" lang="en">One modpack for Windows and Android</span></h3>
+              <p><span class="text-zh">原先，手机玩家靠间歇泉从基岩版接入。如今，安卓玩家可以在手机上运行 Java 版，和电脑玩家用同一份标准整合包，回到熟悉的世界。</span><span class="text-en" lang="en">Mobile players once joined from Bedrock Edition through Geyser. With Java Edition running on Android, they could now return to the same world using the same standard modpack as Windows players.</span></p>
+            </div>
+          </article>
+
+          <article class="history-event is-current" id="turning-point">
+            <div class="event-date">
+              <time datetime="2026-12-19">2026.12.19</time>
+              <span><span class="lang-zh">开发历程转折点</span><span class="lang-en" lang="en">A turning point in development</span></span>
+            </div>
+            <div class="event-copy">
+              <span class="event-index">09</span>
+              <h3><span class="lang-zh">从这一天起，转向协作开发</span><span class="lang-en" lang="en">A new chapter for collaborative development</span></h3>
+              <p><span class="text-zh">IdadWind 的 ChatGPT 账号支持于 2026 年 12 月 19 日结束，服务器支持继续。从这一天起，动静交映转向更可持续的国产模型和多人协作开发，与 Zfwear、Karuha 和 3猫共同推进项目。</span><span class="text-en" lang="en">IdadWind’s ChatGPT account support ended on December 19, 2026. His server support continues. Since that date, Motiquies has moved to a more sustainable development setup using Chinese-developed AI models and working with Zfwear, Karuha and 3猫.</span></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="history-section is-current" id="today" aria-labelledby="current-title">
+      <div class="section-inner">
+        <h2 class="section-heading" id="current-title"><span class="text-zh">开发与社区记录</span><span class="text-en" lang="en">Development and community</span></h2>
         <div class="current-stats" aria-label="开发与社区数据 / Development and community figures">
           <div class="current-stat" data-through-release="3.1.0">
             <strong data-count="11215.5" data-count-decimals="1" data-count-suffix="M">11215.5M</strong>
@@ -290,53 +309,21 @@
         </div>
         <div class="current-service-notes">
           <section aria-labelledby="development-models-title">
-            <h4 id="development-models-title"><span class="text-zh">开发记录</span><span class="text-en" lang="en">Development</span></h4>
+            <h3 id="development-models-title"><span class="text-zh">开发记录</span><span class="text-en" lang="en">Development</span></h3>
             <p><span class="text-zh">此后至 2026 年 12 月 19 日，开发主要使用 IdadWind 提供的 ChatGPT 账号，使用过 GPT 6 Sol、GPT 6 Astra、GPT 6.1 Sol 和 GPT 6.2 Sol。Judge 也提供了部分 ChatGPT API 支持。账号使用无法统计完整 Token 用量，因此后续消耗未计入历史数字。</span><span class="text-en" lang="en">Through December 19, 2026, development primarily used the ChatGPT account provided by IdadWind, with GPT 6 Sol, GPT 6 Astra, GPT 6.1 Sol and GPT 6.2 Sol. Judge also provided some ChatGPT API support. Complete account usage cannot be measured, so later consumption is not included in the historical figure.</span></p>
             <p class="data-note"><span class="text-zh">11215.5M 是此前客户端降级与适配期间的历史开发用量，统计截至 3.1.0，大部分来自 GPT-5.6 Sol。YU322142 自费约 1000 元。统计范围为开发用量，数字为估算。M 表示百万。</span><span class="text-en" lang="en">11215.5M records the earlier client downgrade and porting work through 3.1.0, mostly using GPT-5.6 Sol. YU322142 paid about RMB 1,000 out of pocket. The figure is an estimate of development use. M stands for million.</span></p>
           </section>
           <section aria-labelledby="bot-models-title">
-            <h4 id="bot-models-title"><span class="text-zh">机器人与聊天翻译</span><span class="text-en" lang="en">Bot services and translation</span></h4>
+            <h3 id="bot-models-title"><span class="text-zh">机器人与聊天翻译</span><span class="text-en" lang="en">Bot services and translation</span></h3>
             <p><span class="text-zh">聊天翻译目前以 Gemma 4 为主，辅以 GLM 5.3。</span><span class="text-en" lang="en">Chat translation now runs mainly on Gemma 4, with GLM 5.3 as a secondary model.</span></p>
             <p><span class="text-zh">此前使用过 Deepseek V4.1-flash、GPT oss 120b 和 Gemini flash 3–3.8 系列模型。</span><span class="text-en" lang="en">Earlier models included Deepseek V4.1-flash, GPT oss 120b and the Gemini flash 3–3.8 series.</span></p>
             <p class="data-note"><span class="text-zh">机器人日均用量单独统计。</span><span class="text-en" lang="en">Daily bot usage is tracked separately.</span></p>
           </section>
         </div>
-        <div class="current-release-link"><a class="action-link" href="server-download.html#changelog"><span class="text-zh">查看客户端更新日志</span><span class="text-en" lang="en">View client release notes</span></a></div>
-            </div>
-          </article>
-          <article class="history-event" id="release-3-4-2">
-            <div class="event-date">
-              <time datetime="2026-12-23">2026.12.23</time>
-              <span><span class="text-zh">3.4.2 正式版</span><span class="text-en" lang="en">3.4.2 release</span></span>
-            </div>
-            <div class="event-copy">
-              <h3>3.4.2</h3>
-              <p><span class="text-zh">12 月 23 日发布 3.4.2 正式版。客户端加入 Simple Voice Chat 2.6.21，与服务器语音模组一致；Gamma Zone 更新至 1.0.1，增加按区域阻止生物生成、区域外可见亮度同步和自定义提示样式。3.4.1 可直接增量升级，RC3 至 3.4.0 经 3.4.1 兼容通道分步升级。</span><span class="text-en" lang="en">Motiquies 3.4.2 released on December 23. The client adds Simple Voice Chat 2.6.21 matching the server, and Gamma Zone updates to 1.0.1 with per-zone mob-spawn blocking, optional outside-visible brightness sync and custom prompt styling. 3.4.1 updates incrementally, while RC3 through 3.4.0 upgrade in steps through the 3.4.1 compatibility channel.</span></p>
-              <p><a href="https://github.com/Motiquies/Motiquies-web/releases/tag/v3.4.2"><span class="text-zh">查看 3.4.2 更新记录</span><span class="text-en" lang="en">Read the 3.4.2 changes</span></a></p>
-            </div>
-          </article>
-          <article class="history-event" id="release-3-4-1">
-            <div class="event-date">
-              <time datetime="2026-12-20">2026.12.20</time>
-              <span><span class="text-zh">3.4.1 正式版</span><span class="text-en" lang="en">3.4.1 release</span></span>
-            </div>
-            <div class="event-copy">
-              <h3>3.4.1</h3>
-              <p><span class="text-zh">12 月 20 日发布 3.4.1 正式版，新增「花梨茶话」（Karin Tea）与「伽马片区」（Gamma Zone）。RC3 至 3.4.0 的实例可在「选项」开启自动更新，并保留个人设置与存档。</span><span class="text-en" lang="en">Motiquies 3.4.1 released on December 20 with Karin Tea and Gamma Zone. Instances from RC3 through 3.4.0 can enable automatic updates in Options while keeping personal settings and saves.</span></p>
-              <p><a href="https://github.com/Motiquies/Motiquies-web/releases/tag/v3.4.1"><span class="text-zh">查看 3.4.1 更新记录</span><span class="text-en" lang="en">Read the 3.4.1 changes</span></a></p>
-            </div>
-          </article>
-          <article class="history-event" id="turning-point">
-            <div class="event-date">
-              <time datetime="2026-12-19">2026.12.19</time>
-              <span><span class="lang-zh">开发历程转折点</span><span class="lang-en" lang="en">A turning point in development</span></span>
-            </div>
-            <div class="event-copy">
-              <span class="event-index">09</span>
-              <h3><span class="lang-zh">从这一天起，转向协作开发</span><span class="lang-en" lang="en">A new chapter for collaborative development</span></h3>
-              <p><span class="text-zh">IdadWind 的 ChatGPT 账号支持于 2026 年 12 月 19 日结束，服务器支持继续。从这一天起，动静交映转向更可持续的国产模型和多人协作开发，与 Zfwear、Karuha 和 3猫共同推进项目。</span><span class="text-en" lang="en">IdadWind’s ChatGPT account support ended on December 19, 2026. His server support continues. Since that date, Motiquies has moved to a more sustainable development setup using Chinese-developed AI models and working with Zfwear, Karuha and 3猫.</span></p>
-            </div>
-          </article>
+        <div class="current-release-link">
+          <a class="action-link" href="server-download.html#changelog"><span class="text-zh">查看全部更新记录</span><span class="text-en" lang="en">All release notes</span></a>
+          <a class="action-link" href="server-mods.html#gameplay"><span class="text-zh">查看现在的玩法</span><span class="text-en" lang="en">Explore current gameplay</span></a>
+          <a class="action-link" href="https://github.com/Motiquies/Motiquies-OpenSource/tree/main/rebuild/rc3"><span class="text-zh">RC3 复建记录</span><span class="text-en" lang="en">RC3 rebuild notes</span></a>
         </div>
       </div>
     </section>

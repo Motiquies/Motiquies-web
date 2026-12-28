@@ -441,7 +441,7 @@ body.history-page .current-service-notes {
   padding-top: 24px;
   border-top: 1px solid var(--history-line);
 }
-body.history-page .current-service-notes h4 {
+body.history-page .current-service-notes h3 {
   margin: 0 0 10px;
   color: var(--history-ink);
   font-size: 16px;
@@ -461,6 +461,9 @@ body.history-page .current-service-notes .data-note {
   line-height: 1.75;
 }
 body.history-page .current-release-link {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
   margin-top: 24px;
 }
 
