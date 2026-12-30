@@ -5,3 +5,21 @@ body.help-article-page .article-main .windows-cleanup-page .article-inner > .hel
 .windows-cleanup-page .lab-photo img {display:block;max-width:100%;max-height:260px;width:auto;height:auto;object-fit:contain}
 .windows-cleanup-page .lab-photo:hover,.windows-cleanup-page .lab-photo:focus-visible {border-color:var(--site-cyan-dark)}
 @media (max-width:760px) {body.help-article-page .article-main .windows-cleanup-page .article-inner > .help-cards.lab-pair:not(dl){grid-template-columns:minmax(0,1fr)} .windows-cleanup-page .lab-photo{min-height:0}}
+
+.choice-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,30px);margin:28px 0 32px}
+.choice-board .tool-card{box-sizing:border-box;min-width:0;display:flex;flex-direction:column;gap:12px;padding:clamp(20px,2.2vw,34px);background:var(--learn-bg,#fff);border:1px solid var(--learn-edge,#dce6e5);border-top:3px solid var(--learn-accent,#0b8688);border-radius:9px;box-shadow:0 12px 30px #15384808;break-inside:avoid}
+.choice-board .tool-card h3,.choice-board .tool-card p,.practice-set details p{margin:0!important;max-width:none!important;overflow-wrap:anywhere}
+.choice-board .tool-card h3{font-size:clamp(20px,1.65vw,28px);line-height:1.42}
+.choice-board .tool-card h3 small{font:600 16px/1.45 ui-monospace,monospace;color:var(--learn-link,#066a6e);margin-right:.8em;vertical-align:middle}
+.choice-board .tool-card p,.practice-set details p,.practice-set details summary{font-size:clamp(16px,1.08vw,20px);line-height:1.71;color:var(--learn-copy,#385459)}
+.choice-board .tool-card p b{color:var(--learn-em,#1b4044);margin-inline-end:.62em;font-weight:680}
+.choice-board .tool-card p:nth-of-type(2) b,.choice-board .tool-card p:nth-of-type(4) b{color:var(--learn-link,#066a6e)}
+.choice-board .learn-links{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 24px;padding-top:10px}
+.choice-board .learn-links a{font-size:16px;line-height:1.65;color:var(--learn-link,#066a6e);font-weight:600;text-decoration-line:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.practice-set{display:grid;gap:12px;margin:23px 0 32px}
+.practice-set details{background:var(--learn-bg,#fff);border:1px solid var(--learn-edge,#dce6e5);border-radius:9px;padding:0 22px;break-inside:avoid}
+.practice-set details summary{display:list-item;cursor:pointer;font-weight:600;color:var(--learn-em,#1b4044);padding:17px 0}
+.practice-set details summary::marker{color:var(--learn-link,#066a6e)}
+.practice-set details[open] summary{color:var(--learn-link,#066a6e)}
+.practice-set details[open] p{padding:0 0 20px}
+@media (max-width:820px){.choice-board{grid-template-columns:minmax(0,1fr)}.choice-board .tool-card{padding:18px}.practice-set details{padding:0 17px}}

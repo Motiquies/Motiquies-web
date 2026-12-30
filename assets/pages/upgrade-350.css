@@ -1,0 +1,87 @@
+/* Practical update and transfer pages. Both languages share their ordinary site tokens. */
+body.download-page #replace-updater .updater-guide-grid {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  align-items: stretch;
+}
+body.download-page #replace-updater .content-card {
+  grid-template-rows: auto 1fr auto;
+  min-width: 0;
+  border-block-start: 3px solid var(--site-accent,#138f91);
+}
+body.download-page #replace-updater .article-actions {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: .7rem 1.5rem;
+  margin-block: 0;
+}
+body.download-page .upgrade-recovery {
+  display:grid;
+  gap: 1rem;
+  margin-block-start: clamp(1.25rem,2vw,2rem);
+}
+body.download-page .upgrade-recovery code,
+body.help-article-page #top .article-step kbd {
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  font: .89em/1.55 ui-monospace,Consolas,monospace;
+  border: 1px solid var(--site-line);
+  border-radius: .32em;
+  background: color-mix(in srgb,currentColor 5%,transparent);
+  color: var(--site-ink,currentColor);
+  padding: .12em .3em;
+  overflow-wrap: anywhere;
+}
+body.download-page .upgrade-recovery details,
+body.download-page .legacy-numbers {
+  border: 1px solid var(--site-line);
+  border-radius: .45rem;
+  padding: 0;
+  background: var(--site-paper);
+}
+body.download-page .upgrade-recovery details > summary,
+body.download-page .legacy-numbers > summary {
+  cursor: pointer;
+  padding: 1.25rem clamp(1rem,2vw,2rem);
+  font-weight: 650;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+body.download-page .upgrade-recovery .faq-answer,
+body.download-page .previous-number-list {
+  display: grid;
+  gap: 1rem;
+  padding: 0 clamp(1rem,2vw,2rem) 1.5rem;
+}
+body.download-page .previous-number-list {
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,10rem),1fr));
+}
+body.download-page .previous-number-list .release-entry {
+  display:block;
+  padding:.7rem;
+  border: 1px solid var(--site-line);
+  border-radius: .35rem;
+  min-width: 0;
+}
+body.download-page .previous-number-list .release-entry h3 {
+  font-size: clamp(.85rem,1.5vw,1rem);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+body.help-article-page #top .article-step :is(p, h3, figcaption) {overflow-wrap:anywhere;}
+body.help-article-page #top .article-step .article-step-detail { min-width:0; }
+body.help-article-page #top .article-step .article-step-detail figure:only-child {
+  width: 100%;
+  max-inline-size: 100%;
+  grid-column: 1/-1;
+  margin: 0;
+}
+body.help-article-page #top .article-step .article-step-detail img {
+  display: block;
+  inline-size: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+}
+@media(max-width:60rem) {
+  body.download-page #replace-updater .updater-guide-grid {grid-template-columns: minmax(0,1fr);}
+}
