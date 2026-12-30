@@ -1,19 +1,23 @@
 (() => {
   const url = new URL(window.location.href);
   const isRecipeHash = (hash) => hash === "#gameplay-recipes" || hash.startsWith("#gameplay-recipes-");
+  const articleForHash = (hash) => {
+    if (hash === "#windows-cleanup") return "windows-cleanup";
+    if (isRecipeHash(hash)) return "gameplay-recipes";
+    return null;
+  };
   const getArticle = (name) => document.getElementById(`${name}-template`);
   const article = getArticle(url.searchParams.get("article"))
-    ?? (isRecipeHash(url.hash) ? getArticle("gameplay-recipes") : null);
+    ?? getArticle(articleForHash(url.hash));
 
-  if (!(article instanceof HTMLTemplateElement)) {
-    window.addEventListener("hashchange", () => {
-      if (!isRecipeHash(window.location.hash)) return;
-      const articleUrl = new URL(window.location.href);
-      articleUrl.searchParams.set("article", "gameplay-recipes");
-      window.location.replace(articleUrl.href);
-    });
-    return;
-  }
+  window.addEventListener("hashchange", () => {
+    const name = articleForHash(window.location.hash);
+    if (!name || article === getArticle(name)) return;
+    const articleUrl = new URL(window.location.href);
+    articleUrl.searchParams.set("article", name);
+    window.location.replace(articleUrl.href);
+  });
+  if (!(article instanceof HTMLTemplateElement)) return;
 
   const main = document.getElementById("main-content");
   document.body.classList.remove("help-page");
