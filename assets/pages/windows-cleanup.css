@@ -1,0 +1,7 @@
+/* Keep evidence at a readable size without stretching small screenshots. */
+body.help-article-page .article-main .windows-cleanup-page .article-inner > .help-cards.lab-pair:not(dl) {grid-template-columns:repeat(2,minmax(0,1fr))}
+.windows-cleanup-page .article-inner :is(p,code,h3) {overflow-wrap:anywhere}
+.windows-cleanup-page .lab-photo {display:flex;align-items:center;justify-content:center;min-height:clamp(180px,21vw,286px);margin-block:18px;min-width:0;padding:12px;background:var(--site-canvas,#f1f6f6);border:1px solid var(--site-line);border-radius:5px}
+.windows-cleanup-page .lab-photo img {display:block;max-width:100%;max-height:260px;width:auto;height:auto;object-fit:contain}
+.windows-cleanup-page .lab-photo:hover,.windows-cleanup-page .lab-photo:focus-visible {border-color:var(--site-cyan-dark)}
+@media (max-width:760px) {body.help-article-page .article-main .windows-cleanup-page .article-inner > .help-cards.lab-pair:not(dl){grid-template-columns:minmax(0,1fr)} .windows-cleanup-page .lab-photo{min-height:0}}
