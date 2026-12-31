@@ -13,6 +13,10 @@
     const target = document.getElementById(location.hash.slice(1));
     const group = target && target.closest('[data-platform]');
     let selected = group ? group.dataset.platform : (active || pc);
+    if (selected === 'prism' && pc === 'pcl') {
+      selected = pc;
+      if (group) history.replaceState(null, '', '#pcl-title');
+    }
     if (languageChanged && ['pcl','prism'].includes(selected) && selected !== pc &&
         (!group || ['pcl-title','prism-title'].includes(target.id))) {
       selected = pc;
