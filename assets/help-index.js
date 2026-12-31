@@ -3,6 +3,7 @@
     const input = document.getElementById("help-search-input");
     const cards = [...document.querySelectorAll("[data-help-card]")];
     const emptyState = document.querySelector("[data-help-empty]");
+    const routes = document.getElementById("help-routes");
     if (!input || !cards.length || input.dataset.searchReady === "true") return;
     input.dataset.searchReady = "true";
 
@@ -28,6 +29,7 @@
 
     const applyFilter = () => {
       const terms = normalize(input.value).split(" ").filter(Boolean);
+      if (routes) routes.hidden = terms.length > 0;
       let visible = 0;
 
       cards.forEach((card) => {

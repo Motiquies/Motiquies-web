@@ -48,6 +48,28 @@ const types = {'.html':'text/html; charset=utf-8','.css':'text/css','.js':'appli
       await keys.locator('a[href*="#voice-chat"]').click();
       await p.locator('#voice-chat[open] .faq-answer').waitFor({state:'visible'});
       assert(await p.evaluate(() => document.documentElement.scrollWidth<=innerWidth));
+      await p.goto(base+'server-help.html?lang='+lang);
+      const route = p.locator('#help-routes');
+      await route.waitFor();
+      assert.equal(await route.locator('article').count(),3);
+      const pc = route.locator('[data-install-pc]');
+      assert((await pc.getAttribute('href')).endsWith(lang==='zh'?'#pcl-title':'#prism-title'));
+      if (lang==='zh') assert.doesNotMatch(await route.innerText(),/Prism/);
+      const search = p.locator('#help-search-input');
+      await search.fill('F7');
+      assert(await route.isHidden());
+      assert(await p.locator('[data-help-card]:visible').count()>0);
+      await search.clear();
+      assert(await route.isVisible());
+      assert(await p.evaluate(() => document.documentElement.scrollWidth<=innerWidth));
+      const paths = await route.locator('a').evaluateAll(nodes => nodes.map(n => n.href));
+      for (const href of paths) {
+        const url = new URL(href);
+        url.searchParams.set('lang',lang);
+        assert.equal(url.origin,new URL(base).origin);
+        await p.goto(url.href, {waitUntil:'domcontentloaded'});
+        await p.locator(url.hash || 'body').first().waitFor({state:'visible'});
+      }
       for (const page of ['index.html','server.html','server-history.html']) {
         await p.goto(base+page+'?lang='+lang,{waitUntil:'domcontentloaded'});
         assert.match(await p.locator('body').innerText(),/Index-Translate.*Gemma 4/);
