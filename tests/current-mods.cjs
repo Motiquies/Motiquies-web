@@ -39,7 +39,14 @@ const types = {'.html':'text/html; charset=utf-8','.css':'text/css','.js':'appli
       assert.equal(await p.locator('#mod-catalog-grid .catalog-item').count(),1);
       assert.match(await p.locator('#mod-catalog-grid').innerText(),/MineAstr/);
       assert(await p.evaluate(() => document.documentElement.scrollWidth<=innerWidth));
-      const link = await p.locator('#client-tools a[href*="#key-guide"]').getAttribute('href');
+      // Operational guidance belongs in Help. Recipe references stay with their mods.
+      const guides = await p.locator('.gameplay-area a[href]').evaluateAll(nodes => nodes
+        .map(node => node.getAttribute('href'))
+        .filter(href => /^(?:help\/|server-help\.html)/.test(href) && !href.startsWith('server-help.html?article=gameplay-recipes')));
+      assert.deepEqual(guides, []);
+      assert.equal(await p.locator('#key-guide, .quick-controls, .gameplay-area kbd').count(),0);
+      await p.goto(base+'server-help.html?lang='+lang);
+      const link = await p.locator('#help-routes a[href*="#key-guide"]').getAttribute('href');
       await p.goto(base+link.replace('?article=', '?lang='+lang+'&article='));
       const keys = p.locator('#key-guide');
       await keys.waitFor({state:'visible'});
