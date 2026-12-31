@@ -1,0 +1,101 @@
+/* Use the same reading order for both languages, direct links and search. */
+body.resource-page .keep-first {
+  --signal: #a3312e;
+  display: block;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  margin: clamp(16px, 1.9vw, 28px) 0;
+  padding: clamp(15px, 1.45vw, 25px) clamp(16px, 1.9vw, 32px);
+  border: 1px solid #ebd7ce;
+  border-inline-start: 5px solid var(--signal);
+  border-radius: 5px;
+  background: #fff9f5;
+  color: #263d43;
+  box-shadow: 0 8px 22px rgba(38, 55, 60, .035);
+  font-size: clamp(16px, 1.22vw, 20px);
+}
+body.resource-page .keep-check {
+  --signal: #904b12;
+  background: #fffaf0;
+  border-color: #eadbc6;
+  border-inline-start-color: var(--signal);
+}
+body.resource-page .keep-first > div > div {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(0, 1fr) minmax(0, auto);
+  align-items: center;
+  justify-content: flex-start;
+  gap: .5em clamp(16px, 2vw, 32px);
+  min-width: 0;
+}
+body.resource-page .keep-first strong,
+body.resource-page .keep-steps strong {
+  display: block;
+  color: var(--signal,#1c4e55);
+  font-size: 1.17em;
+  line-height: 1.45;
+  letter-spacing: normal;
+  font-weight: 700;
+}
+body.resource-page .keep-first p,
+body.resource-page .keep-steps p {
+  margin: 0;
+  max-width: unset;
+  font-size: 1em;
+  line-height: 1.68;
+  letter-spacing: normal;
+  color: #294249;
+  overflow-wrap: anywhere;
+}
+body.resource-page .keep-first a,
+body.resource-page .keep-steps a {
+  display: inline-block;
+  width: fit-content;
+  max-width: 100%;
+  text-decoration: underline;
+  text-underline-offset: .23em;
+  text-decoration-thickness: 1.5px;
+  font-size: 1em;
+  line-height: 1.8;
+  font-weight: 650;
+  color: #05656a;
+  overflow-wrap: anywhere;
+}
+body.resource-page :is(.keep-first, .keep-steps) a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+body.resource-page .keep-steps {
+  display: grid;
+  gap: clamp(14px, 1.6vw, 26px);
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  margin-block: 1.5rem;
+}
+body.resource-page .keep-steps > div {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: .8rem;
+  padding: clamp(18px, 1.65vw, 32px);
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #d6e5e7;
+  border-block-start: 3px solid #148f90;
+  border-radius: 5px;
+  font-size: clamp(16px, 1.14vw, 20px);
+  box-shadow: 0 9px 25px rgba(18, 52, 61, .04);
+}
+body.resource-page .keep-steps a { margin-top: auto; }
+body.resource-page .keep-lesson h2 { scroll-margin-top: 6rem; }
+@media (max-width: 1030px) {
+  body.resource-page .keep-first > div > div, body.resource-page .keep-steps {
+    grid-template-columns: minmax(0,1fr);
+    justify-items: start;
+  }
+  body.resource-page .keep-steps { justify-items: stretch; }
+  body.resource-page .keep-first a { padding-block: .2em; }
+}
+@media (forced-colors: active) {
+  body.resource-page .keep-first, body.resource-page .keep-steps > div { border-color: CanvasText; }
+}
