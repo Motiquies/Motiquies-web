@@ -105,3 +105,43 @@
     transform: rotate(135deg);
   }
 }
+
+/* Current controls stay together for both phone and keyboard users. */
+.quick-controls {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: clamp(.8rem,1.5vw,1.35rem);
+  margin-block: 1.35rem 2rem;
+}
+.quick-controls article {
+  padding: clamp(1rem,2vw,1.5rem);
+  border: 1px solid var(--site-line);
+  border-top: 3px solid var(--site-cyan-dark);
+  border-radius: .4rem;
+  background: var(--site-paper);
+}
+.quick-controls article h3 {
+  margin: 0 0 .6rem;
+  color: var(--site-ink);
+  font-size: clamp(1.1rem,1.5vw,1.35rem);
+  line-height: 1.45;
+}
+.quick-controls article p { margin: 0; color: var(--site-muted); line-height: 1.95; }
+.quick-controls kbd {
+  display: inline-block;
+  white-space: nowrap;
+  font: inherit;
+  font-size: .92em;
+  line-height: 1.45;
+  min-width: 1.65em;
+  padding-inline: .34em;
+  text-align: center;
+  color: #19575a;
+  border: 1px solid #b8d5d6;
+  border-bottom-width: 2px;
+  border-radius: .28em;
+  background: #fff;
+}
+@media(max-width: 52rem) {
+  .quick-controls { grid-template-columns: 1fr; }
+}

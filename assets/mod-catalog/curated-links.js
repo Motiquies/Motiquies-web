@@ -7,6 +7,11 @@
 
   const base = 'https://github.com/Motiquies/migration-collab-repo/tree/354bf6af8d186d7b154c8423cbafa3e9a28a7349/';
   const links = {
+    kaleidoscope_cookery: 'https://github.com/KaleidoscopeMods/KaleidoscopeCookery',
+    motiquies_updater: 'https://github.com/Motiquies/Motiquies-OpenSource/tree/main/tools/releases/bridge-350/updater',
+    motiquies_menus: 'https://github.com/Motiquies/Motiquies-OpenSource/tree/main/tools/releases/release-351/menus',
+    motiquies_retry: 'https://github.com/Motiquies/Motiquies-OpenSource/tree/main/tools/releases/retry-350',
+    motiquies_nether_quality: 'https://github.com/Motiquies/Motiquies-OpenSource/tree/main/tools/releases/cookery-quality-350',
     backport: 'https://github.com/Motiquies/migration-collab-repo/tree/354bf6af8d186d7b154c8423cbafa3e9a28a7349/projects/ports/content-backport-cat-serializer-fix',
     barched: 'https://github.com/Motiquies/migration-collab-repo/tree/354bf6af8d186d7b154c8423cbafa3e9a28a7349/projects/ports/barched',
     c6c: 'https://github.com/Motiquies/Motiquies-OpenSource/tree/main/rebuild/from-upstream/core_profiles.py',
@@ -25,7 +30,6 @@
     hotbath: 'https://github.com/Motiquies/migration-collab-repo/tree/354bf6af8d186d7b154c8423cbafa3e9a28a7349/projects/ports/hotbath-trigger-registry-fix',
     immersive_paintings: 'https://github.com/Motiquies/ImmersivePaintings',
     jei_list_renderer_fix: 'https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/rc3/jei-list-renderer-texture-fix',
-    kaleidoscope_cookery: 'https://github.com/Motiquies/migration-collab-repo/tree/354bf6af8d186d7b154c8423cbafa3e9a28a7349/projects/ports/kaleidoscope-cookery-1.21.1-neoforge',
     kaleidoscope_cookery_scarecrow_compat: 'https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/server-guards/kaleidoscope-cookery-scarecrow-compat',
     kaleidoscope_end: 'https://github.com/Motiquies/migration-collab-repo/tree/354bf6af8d186d7b154c8423cbafa3e9a28a7349/projects/ports/kaleidoscope-end-1.21.1-equivalence',
     kaleidoscope_nether_equivalence: 'https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/neoforge-1.21.1/kaleidoscope-nether-backport--main',
@@ -44,7 +48,6 @@
     motiquies_dnd_zh: 'https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/dnd-zh',
     motiquies_frame_pacing: 'https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/neoforge-1.21.1/frame-pacing',
     motiquies_map_facing: 'https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/rc3/map-facing',
-    motiquies_menus: 'https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/rc3/menus',
     motiquies_meter: 'https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/neoforge-1.21.1/frame-meter',
     motiquies_mobile_lite: 'https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/rc4/performance',
     motiquies_patchouli_flagged_icons: 'https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/patchouli-flagged-icons',
@@ -54,13 +57,11 @@
     motiquies_pottery_compat: 'https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/rc3/pottery',
     motiquies_punchy_tacz_lookup: 'https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/rc3/lookup-cache',
     motiquies_railways_atlas: 'https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/rc3/railways-atlas-compat',
-    motiquies_restaurant_workpoint: 'https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/restaurant-workpoint',
     motiquies_sable_android_qa: 'https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/rc4/sable-android-qa',
     motiquies_sable_portal_compat: 'https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/rc3/wilderness-sable-portal-compat',
     motiquies_shader_compat: 'https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/dh-iris-pass-compat',
     motiquies_tab_count: 'https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/rc3/gd656-online-roster',
     motiquies_tom_jei_isolation: 'https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/tom-jei-isolation',
-    motiquies_updater: 'https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/rc3/updater',
     motiquies_wilderness: 'https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/rc3/motiquies-wilderness',
     motiquies_wilderness_jei: 'https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/rc3/wilderness-dynamic-jei',
     mr_potted_farms: 'https://github.com/Motiquies/Motiquies-OpenSource/tree/main/modules/neoforge-1.21.1/potted-farms-1.21.1-equivalence--main',
@@ -104,16 +105,12 @@
   };
 
   const maintenanceLabels = {
-    immersive_paintings: ['F7 翻译改动', 'F7 translation changes'],
+    immersive_paintings: ['画框翻译联动', 'Painting translation'],
     yuushya: ['Patchouli 补丁', 'Patchouli patch'],
     touhou_little_maid: ['Patchouli 修复', 'Patchouli fix']
   };
 
   const descriptions = {
-    immersive_paintings: {
-      zh: '上传图片时可保留原色。对准画框按 F7 请求 MineAstr 翻译，再按一次取消。',
-      en: 'Upload full-colour pictures. Look at a painting and press F7 for a MineAstr translation. Press again to cancel.'
-    },
 
     barched: {
       zh: '添加 Parched、骆驼尸壳与长矛等内容。',
@@ -126,10 +123,6 @@
     chatimage: {
       zh: '在聊天栏显示图片，可与 MineAstr 的社区和 Bot 图片消息配合使用。',
       en: 'Displays images in chat and works with MineAstr community and Bot image messages.'
-    },
-    mineastr: {
-      zh: 'Hgit-1 原作，由 Guliac_Chenut 与 YU322142 共同维护，连接 AstrBot 与游戏聊天，提供按玩家语言翻译、内联图片、告示牌与画框译文；F8 可设置图片接收、聊天外观和截图隐私。',
-      en: 'A fork by Hgit-1, co-maintained by Guliac_Chenut and YU322142, bridging AstrBot and game chat, with per-player translation, inline images and sign/painting translations. F8 controls image reception, chat appearance and screenshot privacy.'
     },
     touhou_little_maid: {
       zh: '东方女仆模组；本服客户端补丁修正 1.5.3 手册中指向已移除生成箱祭坛配方的两页内容，避免渲染报错。',
