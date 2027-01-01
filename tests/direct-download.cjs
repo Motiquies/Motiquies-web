@@ -62,6 +62,28 @@ const types = {'.html':'text/html; charset=utf-8', '.css':'text/css', '.js':'app
       assert.equal(await page.locator('[data-prepare],[data-prep-status],a[data-original]').count(), 0);
       assert(!calls.some(k => /rc2-(routes|prepare)|\.jar(\?|$)|rc2-route=/.test(k)));
       assert.deepEqual(transfers, expected);
+      const archives = page.locator('details.release-archive');
+      const controls = page.locator('.archive-toggle');
+      assert.equal(await page.locator('.release-archive[open]').count(), 0);
+      assert.equal(await page.locator('#release-3-5-0 .release-changes').isVisible(), true);
+      await controls.click();
+      assert.equal(await page.locator('.release-archive[open]').count(), await archives.count());
+      const historyItems = page.locator('.release-archive .release-changes li');
+      assert((await historyItems.count()) >= 129);
+      assert(await historyItems.evaluateAll(rows => rows.every(row =>
+        row.querySelector('.text-zh')?.textContent.trim() && row.querySelector('.text-en')?.textContent.trim())));
+      assert.match(await page.locator('#release-2-2-2').innerText(), /MCSync.*已终止/);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+      await controls.click();
+      assert.equal(await page.locator('.release-archive[open]').count(), 0);
+      await archives.first().locator('summary').press('Enter');
+      assert(await page.locator('#release-3-4-3 .release-changes').isVisible());
+      await page.evaluate(() => {location.hash = 'release-1-0-0';});
+      await page.locator('#release-1-0-0 .release-changes').waitFor({state:'visible'});
+      await page.goto(site+'server-download.html?lang=en#release-3-4-0-rc3');
+      await page.locator('#release-3-4-0-rc3 .release-changes').waitFor({state:'visible'});
+      assert.match(await controls.innerText(), /Expand all/);
+      assert.equal(await page.locator('#release-3-4-0-rc3 .release-changes .text-zh').first().isVisible(), false);
       assert.deepEqual(errors, []);
       console.log(mobile?'phone':'desktop',current,transfers.length,'direct downloads');
       await c.close();
