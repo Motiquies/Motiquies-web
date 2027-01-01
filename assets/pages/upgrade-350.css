@@ -1,26 +1,70 @@
-/* Practical update and transfer pages. Both languages share their ordinary site tokens. */
-body.download-page #replace-updater .updater-guide-grid {
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  align-items: stretch;
+/* Keep both packages and their checksums together. Detailed steps live in Help. */
+body.download-page .download-package-options {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
 }
-body.download-page #replace-updater .content-card {
-  grid-template-rows: auto 1fr auto;
+body.download-page .download-package-options > .content-card {
   min-width: 0;
-  border-block-start: 3px solid var(--site-accent,#138f91);
-}
-body.download-page #replace-updater .article-actions {
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+body.download-page .download-package-options .download-primary-actions {
+  margin-block-start: auto;
+  padding-block-start: 1rem;
+}
+body.download-page .download-checksum > code {
+  word-break: break-all;
+  text-wrap: balance;
+}
+body.download-page .download-android-note {
+  display: flex;
   flex-wrap: wrap;
-  gap: .7rem 1.5rem;
-  margin-block: 0;
+  align-items: center;
+  gap: .5rem 1.5rem;
+  margin-block: 1.5rem;
 }
-body.download-page .upgrade-recovery {
-  display:grid;
+body.download-page .download-android-note .download-primary-actions {
+  margin: 0;
+}
+
+#download-help :is(h3[id], details[id]) {
+  scroll-margin-block-start: calc(var(--site-header-height, 76px) + 20px);
+}
+#download-help .help-cards {
+  grid-template-columns: repeat(2, minmax(0,1fr));
+}
+#download-help .help-cards > article {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: .7rem;
+}
+#download-help :is(.help-cards, .upgrade-recovery) ol {
+  margin: 0;
+  padding-inline-start: 1.4em;
+}
+#download-help li + li {
+  margin-block-start: .65em;
+}
+#download-help .help-cards > article .article-actions {
+  margin-block-start: auto;
+}
+#download-help :is(.help-cards > div > .action-link, .article-inner > .article-actions:not(:first-child)) {
+  margin-block-start: 1rem;
+}
+#download-help .upgrade-recovery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
-  margin-block-start: clamp(1.25rem,2vw,2rem);
+  overflow-wrap: anywhere;
 }
-body.download-page .upgrade-recovery code,
+#download-help code {
+  display: inline-block;
+  box-sizing: border-box;
+  max-width: 100%;
+  vertical-align: middle;
+}
+#download-help code,
 body.help-article-page #top .article-step kbd {
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
@@ -32,14 +76,14 @@ body.help-article-page #top .article-step kbd {
   padding: .12em .3em;
   overflow-wrap: anywhere;
 }
-body.download-page .upgrade-recovery details,
+#download-help .upgrade-recovery details,
 body.download-page .release-archive {
   border: 1px solid var(--site-line);
   border-radius: .45rem;
   padding: 0;
   background: var(--site-paper);
 }
-body.download-page .upgrade-recovery details > summary,
+#download-help .upgrade-recovery details > summary,
 body.download-page .release-archive > summary {
   cursor: pointer;
   padding: 1.25rem clamp(1rem,2vw,2rem);
@@ -47,7 +91,7 @@ body.download-page .release-archive > summary {
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
-body.download-page .upgrade-recovery .faq-answer {
+#download-help .upgrade-recovery .faq-answer {
   display: grid;
   gap: 1rem;
   padding: 0 clamp(1rem,2vw,2rem) 1.5rem;
@@ -144,5 +188,5 @@ body.help-article-page #top .article-step .article-step-detail img {
   aspect-ratio: 16/9;
 }
 @media(max-width:60rem) {
-  body.download-page #replace-updater .updater-guide-grid {grid-template-columns: minmax(0,1fr);}
+  #download-help .help-cards { grid-template-columns: minmax(0, 1fr); }
 }
