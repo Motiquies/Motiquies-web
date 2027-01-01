@@ -56,6 +56,10 @@ class Page(HTMLParser):
         self.references = []
         self.release_ids = []
         self.current_ids = []
+        self.release_languages = {}
+        self._release = None
+        self._in_changes = False
+        self._note_language = None
         self.feed(path.read_text(encoding="utf-8"))
 
     def handle_starttag(self, tag, attributes):
@@ -65,6 +69,12 @@ class Page(HTMLParser):
             self.release_ids.append(attrs.get("id"))
             if "is-current" in classes:
                 self.current_ids.append(attrs.get("id"))
+            self._release = attrs.get("id")
+            self.release_languages[self._release] = set()
+        if self._release and tag == "ul" and "release-changes" in classes:
+            self._in_changes = True
+        if self._in_changes and tag == "span":
+            self._note_language = next((c for c in classes if c in ("text-zh", "text-en")), None)
         if tag == "base":
             self.base = attrs.get("href", "")
             return
@@ -72,12 +82,27 @@ class Page(HTMLParser):
             if attrs.get(attribute):
                 self.references.append(attrs[attribute])
 
+    def handle_data(self, data):
+        if self._release and self._note_language and data.strip():
+            self.release_languages[self._release].add(self._note_language)
+
+    def handle_endtag(self, tag):
+        if tag in ("span", "ul", "article"):
+            self._note_language = None
+        if tag in ("ul", "article"):
+            self._in_changes = False
+        if tag == "article":
+            self._release = None
+
 
 def validate_release_notes(site_root, page):
     # Early releases predate the mod catalog. Internal candidates never had public notes.
     history = site_root / "assets/mod-catalog/client-history.json"
     releases = json.loads(history.read_text(encoding="utf-8"))["releases"]
-    versions = ["3.0.0", "3.0.1", "3.0.2", "3.1.0", "3.2.0"]
+    versions = [
+        "1.0.0", "1.5.0", "2.0.0", "2.0.2", "2.1.0", "2.2.0", "2.2.1", "2.2.2", "2.2.5",
+        "3.0.0", "3.0.1", "3.0.2", "3.1.0", "3.2.0",
+    ]
     versions.extend(r["id"] for r in releases if "-candidate" not in r["id"])
     expected = ["release-" + v.lower().replace(".", "-") for v in versions]
     absent = set(expected) - set(page.release_ids)
@@ -85,6 +110,9 @@ def validate_release_notes(site_root, page):
         raise ValueError(f"Missing release notes: {sorted(absent)}")
     if None in page.release_ids or len(set(page.release_ids)) != len(page.release_ids):
         raise ValueError("Release notes need unique anchors")
+    incomplete = [key for key, langs in page.release_languages.items() if langs != {"text-zh", "text-en"}]
+    if incomplete:
+        raise ValueError(f"Missing bilingual release descriptions: {incomplete}")
     if page.current_ids != [expected[-1]] or page.release_ids[0] != expected[-1]:
         raise ValueError("Only the newest release should be marked current and listed first")
 

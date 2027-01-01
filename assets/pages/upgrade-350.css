@@ -33,41 +33,102 @@ body.help-article-page #top .article-step kbd {
   overflow-wrap: anywhere;
 }
 body.download-page .upgrade-recovery details,
-body.download-page .legacy-numbers {
+body.download-page .release-archive {
   border: 1px solid var(--site-line);
   border-radius: .45rem;
   padding: 0;
   background: var(--site-paper);
 }
 body.download-page .upgrade-recovery details > summary,
-body.download-page .legacy-numbers > summary {
+body.download-page .release-archive > summary {
   cursor: pointer;
   padding: 1.25rem clamp(1rem,2vw,2rem);
   font-weight: 650;
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
-body.download-page .upgrade-recovery .faq-answer,
-body.download-page .previous-number-list {
+body.download-page .upgrade-recovery .faq-answer {
   display: grid;
   gap: 1rem;
   padding: 0 clamp(1rem,2vw,2rem) 1.5rem;
 }
-body.download-page .previous-number-list {
-  grid-template-columns: repeat(auto-fit,minmax(min(100%,10rem),1fr));
+
+.download-release-list .release-archive-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  margin: clamp(1.6rem,4vw,3.5rem) 0 1rem;
 }
-body.download-page .previous-number-list .release-entry {
-  display:block;
-  padding:.7rem;
-  border: 1px solid var(--site-line);
-  border-radius: .35rem;
-  min-width: 0;
+.release-archive-heading h3 {
+  margin: 0;
+  font-size: clamp(1.4rem,2vw,2rem);
+  color: var(--site-ink);
 }
-body.download-page .previous-number-list .release-entry h3 {
-  font-size: clamp(.85rem,1.5vw,1rem);
+.release-archive-heading .archive-toggle {
+  cursor: pointer;
+  min-height: 44px;
+  color: var(--site-accent-dark, #196768);
+  background: transparent;
+  padding: .4rem .1rem;
+  border: 0;
+  border-bottom: 2px solid currentColor;
+  font: inherit;
+}
+.release-archive-heading [hidden] { display: none; }
+.release-archive + .release-archive { margin-block-start: .8rem; }
+.release-archive > summary {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  list-style: none;
+  color: var(--site-ink);
+  border-radius: inherit;
+}
+.release-archive > summary::-webkit-details-marker { display: none; }
+.release-archive > summary::after {
+  content: "";
+  flex: 0 0 .55em;
+  height: .55em;
+  margin: -.25em .25em 0 0;
+  border: solid var(--site-accent, #138f91);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.release-archive[open] > summary::after {
+  margin-block: .25em 0;
+  transform: rotate(225deg);
+}
+.release-archive > summary:hover,
+.release-archive[open] > summary {
+  background: color-mix(in srgb, var(--site-accent, #138f91) 6%, transparent);
+}
+.release-archive > summary:focus-visible,
+.release-archive-heading button:focus-visible {
+  outline: 3px solid var(--site-accent, #138f91);
+  outline-offset: 2px;
+}
+.release-archive .archive-series {
+  flex: 1;
+  font-size: clamp(1.1rem,1.7vw,1.4rem);
   font-variant-numeric: tabular-nums;
+}
+.release-archive .archive-count {
+  color: var(--site-muted);
+  font-size: .95rem;
+  font-weight: 500;
+}
+.release-archive .archive-notes {
+  margin-inline: clamp(1rem,2vw,2rem);
   overflow-wrap: anywhere;
 }
+body.download-page .release-archive .release-entry:last-child { border-bottom: 0; }
+body.download-page .download-release-list .release-entry {
+  scroll-margin-block-start: calc(var(--site-nav-height, 64px) + 1rem);
+}
+body.download-page .release-archive .release-entry:target h3 { color: var(--site-accent-dark, #196768); }
+body.download-page .release-archive .release-entry > .content-kicker { display: block; }
 body.help-article-page #top .article-step :is(p, h3, figcaption) {overflow-wrap:anywhere;}
 body.help-article-page #top .article-step .article-step-detail { min-width:0; }
 body.help-article-page #top .article-step .article-step-detail figure:only-child {
