@@ -1,5 +1,7 @@
 (() => {
   const root = document.documentElement;
+  const description = document.querySelector('meta[name="description"][data-content-en]');
+  const descriptionZh = description?.content;
   const storageKey = "motiquies-language";
   const autoSelectors = [
     ".action-link",
@@ -142,6 +144,9 @@
       ? document.body.dataset.titleZh
       : document.body.dataset.titleEn;
     if (title) document.title = title;
+    if (description) {
+      description.content = language === "en" ? description.dataset.contentEn : descriptionZh;
+    }
 
     updateButtons(language);
     document.querySelectorAll('img[data-alt-zh][data-alt-en]').forEach((image) => {

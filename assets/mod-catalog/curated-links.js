@@ -124,8 +124,8 @@
       en: 'Provides waypoint locator and fire spread radius rules.'
     },
     chatimage: {
-      zh: '在聊天栏显示图片，可与 MineAstr 的社区和 Bot 图片消息配合使用。',
-      en: 'Displays images in chat and works with MineAstr community and Bot image messages.'
+      zh: '聊天栏显示图片，可与 MineAstr 的社区和 Bot 图片消息配合使用。',
+      en: 'Shows images in chat, including messages from MineAstr communities and bots.'
     },
     mineastr: {
       zh: 'Hgit-1 原作，由 Guliac_Chenut 与 YU322142 共同维护，连接 AstrBot 与游戏聊天，提供按玩家语言翻译、内联图片、告示牌与画框译文；F8 可设置图片接收、聊天外观和截图隐私。',

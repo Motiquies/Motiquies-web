@@ -46,7 +46,7 @@
         say(source + ' 文件校验通过。若未弹出下载，请使用下方原站链接。', source + ' file verified. If the download does not start, use a project link below.');
         return;
       }
-      say('两个来源均未取得可验证的文件。请直接打开下方项目页重试。', 'Could not verify a download. Try the project pages below.');
+      say('两个来源都未取得可验证的文件。请打开下方项目页重试。', 'We couldn’t verify the file from either source. Try the project pages below.');
     } finally {
       btn.removeAttribute('aria-busy');
     }
