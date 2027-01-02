@@ -29,6 +29,29 @@ async function test(browser, width, lang) {
   assert(heading.includes(release.id));
   assert(heading.includes(String(release.mods.filter(m=>m.origin==='override').length)));
   assert.match(heading,lang==='en'?/client mod list/i:/客户端模组清单/);
+  // The open/hover fill spans the full summary. Keep its label inset and
+  // aligned with the card, even when the optional count is absent.
+  const disclosures = await page.locator('details.project-disclosure').evaluateAll(rows => rows.map(row => {
+    const summary = row.querySelector('summary');
+    const label = [...summary.children].find(el => el.offsetWidth);
+    const inset = () => label.getBoundingClientRect().left - summary.getBoundingClientRect().left;
+    const prior = row.open;
+    row.open = false;
+    const closed = inset();
+    row.open = true;
+    const opened = inset();
+    const card = row.querySelector('.adaptation-item strong');
+    const offset = card.getBoundingClientRect().left - label.getBoundingClientRect().left;
+    const trailing = parseFloat(getComputedStyle(summary).paddingRight);
+    const overflow = summary.scrollWidth - summary.clientWidth;
+    row.open = prior;
+    return { closed, opened, offset, trailing, overflow };
+  }));
+  assert(disclosures.length > 0);
+  for (const d of disclosures) {
+    assert(d.closed >= 16 && d.trailing >= 16 && d.overflow <= 1, JSON.stringify(d));
+    assert(Math.abs(d.closed - d.opened) < 1 && Math.abs(d.offset) <= 1, JSON.stringify(d));
+  }
   const grid = page.locator('#mod-catalog-grid');
   const cards = await grid.locator('.catalog-item').evaluateAll(nodes => nodes.map(n=>({
     id:n.dataset.modId, text:n.textContent, title:n.title,
