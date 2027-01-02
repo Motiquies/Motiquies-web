@@ -53,6 +53,10 @@ async function layout(page, selector) {
         })));
         assert.deepEqual([sha, bytes, file], [current.archiveSha256, current.archiveBytes, current.archive]);
         assert.equal(portable.file, 'Motiquies-' + current.id + '-PCL2-portable.zip');
+        if (current.id === '3.5.2') {
+          assert.equal(portable.sha, '3853299a5f434ac9689b15984d406daeec81d4f1bc84b4a3822c5144c2a2312f');
+          assert.equal(portable.bytes, 771836749);
+        }
         if (current.id === '3.5.1') {
           assert.equal(portable.sha, 'd228f4e47af1c91334841a7246d1324c2c8d20df7a7c31c839771518fb2e2dc8');
           assert.equal(portable.bytes, 771753281);

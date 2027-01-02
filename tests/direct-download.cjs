@@ -37,13 +37,15 @@ const types = {'.html':'text/html; charset=utf-8', '.css':'text/css', '.js':'app
       });
       await page.goto(site+'server-download.html?lang=zh', {waitUntil:'domcontentloaded'});
       assert.equal(await page.locator('.release-entry.is-current h3').innerText(), current);
+      assert.equal(await page.locator('#release-3-5-1 .release-changes').isVisible(), true);
       const expected = [];
       for (const name of packs) {
-        const primary = page.locator('a[href="'+china+name+'.zip"]');
+        const primary = page.locator('a[href="'+github+name+'.zip"]');
         assert.equal(await primary.count(), 1);
         assert(await primary.evaluate(a => a === a.parentElement.firstElementChild));
-        assert.match(await primary.innerText(), /中国线路/);
-        for (const url of [china+name+'.zip', github+name+'.zip', china+name+'.sha256']) {
+        assert.match(await primary.innerText(), /GitHub 下载/);
+        assert.equal(await page.locator('#release a[href*="322142.xyz"]').count(), 0);
+        for (const url of [github+name+'.zip', github+name+'.sha256']) {
           const a = page.locator('a[href="'+url+'"]');
           assert.equal(await a.count(), 1);
           if (await a.getAttribute('target') === '_blank') {
