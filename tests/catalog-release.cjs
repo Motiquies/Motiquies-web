@@ -42,15 +42,25 @@ async function test(browser, width, lang) {
     const opened = inset();
     const card = row.querySelector('.adaptation-item strong');
     const offset = card.getBoundingClientRect().left - label.getBoundingClientRect().left;
+    const panel = card.closest('.adaptation-item');
+    const group = panel.parentElement;
+    const seam = group.getBoundingClientRect().top - summary.getBoundingClientRect().bottom;
+    const columns = getComputedStyle(group).gridTemplateColumns.split(' ').length;
+    const gap = parseFloat(getComputedStyle(group).rowGap);
+    const joined = getComputedStyle(panel).boxShadow === 'none'
+      && parseFloat(getComputedStyle(panel).borderTopLeftRadius) === 0
+      && parseFloat(getComputedStyle(row).borderLeftWidth) > 0;
     const trailing = parseFloat(getComputedStyle(summary).paddingRight);
     const overflow = summary.scrollWidth - summary.clientWidth;
     row.open = prior;
-    return { closed, opened, offset, trailing, overflow };
+    return { closed, opened, offset, trailing, overflow, seam, columns, gap, joined };
   }));
   assert(disclosures.length > 0);
   for (const d of disclosures) {
     assert(d.closed >= 16 && d.trailing >= 16 && d.overflow <= 1, JSON.stringify(d));
     assert(Math.abs(d.closed - d.opened) < 1 && Math.abs(d.offset) <= 1, JSON.stringify(d));
+    assert(d.joined && Math.abs(d.seam) < 1 && d.gap === 0, JSON.stringify(d));
+    assert.equal(d.columns, width <= 620 ? 1 : 2);
   }
   const grid = page.locator('#mod-catalog-grid');
   const cards = await grid.locator('.catalog-item').evaluateAll(nodes => nodes.map(n=>({
