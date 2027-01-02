@@ -83,7 +83,7 @@
   }
   function count() {
     const k = steps.filter(btn => btn.dataset.tried).length;
-    bilingual(total, "已试 " + k + " / " + items.length + " 题", k + " of " + items.length + " tried");
+    bilingual(total, "已答 " + k + " / " + items.length + " 题", k + " of " + items.length + " answered");
   }
   function show(n, move = false) {
     index = Math.max(0, Math.min(items.length - 1, n));

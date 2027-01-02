@@ -258,6 +258,105 @@
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+  // One delegated click covers touch, pointer and native Enter/Space activation.
+  // Sibling questions behave as an accordion. Independent articles and the
+  // release archive can still be opened together, including for print.
+  if (main?.querySelector("details")) {
+    const nativeSlide = CSS.supports("selector(details::details-content)") &&
+      CSS.supports("interpolate-size: allow-keywords") && CSS.supports("transition-behavior: allow-discrete");
+    const moving = new Map();
+    let releaseTitle;
+
+    // When a previous answer above the pointer closes, hold the chosen title
+    // in the same place. Stop following it immediately if the reader scrolls.
+    function holdTitle(summary, previous) {
+      if (!previous || !("ResizeObserver" in window)) return;
+      const top = summary.getBoundingClientRect().top;
+      if (top < 0 || top >= innerHeight) return;
+      const observer = new ResizeObserver(() => {
+        const delta = summary.getBoundingClientRect().top - top;
+        if (summary.isConnected && Math.abs(delta) >= 1)
+          window.scrollBy({top: delta, behavior: "instant"});
+        if (previous.clientHeight <= previous.firstElementChild.offsetHeight) release();
+      });
+      const events = ["wheel", "touchmove", "pointerdown", "keydown", "hashchange"];
+      const release = () => {
+        observer.disconnect();
+        for (const type of events) window.removeEventListener(type, release);
+        releaseTitle = null;
+      };
+      for (const type of events) window.addEventListener(type, release, {passive:true});
+      releaseTitle = release;
+      observer.observe(previous);
+    }
+
+    function change(row, open) {
+      const running = moving.get(row);
+      if (prefersReducedMotion.matches || (!nativeSlide && !row.animate)) {
+        running?.finish();
+        row.open = open;
+        return;
+      }
+      if (nativeSlide) {
+        row.classList.add("site-slide");
+        row.open = open;
+        return;
+      }
+
+      // Older engines cannot transition ::details-content. Keep it visible
+      // until the last closing frame and reverse from the current height.
+      const [summary, body] = row.children;
+      const start = row.getBoundingClientRect().height;
+      const from = running ? getComputedStyle(body).transform : open ? "translateY(-20px)" : "none";
+      running?.finish();
+      row.open = true;
+      const end = () => summary.offsetHeight + (open ? body.offsetHeight : 0) + row.offsetHeight - row.clientHeight;
+      const options = {duration:open ? 460 : 320, easing:open ? "cubic-bezier(.2,.76,.18,1)" : "cubic-bezier(.42,0,.36,1)"};
+      const size = row.animate([{height:start+"px"}, {height:end()+"px"}], options);
+      const slide = body.animate([{transform:from}, {transform:open ? "none" : "translateY(-20px)"}], options);
+      const measure = "ResizeObserver" in window && new ResizeObserver(() => {
+        size.effect.setKeyframes([{height:start+"px"}, {height:end()+"px"}]);
+      });
+      if (measure) { measure.observe(summary); measure.observe(body); }
+      const finish = () => {
+        if (measure) measure.disconnect();
+        size.onfinish = null;
+        size.cancel();
+        slide.cancel();
+        row.open = open;
+        moving.delete(row);
+      };
+      moving.set(row, {open, finish});
+      size.onfinish = finish;
+    }
+
+    main.addEventListener("click", event => {
+      if (event.defaultPrevented || event.target.closest("a, button, input, label, select, textarea")) return;
+      const summary = event.target.closest("details > summary");
+      if (!summary) return;
+      const row = summary.parentElement, group = row.parentElement;
+      const opening = !(moving.get(row)?.open ?? row.open);
+      event.preventDefault();
+      releaseTitle?.();
+      if (opening && !row.matches(".release-archive")) {
+        const peers = [...group.querySelectorAll(":scope > details[open]")].filter(d => d !== row);
+        holdTitle(summary, peers.find(d => d.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING));
+        for (const d of peers) change(d, false);
+      }
+      change(row, opening);
+    });
+
+    const settle = () => {
+      releaseTitle?.();
+      for (const job of moving.values()) job.finish();
+      main.querySelectorAll("details.site-slide").forEach(row => row.classList.remove("site-slide"));
+    };
+    prefersReducedMotion.addEventListener("change", settle);
+    window.addEventListener("beforeprint", settle);
+    window.addEventListener("hashchange", settle);
+    main.querySelector(".archive-toggle")?.addEventListener("click", settle);
+  }
+
   const brandRotator = document.querySelector("[data-brand-rotator]");
   const brandWords = [
     { text: "动静交映", lang: "zh-CN" },

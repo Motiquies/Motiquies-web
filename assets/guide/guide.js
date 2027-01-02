@@ -7,6 +7,8 @@
   const en=()=>document.documentElement.dataset.siteLang==="en";
   const tr=(a,b)=>en()?b:a;
   const name=e=>tr(e.name,e.en);
+  const chapterName=(e,i)=>(en()&&e.chaptersEn?.[i])||e.chapters[i][1];
+  const guideLabel=e=>tr(e.label,e.labelEn||"Illustrated guide");
   const clock=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
   const routes=[
     ["电脑新手","First time on Windows","找文件、解压，启动便携版","Downloads, extraction and setup",["01","02","07","08","09"]],
@@ -292,13 +294,13 @@
     const wrap=el("div","g-screen"+(e.k===home?" g-cover":""));
     if(direct){
       const video=el("video");video.controls=false;video.playsInline=true;video.preload="none";video.poster=e.art;video.src=host;
-      video.setAttribute("aria-label",name(e));
+      video.setAttribute("aria-label",name(e)+tr(" · 中文视频"," · Video in Chinese"));
       let pending=focusSec>0?(e.chapters.find(([t])=>Math.floor(t)===focusSec)?.[0]??focusSec):null;
       if(pending!==null)video.preload="metadata";
       const retry=el("div","g-media-error");
       retry.setAttribute("role","status");
       const startButton=button("g-start",()=>go(pending??video.currentTime));
-      const startText=tr("播放第 "+e.k+" 集","Play episode "+e.k);
+      const startText=tr("播放第 "+e.k+" 集","Play episode "+e.k+" in Chinese");
       startButton.setAttribute("aria-label",startText+" · "+name(e));
       const symbol=el("span","g-start-symbol site-play");
       symbol.setAttribute("aria-hidden","true");
@@ -356,7 +358,7 @@
   function nextLinks(e){
     const row=el("div","g-related site-actions");
     const src=en()&&["01","02"].includes(e.k)?"help/launcher-import.html#prism-title":e.link;
-    row.append(link(src,tr(e.label,src.includes("prism")?"Prism setup":e.k==="01A"?"Try an exercise":"Illustrated guide"),"g-mainlink"));
+    row.append(link(src,src.includes("prism")?"Prism setup":guideLabel(e),"g-mainlink"));
     if(["13","12B","10A"].includes(e.k)){
       if(e.k!=="12B")row.append(link("help/asking-for-help.html#android-crash-report",tr("安卓崩溃报告","Android crash report")));
       if(e.k!=="10A")row.append(link("help/asking-for-help.html#updater-logs",tr("更新失败日志","Update logs")));
@@ -409,12 +411,14 @@
       const h=el("div");h.append(el("strong","",tr("已经有启动器？","Already have a launcher?")),el("p","",tr("选你正在用的那个，直接看导入方法。","Go straight to the relevant import steps.")));
       const n=el("nav","g-related site-actions");
       if(en())n.append(link("help/launcher-import.html#prism-title","Prism","g-mainlink"));
-      n.append(jump("03","g-link","PCL2"),jump("04","g-link","HMCL"),jump("06","g-link","Zalith 2"));
+      n.append(jump("03","g-link","PCL2"),jump("04","g-link","HMCL"),
+        link("help/launcher-import.html#bakaxl-title",tr("BakaXL 导入","BakaXL import"),"g-mainlink"),
+        jump("06","g-link","Zalith 2"));
       tips.append(h,n);stage.append(tips);if(!liveVideo&&!media[home])return;
     }
     const box=el("div","g-note");
     const blurb=el("div","g-blurb");
-    blurb.append(el("div","g-eyebrow",tr("第 "+e.k+" 集","Lesson "+e.k)+"　/　"+clock(e.duration)),el("h2","",name(e)),el("p","",tr(e.desc,e.descEn)),nextLinks(e));
+    blurb.append(el("div","g-eyebrow",tr("第 "+e.k+" 集","Lesson "+e.k+" · Video in Chinese")+"　/　"+clock(e.duration)),el("h2","",name(e)),el("p","",tr(e.desc,e.descEn)),nextLinks(e));
     if(route===3)blurb.append(el("p","g-tip",tr("已经能进服、资料也齐全，就可以开始玩了。后面的内容按需查看。","If the game works and your data is there, you can stop here.")));
     if(["13","12B","10A"].includes(e.k)){
       blurb.append(logTips());
@@ -423,7 +427,7 @@
     const chap=el("div","g-chapters");
     const heading=el("div","g-sectionline");
     const count=e.chapters.length;
-    heading.append(el("h3","",tr("本集章节","Chapters · Chinese")),
+    heading.append(el("h3","",tr("本集章节","Chapters")),
       el("span","g-sub",tr("共 "+count+" 章",count+(count===1?" chapter":" chapters"))));
     chap.append(heading);
     const list=el("ol","g-times");
@@ -434,7 +438,7 @@
       line.classList.add("is-cue");line.setAttribute("aria-current","time");
       selected=line;
     };
-    e.chapters.forEach(([t,label],i)=>{
+    e.chapters.forEach(([t],i)=>{
       const hot=focusSec>=Math.floor(t)&&(i===e.chapters.length-1||focusSec<Math.floor(e.chapters[i+1][0]));
       const li=el("li");
       const originalVideo=liveVideo;
@@ -444,7 +448,7 @@
         pick(line);
         $("android-steps")?.dispatchEvent(new CustomEvent("lessonstep",{detail:t}));
       }):el("div","g-moment");
-      line.append(el("time","",clock(t)),el("span","",label));
+      line.append(el("time","",clock(t)),el("span","",chapterName(e,i)));
       if(hot&&(focusSec||i===0))pick(line);
       li.append(line);list.append(li);
     });
@@ -500,9 +504,10 @@
     for(const [k,z,e] of problems)issueRow.append(jump(k,"g-issue",tr(z,e)));
     issues.append(issueRow);
     const lab=el("div","g-practice");
-    const copy=el("div");
-    copy.append(el("h3","",tr("认图标，找出弹窗来自哪里","Track down a pop-up")),el("p","",tr("对照软件图标，练习把准星拖到弹窗上，再辨认容易看错的下载地址。","Match app icons, drag a target over a window and check lookalike download addresses.")));
-    lab.append(copy,link("help/software-practice.html",tr("进入 01A 练习","Open 01A practice"),"g-mainlink"));
+    const copy=el("div"),cleanup=map.get("01A");
+    copy.append(el("h3","",tr("01A · 哪个软件在弹窗？","01A · Which app opened that pop-up?")),
+      el("p","",tr("看实拍图解，辨认软件、查找弹窗来源，也可以做 6 道下载来源自测题。准星只在网页示例中模拟定位，不能检测本机。","Follow the screenshots to identify apps and try a six-question download quiz. The crosshair works only on the sample images and can’t inspect your PC.")));
+    lab.append(copy,link(cleanup.link,guideLabel(cleanup),"g-mainlink"));
     issues.append(lab);
     const head=el("div","g-sectionline");
     head.append(el("h2","",tr("全部分集","All lessons")),el("span","g-sub",tr("共 "+map.size+" 集",map.size+" lessons in Chinese")));all.append(head);
@@ -520,24 +525,47 @@
     });
     all.append(grid,button("g-up",()=>{setTopic(home);scrollToBox(document.getElementById("top"));},tr("回到总览 ↑","Overview ↑")));
   }
+  const fold=s=>s.normalize("NFKC").toLowerCase().replace(/[’‘]/g,"'").replace(/[‐‑–—]/g,"-");
+  const searchIndex=data.episodes.map(e=>({
+    e,
+    meta:fold([e.k,e.name,e.en,e.tags,e.desc,e.descEn].join(" ")),
+    titles:e.chapters.map(([,zh],i)=>[fold(zh),fold(e.chaptersEn?.[i]||"")])
+  }));
   function search(){
-    const q=$("q").value.trim().toLowerCase(),result=$("results");
+    const q=fold($("q").value.trim()),result=$("results");
     result.replaceChildren();result.hidden=!q;
     if(!q)return;
     const words=q.split(/\s+/).filter(Boolean);
-    const matches=s=>words.every(w=>s.toLowerCase().includes(w));
+    const matches=s=>words.every(w=>s.includes(w));
     const found=[];
     const logs=/hs[_ -]?err|hrr|support\.log|events\.log|motiquies-update/.test(q);
-    for(const e of map.values()){
-      const section=e.k==="13"&&logs?e.chapters.find(([,t])=>t.includes(/support/.test(q)?"support.log":/events/.test(q)?"events.log":/motiquies/.test(q)?".motiquies-update":"hs_err_pid")):e.chapters.find(([,t])=>matches(t));
-      if(matches([e.k,e.name,e.en,e.tags,e.desc,e.descEn].join(" "))||section){
-        const line=jump(e.k,"g-entry",name(e),section?Math.floor(section[0]):0);
-        if(section)line.append(el("small","",clock(section[0])+" · "+section[1]));
-        found.push([e.k==="13"&&logs?-1:e.k.toLowerCase()===q?0:matches(e.name)?1:2,line]);
+    for(const {e,meta,titles} of searchIndex){
+      // Match both languages, but always render the chapter in the current language.
+      const exact=titles.findIndex(pair=>pair.includes(q));
+      let i=exact;
+      if(i<0&&e.k==="13"&&logs){
+        const term=/support/.test(q)?"support.log":/events/.test(q)?"events.log":/motiquies/.test(q)?".motiquies-update":"hs_err_pid";
+        i=titles.findIndex(([zh])=>zh.includes(term));
       }
+      if(i<0){
+        // For a mixed query such as "01A 卸载 360 ZIP", prefer the chapter
+        // matching the most words directly over any earlier mention of ZIP.
+        let best=0;
+        titles.forEach((pair,j)=>{
+          const text=pair.join(" ");
+          if(!matches(meta+" "+text))return;
+          const hits=words.filter(w=>text.includes(w)).length;
+          if(hits>best){i=j;best=hits;}
+        });
+        if(i<0&&!matches(meta))continue;
+      }
+      const time=i<0?0:e.chapters[i][0];
+      const line=jump(e.k,"g-entry",name(e),Math.floor(time));
+      if(i>=0)line.append(el("small","",clock(time)+" · "+chapterName(e,i)));
+      found.push([e.k==="13"&&logs?-1:e.k.toLowerCase()===q?0:exact>=0?1:matches(fold(name(e)))?2:3,line]);
     }
     const bar=el("div","g-sectionline");
-    const count=el("strong","",tr(found.length?"找到 "+found.length+" 集":"没有找到这一项，试试「更新」「绑定」或「安卓」。",found.length?found.length+" results":"Try “install”, “logs” or “Android”."));
+    const count=el("strong","",tr(found.length?"找到 "+found.length+" 集":"没有找到这一项，试试「更新」「绑定」或「安卓」。",found.length?found.length+(found.length===1?" result":" results"):"Try “install”, “logs” or “Android”."));
     count.setAttribute("role","status");
     bar.append(count,button("g-reset",()=>{$("q").value="";search();$("q").focus();},tr("清空搜索","Clear")));
     result.append(bar,...found.sort((a,b)=>a[0]-b[0]).map(i=>i[1]));
@@ -569,7 +597,7 @@
     $("home").onclick=()=>setTopic(home);
     $("all").textContent=tr("全部选集","All lessons");
     $("find").textContent=tr("问题排查","Troubleshooting");
-    $("q").placeholder=tr("搜索章节、报错或集号","Search topics or lessons");
+    $("q").placeholder=tr("搜索章节、报错或集号","Search chapters or lessons");
     for(const [id,t] of [["all","directory"],["find","problems"]])$(id).onclick=()=>{$(t).focus({preventScroll:true});scrollToBox($(t));};
     shelf();lower();sync(false);search();
   }
