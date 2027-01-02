@@ -1,0 +1,71 @@
+/* The original help topics stay below the hero. */
+body.help-page .resource-hero .help-watch {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  grid-column: 1 / -1;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  width: min(100%, 386px);
+  margin: clamp(24px, 3.3vh, 44px) 0 0 auto;
+  gap: clamp(12px, 1.4vw, 20px);
+  padding: 17px 21px;
+  border: 1px solid var(--site-line);
+  border-radius: 5px;
+  background: linear-gradient(109deg, #f1fbfc 0%, #fff 76%);
+  box-shadow: 0 9px 26px rgba(24, 78, 81, .08);
+  color: var(--site-ink);
+  text-align: left;
+  text-decoration: none;
+  line-height: 1.35;
+  pointer-events: auto;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.help-watch::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  border-radius: 0 0 5px 5px;
+  background: linear-gradient(90deg, var(--site-cyan), var(--site-blue));
+}
+.help-watch-play {
+  width: 51px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg,#158f93,#06727d);
+  color: white;
+}
+.help-watch-copy { display: grid; min-width: 0; gap: 5px; }
+.help-watch-title { font-size: clamp(21px,1.8vw,27px); font-weight: 700; }
+.help-watch-summary { font-size: 14px; font-weight: 500; color: var(--site-muted); line-height: 1.55; }
+.help-watch-next { flex: none; color: var(--site-cyan-dark); margin-left: auto; }
+body.help-page .resource-hero .help-watch:is(:hover,:focus-visible) {
+  border-color: var(--site-cyan);
+  box-shadow: 0 12px 32px rgba(24,78,81,.14);
+}
+.help-watch:focus-visible { outline: 2px solid var(--site-cyan-dark); outline-offset: 5px; }
+@media (prefers-reduced-motion:no-preference) {
+  .help-watch-next { transition: transform .3s cubic-bezier(.22,.9,.33,1); }
+  .help-watch:is(:hover,:focus-visible) .help-watch-next { transform: translateX(4px); }
+}
+@media (min-width:821px) and (max-width:1050px) {
+  body.help-page .resource-hero .help-watch { width: min(100%, 37vw); gap: 12px; padding: 16px; }
+  .help-watch-play { width: 44px; }
+  .help-watch-summary { font-size: 13px; }
+}
+@media (max-width:820px) {
+  body.help-page .resource-hero .copy-stage { margin-bottom: 40px; }
+  body.help-page .resource-hero .help-watch { padding: 16px; margin-top: 32px; }
+  .help-watch-play { width: 44px; }
+  .help-watch-summary { font-size: 13px; }
+}
+@media (max-width:365px) {
+  body.help-page .resource-hero .help-watch { padding: 13px 12px; }
+  .help-watch-next { display: none; }
+  .help-watch-summary { font-size: 12px; }
+}

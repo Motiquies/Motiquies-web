@@ -20,6 +20,7 @@ PUBLIC_PAGES = (
     "help/launcher-import.html", "help/migrator.html",
     "help/asking-for-help.html", "help/distant-horizons.html",
 )
+GUIDE_PAGES = ("server-guide.html", "help/software-practice.html")
 SITE_FILES = set(PUBLIC_PAGES) | {
     "robots.txt", "sitemap.xml", "sitemap-mc-yzstu.xml", "sitemap-motiquies-com.xml",
 }
@@ -37,7 +38,7 @@ def is_public_file(name):
         or any(part.startswith(".") for part in path.parts)
     ):
         return False
-    if name in SITE_FILES:
+    if name in SITE_FILES or name in GUIDE_PAGES:
         return True
     if len(path.parts) < 2 or path.parts[0] != "assets":
         return False
@@ -119,7 +120,16 @@ def validate_release_notes(site_root, page):
 
 def validate_site(site_root, downloads=None):
     missing = [name for name in sorted(SITE_FILES) if not (site_root / name).is_file()]
-    for name in PUBLIC_PAGES:
+    guides = tuple(name for name in GUIDE_PAGES if (site_root / name).is_file())
+    if guides and guides != GUIDE_PAGES:
+        raise ValueError("Expected both guide pages")
+    if not guides and (site_root / "assets/guide").exists():
+        raise ValueError("Guide assets require guide pages")
+    if guides:
+        for asset in ("guide.js", "media.js", "lessons.js", "practice.js"):
+            if not (site_root / "assets" / "guide" / asset).is_file():
+                missing.append("assets/guide/" + asset)
+    for name in PUBLIC_PAGES + guides:
         page_path = site_root / name
         if not page_path.is_file():
             continue
@@ -155,6 +165,7 @@ def validate_site(site_root, downloads=None):
 
 def pack(site_root, output):
     paths = [site_root / name for name in SITE_FILES]
+    paths += [site_root / name for name in GUIDE_PAGES if (site_root / name).is_file()]
     paths += [path for path in (site_root / "assets").rglob("*") if path.is_file()]
     files = sorted(path for path in paths if is_public_file(path.relative_to(site_root).as_posix()))
     with TemporaryDirectory(prefix="motiquies-pack-") as temp:
