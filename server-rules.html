@@ -2,19 +2,20 @@
 <html lang="zh-CN" data-site-lang="zh">
 <head>
   <meta charset="utf-8">
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8fbfb">
   <meta name="description" content="动静交映 Motiquies 社区规则：双语规则、处罚等级和入服资格。" data-content-en="Read the Motiquies community rules in Chinese and English, including penalties and eligibility to play.">
   <title>动静交映 · 社区规则</title>
-  <link rel="stylesheet" href="assets/site-tokens.css?v=20261201e">
+  <link rel="stylesheet" href="assets/site-tokens.css?v=20270102s">
   <link rel="stylesheet" href="assets/pages/rules.css?v=20261201c">
   <link rel="stylesheet" href="assets/content-system.css?v=20261201e">
-  <link rel="stylesheet" href="assets/site-shell.css?v=20261201d">
-  <link rel="stylesheet" href="assets/site-unified.css?v=20261201e">
+  <link rel="stylesheet" href="assets/site-shell.css?v=20270102t">
+  <link rel="stylesheet" href="assets/site-unified.css?v=20270102s">
   <link rel="stylesheet" href="assets/hero-effects.css?v=20261130a">
   <link rel="stylesheet" href="assets/scroll-cue.css?v=20261122b">
 </head>
-<body class="rules-page" data-site-page="rules" data-title-zh="动静交映 · 规则" data-title-en="Motiquies · Rules">
+<body class="rules-page" data-site-page="rules" data-site-motion data-title-zh="动静交映 · 规则" data-title-en="Motiquies · Rules">
   <header data-site-header></header>
   <main class="shell">
     <section class="hero" id="top">
@@ -86,7 +87,7 @@
               <span data-lang="zh">规则修订与最终裁定权</span></span></a>
       </nav>
 
-      <section class="rules-stack" aria-label="社区规则 / Community rules">
+      <section class="rules-stack" data-site-reveal aria-label="社区规则 / Community rules">
         <article class="warning" id="zero-tolerance">
           <div class="warning-tag">
             <span data-lang="en">Zero tolerance warning</span>
@@ -117,7 +118,7 @@
             <span data-lang="en"><strong>Ban definition:</strong> a ban suspends or revokes access to the server. A temporary ban normally lasts 3 days. A permanent ban revokes server access and removes the player from the main community group.</span>
             <span data-lang="zh"><strong>封禁定义：</strong>封禁会暂停或撤销入服资格。临时封禁通常为 3 天。永久封禁会撤销入服资格，并将玩家移出主交流群。</span>
           </p>
-          <div class="penalty-grid">
+          <div class="penalty-grid" data-site-reveal>
             <div class="penalty-step">
               <span class="penalty-badge">
                 <span data-lang="en">Level 0</span>
@@ -389,7 +390,7 @@
 
   <footer data-site-footer></footer>
 
-  <script src="assets/site-shell.js?v=352a"></script>
+  <script src="assets/site-shell.js?v=20270102s"></script>
   <script src="assets/site-language.js?v=20270101a"></script>
   <script src="assets/resource-page.js?v=20261128a"></script>
   <script>

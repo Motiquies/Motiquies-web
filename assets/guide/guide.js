@@ -18,9 +18,18 @@
   const problems=[
     ["12","网页下载没完成","ZIP download stopped"],["12A","启动器安装卡住","Launcher stuck"],["11","安全软件拦截","Security alert"],["12B","安卓闪退","Android crash"],["12C","进不了服务器","Cannot connect"],["10A","自动更新失败","Update failed"],["10B","换实例后资料不见了","Data missing"],["13","找不到日志","Find logs"]
   ];
+  const actions = new Set(["g-link","g-reset","g-up","g-scale"]);
+  const surfaces = new Set(["g-mainlink","g-tool","g-zoom-open","g-dismiss"]);
+  const rows = new Set(["g-route","g-step","g-issue","g-entry","g-moment"]);
   const el=(type,cls,text)=>{
     const n=document.createElement(type);
     if(cls)n.className=cls;
+    if (type==="button" || type==="a") {
+      const role=n.classList.item(0);
+      if(actions.has(role))n.classList.add("action-link","site-button-fx");
+      if(surfaces.has(role)||rows.has(role))n.classList.add("site-surface-fx");
+      if(rows.has(role))n.classList.add("site-row-fx");
+    }
     if(text!==undefined)n.textContent=text;
     return n;
   };
@@ -30,6 +39,11 @@
     const u=new URL(href,document.baseURI);
     if(en())u.searchParams.set("lang","en");
     a.href=u.href;
+    if(cls==="g-mainlink"){
+      const arrow=el("span","g-link-arrow","→");
+      arrow.setAttribute("aria-hidden","true");
+      a.append(arrow);
+    }
     return a;
   }
   function button(cls,doit,t){
@@ -54,11 +68,12 @@
     if(!routes[r]?.[4]?.includes(k))r=-1;
     const hash="#"+k+(r!==-1||s?"/"+(r===-1?"-":r):"")+(s?"/"+s:"");
     if(location.hash!==hash)location.hash=hash;
-    else sync();
+    else scrollToBox(document.querySelector(".g-trail"));
   }
   function jump(k,cls="g-entry",caption,sec=0,r=-1){
     const e=map.get(k);
     const b=button(cls,()=>setTopic(k,r,sec));
+    if (b.classList.contains("g-link")) b.classList.add("g-jump-text");
     b.append(el("span","g-id",k),el("span","g-name",caption||name(e)));
     return b;
   }
@@ -67,15 +82,31 @@
     zone.replaceChildren();
     const top=el("div","g-sectionline");
     top.append(el("h2","",tr("从哪里开始","Where to start")));
-    $("home").hidden=current===home;
     zone.append(top);
     routes.forEach(([zh,eng,zhc,enc,steps],i)=>{
       const b=button("g-route",()=>setTopic(steps[0],i));
       const mid=el("span","g-desc");
       mid.append(el("strong","",tr(zh,eng)),el("span","",tr(zhc,enc)));
       b.append(el("span","g-route-num",steps[0]),mid,el("span","g-arrow","→"));
-      b.setAttribute("aria-pressed",String(route===i));zone.append(b);
+      zone.append(b);
     });
+  }
+  // Keep actual route buttons alive while switching episodes, including focus.
+  // Measure the chosen row, since English text can wrap and change its height.
+  function moveRouteMarker(){
+    const panel=$("routes");
+    const chosen=panel.querySelector('[aria-pressed="true"]');
+    if(!chosen || !chosen.offsetHeight)return;
+    panel.style.setProperty("--row-y",chosen.offsetTop+"px");
+    panel.style.setProperty("--row-h",chosen.offsetHeight+"px");
+  }
+  function markRoute(){
+    $("home").hidden=current===home;
+    $("routes").querySelectorAll(".g-route").forEach((b,i)=>{
+      b.setAttribute("aria-pressed",String(route===i));
+    });
+    $("routes").classList.toggle("has-route",route!==-1);
+    moveRouteMarker();
   }
   function zoomControl(img,title,mark=null) {
     const b=button("g-zoom-open",()=>{
@@ -207,7 +238,7 @@
     const next=button("g-link",()=>select(k+1),tr("下一张 →","Next →"));
     row.append(prev,count,next);
     function select(i){
-      if(i<0||i>=cuts.length)return;
+      if(i<0||i>=cuts.length||(i===k&&view.childElementCount))return;
       const group=Math.floor(i/7);
       k=i;
       [...choices.children].forEach((b,j)=>b.setAttribute("aria-pressed",String(j===group)));
@@ -269,7 +300,7 @@
       const startButton=button("g-start",()=>go(pending??video.currentTime));
       const startText=tr("播放第 "+e.k+" 集","Play episode "+e.k);
       startButton.setAttribute("aria-label",startText+" · "+name(e));
-      const symbol=el("span","g-start-symbol");
+      const symbol=el("span","g-start-symbol site-play");
       symbol.setAttribute("aria-hidden","true");
       startButton.append(symbol,el("span","g-number",tr("第 "+e.k+" 集", "Episode "+e.k)+"  /  "+clock(Math.round(e.duration))));
       const reveal=()=>{
@@ -323,7 +354,7 @@
     zone.append(wrap);
   }
   function nextLinks(e){
-    const row=el("div","g-related");
+    const row=el("div","g-related site-actions");
     const src=en()&&["01","02"].includes(e.k)?"help/launcher-import.html#prism-title":e.link;
     row.append(link(src,tr(e.label,src.includes("prism")?"Prism setup":e.k==="01A"?"Try an exercise":"Illustrated guide"),"g-mainlink"));
     if(["13","12B","10A"].includes(e.k)){
@@ -336,28 +367,47 @@
   }
   function focus(){
     const e=map.get(current),panel=$("focus");
+    // Only the still poster sits under the wipe. Never attach a second player.
+    const prior=panel.querySelector(".g-start") && liveVideo?.poster;
     if(liveVideo){liveVideo.pause();liveVideo.removeAttribute("src");liveVideo.load();}
     panel.replaceChildren();mountMedia(panel,e);
+    if(prior && panel.querySelector(".g-start") && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+      const backdrop=el("img","g-prior-poster");
+      backdrop.alt="";backdrop.src=prior;
+      panel.prepend(backdrop);
+      const clear=()=>backdrop.remove();
+      backdrop.addEventListener("animationend",clear,{once:true});
+      backdrop.addEventListener("animationcancel",clear,{once:true});
+    }
     const row=$("progress");
-    row.replaceChildren();row.hidden=route===-1;
-    if(route!==-1){
+    row.hidden=route===-1;
+    const key=route+"-"+document.documentElement.dataset.siteLang;
+    if(row.dataset.route!==key){
+      row.replaceChildren();
+      row.dataset.route=key;
+    }
+    if(route!==-1 && !row.firstElementChild){
       const [, , , ,steps]=routes[route];
       const flow=el("nav","g-chain");
       flow.setAttribute("aria-label",tr("观看路线","Route"));
       for(const k of steps){
         const b=jump(k,"g-step",null,0,route);
         b.setAttribute("aria-label",k+" · "+name(map.get(k)));
-        if(current===k)b.setAttribute("aria-current","step");
+        b.dataset.lesson=k;
         flow.append(b);
       }
       row.append(flow);
+    }
+    for(const step of row.querySelectorAll(".g-step")){
+      if(step.dataset.lesson===current)step.setAttribute("aria-current","step");
+      else step.removeAttribute("aria-current");
     }
     const stage=$("steps");
     stage.replaceChildren();
     if(current===home){
       const tips=el("div","g-short");
       const h=el("div");h.append(el("strong","",tr("已经有启动器？","Already have a launcher?")),el("p","",tr("选你正在用的那个，直接看导入方法。","Go straight to the relevant import steps.")));
-      const n=el("nav","g-related");
+      const n=el("nav","g-related site-actions");
       if(en())n.append(link("help/launcher-import.html#prism-title","Prism","g-mainlink"));
       n.append(jump("03","g-link","PCL2"),jump("04","g-link","HMCL"),jump("06","g-link","Zalith 2"));
       tips.append(h,n);stage.append(tips);if(!liveVideo&&!media[home])return;
@@ -371,7 +421,11 @@
       if(e.k!=="13")blurb.append(jump("13","g-link",e.k==="10A"?tr("在安卓上找更新日志","Find update logs on Android"):tr("在安卓上找闪退报告","Find Android crash reports"),e.k==="10A"?159:118));
     }
     const chap=el("div","g-chapters");
-    chap.append(el("h3","",tr("本集章节","Chapters · Chinese")));
+    const heading=el("div","g-sectionline");
+    const count=e.chapters.length;
+    heading.append(el("h3","",tr("本集章节","Chapters · Chinese")),
+      el("span","g-sub",tr("共 "+count+" 章",count+(count===1?" chapter":" chapters"))));
+    chap.append(heading);
     const list=el("ol","g-times");
     let selected;
     const pick=line=>{
@@ -423,7 +477,7 @@
       blurb.append(open);stage.append(android);
     }
     if(e.related.length){
-      const more=el("div","g-related");
+      const more=el("div","g-related site-actions");
       more.append(el("strong","",tr("相关问题","Related")));
       for(const k of e.related.slice(0,4))more.append(jump(k,"g-link"));
       stage.append(more);
@@ -441,6 +495,8 @@
     const issues=$("problems"),all=$("directory");issues.replaceChildren();all.replaceChildren();
     issues.append(el("h2","",tr("卡在哪一步？","What went wrong?")));
     const issueRow=el("div","g-issues");
+    issueRow.dataset.siteReveal="";
+    issueRow.dataset.siteLift="";
     for(const [k,z,e] of problems)issueRow.append(jump(k,"g-issue",tr(z,e)));
     issues.append(issueRow);
     const lab=el("div","g-practice");
@@ -451,6 +507,7 @@
     const head=el("div","g-sectionline");
     head.append(el("h2","",tr("全部分集","All lessons")),el("span","g-sub",tr("共 "+map.size+" 集",map.size+" lessons in Chinese")));all.append(head);
     const grid=el("div","g-grid");
+    grid.dataset.siteReveal="";
     data.groups.forEach(([z,ks],i)=>{
       const item=el("section","g-topic");
       item.append(el("h3","",tr(z,topicsEn[i])));
@@ -486,9 +543,25 @@
     result.append(bar,...found.sort((a,b)=>a[0]-b[0]).map(i=>i[1]));
   }
   function sync(shouldScroll=true){
-    locationState();shelf();focus();
+    const previousRoute=route;
+    const hadStepFocus=document.activeElement?.matches(".g-step");
+    const hadRouteFocus=document.activeElement?.matches(".g-route");
+    locationState();
+    markRoute();
+    focus();
+    if(shouldScroll && hadStepFocus && route===previousRoute){
+      $("progress").querySelector('[aria-current="step"]')?.focus({preventScroll:true});
+    }
+    if(shouldScroll && !$("routes").offsetHeight && hadRouteFocus){
+      $("home").focus({preventScroll:true});
+    }
     if(shouldScroll){
-      scrollToBox(document.querySelector(".g-trail"));
+      const trail=document.querySelector(".g-trail");
+      const bar=document.querySelector("header[data-site-header]");
+      const visible=trail.getBoundingClientRect().top >= (bar?.getBoundingClientRect().bottom || 0)
+        && $("progress").getBoundingClientRect().bottom <= innerHeight-12;
+      // Keep the selected target under the pointer when the whole deck already fits.
+      if(!visible || !$("routes").offsetHeight || !(hadRouteFocus || hadStepFocus))scrollToBox(trail);
     }
   }
   function init(){
@@ -496,10 +569,15 @@
     $("home").onclick=()=>setTopic(home);
     $("all").textContent=tr("全部选集","All lessons");
     $("find").textContent=tr("问题排查","Troubleshooting");
-    $("q").placeholder=tr("搜索章节、报错或集号","Search topics or lesson numbers");
+    $("q").placeholder=tr("搜索章节、报错或集号","Search topics or lessons");
     for(const [id,t] of [["all","directory"],["find","problems"]])$(id).onclick=()=>{$(t).focus({preventScroll:true});scrollToBox($(t));};
-    lower();sync(false);search();
+    shelf();lower();sync(false);search();
   }
+  if("ResizeObserver" in window){
+    const routeSizes=new ResizeObserver(moveRouteMarker);
+    routeSizes.observe($("routes"));
+    document.addEventListener("motiquies:languagechange",()=>requestAnimationFrame(moveRouteMarker));
+  }else window.addEventListener("resize",moveRouteMarker);
   $("q").addEventListener("input",search);
   $("q").addEventListener("keydown",e=>{
     if(e.key==="Enter")$("results").querySelector(".g-entry")?.click();

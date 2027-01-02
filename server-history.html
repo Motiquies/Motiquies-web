@@ -2,6 +2,7 @@
 <html lang="zh-CN" data-site-lang="zh">
 <head>
   <meta charset="utf-8">
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8fbfb">
   <meta name="description" content="动静交映 Motiquies 历程：从 1.20.1 原版服到 NeoForge 1.21.1 长期世界。" data-content-en="How Motiquies grew from a vanilla 1.20.1 server into a long-term NeoForge 1.21.1 world.">
@@ -13,15 +14,15 @@
       document.documentElement.dataset.siteLang = "zh";
     }
   </script>
-  <link rel="stylesheet" href="assets/site-tokens.css?v=20261201e">
+  <link rel="stylesheet" href="assets/site-tokens.css?v=20270102s">
   <link rel="stylesheet" href="assets/pages/history.css?v=20261228a">
   <link rel="stylesheet" href="assets/content-system.css?v=20261201e">
-  <link rel="stylesheet" href="assets/site-shell.css?v=20261201d">
-  <link rel="stylesheet" href="assets/site-unified.css?v=20261201e">
+  <link rel="stylesheet" href="assets/site-shell.css?v=20270102t">
+  <link rel="stylesheet" href="assets/site-unified.css?v=20270102s">
   <link rel="stylesheet" href="assets/hero-effects.css?v=20261130a">
   <link rel="stylesheet" href="assets/scroll-cue.css?v=20261122b">
 </head>
-<body class="history-page" data-site-page="history" data-title-zh="动静交映 · 历程" data-title-en="Motiquies · History">
+<body class="history-page" data-site-page="history" data-site-motion data-title-zh="动静交映 · 历程" data-title-en="Motiquies · History">
   <header data-site-header></header>
 
   <main>
@@ -82,7 +83,7 @@
           <p class="overview-copy"><span class="text-zh">服务器从 1.20.1 原版服起步，经历雨云、Paper、Geyser 与 Fabric，现运行于 NeoForge 1.21.1；历次迁移均保留了玩家数据。</span><span class="text-en" lang="en">The server began on vanilla 1.20.1, moved through RainYun, Paper, Geyser and Fabric, and now runs NeoForge 1.21.1. Player data was preserved through each migration.</span></p>
         </div>
 
-        <div class="history-facts" aria-label="服务器历程摘要 / Server history summary">
+        <div class="history-facts" data-site-reveal aria-label="服务器历程摘要 / Server history summary">
           <div class="history-fact">
             <time class="history-date" datetime="2025-07-08T23:36:00+08:00"><strong>2025</strong><strong class="history-date-day">07.08</strong></time>
             <span class="text-zh">23:36 正式开服</span><span class="text-en" lang="en">Opened at 23:36</span>
@@ -114,7 +115,7 @@
         </div>
 
         <!-- 只收录改变服务器发展方向的事件。常规版本发布、模组调整与修复写入 server-download.html#changelog。 -->
-        <div class="timeline">
+        <div class="timeline" data-site-reveal>
           <article class="history-event" id="opening">
             <div class="event-date">
               <time datetime="2025-07-08T23:36:00+08:00">2025.07.08</time>
@@ -214,7 +215,7 @@
               </ul>
               <details class="event-archive" id="project-archive">
                 <summary class="action-link"><span class="text-zh">查看本阶段项目</span><span class="text-en" lang="en">See projects from this period</span></summary>
-                <ul class="release-list" role="list">
+                <ul class="release-list" data-site-reveal role="list">
                   <li class="release-entry">
                     <strong>Create Enchantment Industry</strong>
                     <div class="release-actions">
@@ -291,7 +292,7 @@
     <section class="history-section is-current" id="today" aria-labelledby="current-title">
       <div class="section-inner">
         <h2 class="section-heading" id="current-title"><span class="text-zh">开发与社区记录</span><span class="text-en" lang="en">Development and community</span></h2>
-        <div class="current-stats" aria-label="开发与社区数据 / Development and community figures">
+        <div class="current-stats" data-site-reveal aria-label="开发与社区数据 / Development and community figures">
           <div class="current-stat" data-through-release="3.1.0">
             <strong data-count="11215.5" data-count-decimals="1" data-count-suffix="M">11215.5M</strong>
             <span class="text-zh">历史开发 Token</span><span class="text-en" lang="en">Historical development tokens</span>
@@ -340,7 +341,7 @@
 
   <footer data-site-footer></footer>
 
-  <script src="assets/site-shell.js?v=352a"></script>
+  <script src="assets/site-shell.js?v=20270102s"></script>
   <script src="assets/site-language.js?v=20270101a"></script>
 
   <script src="assets/resource-page.js?v=20261123j"></script>

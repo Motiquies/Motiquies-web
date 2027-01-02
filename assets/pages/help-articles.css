@@ -120,3 +120,16 @@ body.help-article-page .article-main .setting-meta > span:first-child {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Share the site masthead and diagonal reveal across help documents. */
+@media (prefers-reduced-motion: no-preference) {
+  .help-article-page .article-header .article-title {
+    animation: site-rise .64s var(--site-ease-out) backwards;
+  }
+  .help-article-page .article-header .content-lede {
+    animation: site-rise .6s var(--site-ease-out) .07s backwards;
+  }
+  .help-article-page :is(.article-actions, .g-trail) {
+    animation: site-rise .5s var(--site-ease-out) .11s backwards;
+  }
+}

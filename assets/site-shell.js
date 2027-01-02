@@ -141,13 +141,34 @@
     event.preventDefault();
     siteNavigationPending = true;
     siteProgress.depart();
-    window.setTimeout(() => window.location.assign(targetUrl.href), 150);
+    if (!prefersReducedMotion.matches && document.body.hasAttribute("data-site-motion")) {
+      link.classList.add("site-departing");
+      window.setTimeout(() => link.classList.remove("site-departing"), 360);
+    }
+    window.setTimeout(() => window.location.assign(targetUrl.href), prefersReducedMotion.matches ? 0 : 150);
   });
+
+  // All public pages opt in early. Exclude file downloads and unrelated pages,
+  // including those reached from the browser's Back / Forward controls.
+  if (document.body.hasAttribute("data-site-motion")) {
+    window.addEventListener("pageswap", event => {
+      if (!event.viewTransition) return;
+      const href = event.activation?.entry?.url;
+      const next = href && new URL(href);
+      const localPath = next?.pathname.startsWith(siteBaseUrl.pathname)
+        ? next.pathname.slice(siteBaseUrl.pathname.length) : null;
+      if (!next || next.origin !== location.origin || localPath === null ||
+          !/^(?:(?:404|index|server(?:-(?:download|guide|help|history|join|mods|rules|thanks))?|help\/[\w-]+)\.html)?$/.test(localPath)) {
+        event.viewTransition.skipTransition();
+      }
+    });
+  }
 
   window.addEventListener("pagehide", siteProgress.depart);
   window.addEventListener("pageshow", (event) => {
     siteNavigationPending = false;
     if (event.persisted) {
+      document.querySelector(".site-departing")?.classList.remove("site-departing");
       siteProgress.start();
       siteProgress.finish();
     }
@@ -172,7 +193,8 @@
 
   const primaryLinks = links.map((item) => {
     const current = page === item.key ? ' aria-current="page"' : "";
-    return `<a href="${siteHref(item.href)}"${current}>${languageText(item.zh, item.en)}</a>`;
+    const marker = current ? '<span class="site-nav-mark" aria-hidden="true"></span>' : "";
+    return `<a href="${siteHref(item.href)}"${current}>${languageText(item.zh, item.en)}${marker}</a>`;
   }).join("");
 
   const header = document.querySelector("[data-site-header]");
@@ -302,6 +324,12 @@
     });
   }
 
+  // Keep the native link, grid and disclosure semantics. Only the visual
+  // treatment is shared. Catalog rows use these same classes when re-rendered.
+  document.querySelectorAll([
+    "a.mod-portal-row", "a.join-link", "a.community-card", ".toc a", ".archive-toggle"
+  ].join(",")).forEach(item => item.classList.add("site-surface-fx", "site-row-fx"));
+
   const motionButtons = document.querySelectorAll([
     ".action-link",
     ".mod-card-link",
@@ -320,26 +348,76 @@
     } else {
       button.classList.add("site-button-fx");
     }
-    const clearButtonLight = () => {
-      button.classList.remove("site-pointer-hover");
-      button.style.removeProperty("--button-x");
-      button.style.removeProperty("--button-y");
-    };
-    const updateButtonLight = (event) => {
-      if (event.pointerType !== "mouse") {
-        clearButtonLight();
-        return;
-      }
-      button.classList.add("site-pointer-hover");
-      const bounds = button.getBoundingClientRect();
-      button.style.setProperty("--button-x", `${event.clientX - bounds.left}px`);
-      button.style.setProperty("--button-y", `${event.clientY - bounds.top}px`);
-    };
-    button.addEventListener("pointerenter", updateButtonLight, { passive: true });
-    button.addEventListener("pointermove", updateButtonLight, { passive: true });
-    button.addEventListener("pointerleave", clearButtonLight, { passive: true });
-    button.addEventListener("pointercancel", clearButtonLight, { passive: true });
   });
+
+  // Use the same light on links created after load (search, lessons and retry).
+  // One pointer, one active surface. Moving between its children leaves it lit.
+  const litSelector = ".site-button-fx, .site-surface-fx, .site-utility-fx, .site-scroll-fx";
+  let lit = null;
+  let lightFrame = 0;
+  let pointX, pointY;
+  const clearButtonLight = () => {
+    if (!lit) return;
+    lit.classList.remove("site-pointer-hover");
+    lit.style.removeProperty("--button-x");
+    lit.style.removeProperty("--button-y");
+    lit = null;
+  };
+  const drawButtonLight = () => {
+    lightFrame = 0;
+    if (!lit?.isConnected) return clearButtonLight();
+    const rect = lit.getBoundingClientRect();
+    lit.style.setProperty("--button-x", (pointX - rect.left) + "px");
+    lit.style.setProperty("--button-y", (pointY - rect.top) + "px");
+    lit.classList.add("site-pointer-hover");
+  };
+  const trackButtonLight = (event) => {
+    if (event.pointerType !== "mouse" || prefersReducedMotion.matches) return clearButtonLight();
+    const next = event.target.closest?.(litSelector);
+    if (lit !== next) clearButtonLight();
+    if (!next || next.matches(":disabled")) return;
+    lit = next;
+    pointX = event.clientX;
+    pointY = event.clientY;
+    if (!lightFrame) lightFrame = requestAnimationFrame(drawButtonLight);
+  };
+  document.addEventListener("pointerover", trackButtonLight, { passive: true });
+  document.addEventListener("pointermove", trackButtonLight, { passive: true });
+  document.addEventListener("pointerout", event => {
+    if (lit && !lit.contains(event.relatedTarget)) clearButtonLight();
+  }, { passive: true });
+  document.addEventListener("pointercancel", clearButtonLight, { passive: true });
+  window.addEventListener("blur", clearButtonLight);
+  prefersReducedMotion.addEventListener("change", clearButtonLight);
+
+  // Lists opt into a single, short cascade. Never hide content waiting for JS.
+  if (document.body.hasAttribute("data-site-motion") && "IntersectionObserver" in window) {
+    const reveal = new IntersectionObserver(entries => {
+      const positions = new Map();
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        reveal.unobserve(target);
+        const group = target.parentElement;
+        if (!group || prefersReducedMotion.matches ||
+            target.matches(":focus-within, :target, :has(:target)") || target.getBoundingClientRect().bottom < 0) continue;
+        const order = positions.get(group) || 0;
+        positions.set(group, order + 1);
+        target.style.setProperty("--site-delay", Math.min(order, 4) * 45 + "ms");
+        target.classList.add("site-revealed");
+      }
+    }, {rootMargin: "0px 0px 24px 0px"});
+    const observeLists = () => {
+      reveal.disconnect();
+      document.querySelectorAll("[data-site-reveal] > :not(.site-revealed)").forEach(item => reveal.observe(item));
+    };
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", observeLists, { once: true });
+    } else {
+      observeLists();
+    }
+    // The translated directory may contain newly generated nodes.
+    document.addEventListener("motiquies:languagechange", () => queueMicrotask(observeLists));
+  }
 
   const titleTargets = document.querySelectorAll([
     ".copy-stage .title",

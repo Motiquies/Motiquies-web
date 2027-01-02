@@ -2,6 +2,7 @@
 <html lang="zh-CN" data-site-lang="zh">
 <head>
   <meta charset="utf-8">
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f8f8">
   <meta name="description" content="动静交映 Motiquies 客户端安装、旧数据迁移、地图同步、远景设置与入服帮助。" data-content-en="Install Motiquies, import old data, sync your map, set up distant terrain and join the server.">
@@ -13,22 +14,22 @@
       document.documentElement.dataset.siteLang = "zh";
     }
   </script>
-  <link rel="stylesheet" href="assets/site-tokens.css?v=20261201e">
+  <link rel="stylesheet" href="assets/site-tokens.css?v=20270102s">
   <link rel="stylesheet" href="assets/pages/help-recipes.css?v=20261130a">
   <link rel="stylesheet" href="assets/pages/help-faq.css?v=20261211b">
   <link rel="stylesheet" href="assets/content-system.css?v=20261202a">
-  <link rel="stylesheet" href="assets/site-shell.css?v=20261201d">
-  <link rel="stylesheet" href="assets/site-unified.css?v=20261201e">
+  <link rel="stylesheet" href="assets/site-shell.css?v=20270102t">
+  <link rel="stylesheet" href="assets/site-unified.css?v=20270102s">
   <link rel="stylesheet" href="assets/hero-effects.css?v=20261130a">
   <link rel="stylesheet" href="assets/scroll-cue.css?v=20261122b">
-  <link rel="stylesheet" href="assets/pages/help-articles.css?v=20261219a">
+  <link rel="stylesheet" href="assets/pages/help-articles.css?v=20270102m">
   <link rel="stylesheet" href="assets/pages/windows-cleanup.css?v=20261231c">
 
   <link rel="stylesheet" href="assets/pages/keep-first.css?v=20261231a">
   <link rel="stylesheet" href="assets/pages/upgrade-350.css?v=20270101c">
-  <link rel="stylesheet" href="assets/pages/help-watch.css?v=20270102v">
+  <link rel="stylesheet" href="assets/pages/help-watch.css?v=20270102m">
 </head>
-<body class="resource-page help-page" data-site-page="help" data-title-zh="动静交映 · 帮助" data-title-en="Motiquies · Help">
+<body class="resource-page help-page" data-site-page="help" data-site-motion data-title-zh="动静交映 · 帮助" data-title-en="Motiquies · Help">
   <header data-site-header></header>
 
   <main id="main-content">
@@ -51,8 +52,8 @@
             <h1 class="title">Help</h1>
             <p class="subtitle">Installation, moving data and settings</p>
           </div>
-          <a class="help-watch" href="server-guide.html">
-            <span class="help-watch-play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="currentColor"><path d="M8 5.8a1.2 1.2 0 0 1 1.8-1l14 8.2a1.2 1.2 0 0 1 0 2l-14 8.2a1.2 1.2 0 0 1-1.8-1Z"/></svg></span>
+          <a class="help-watch site-surface-fx" href="server-guide.html">
+            <span class="help-watch-play site-play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="currentColor"><path d="M8 5.8a1.2 1.2 0 0 1 1.8-1l14 8.2a1.2 1.2 0 0 1 0 2l-14 8.2a1.2 1.2 0 0 1-1.8-1Z"/></svg></span>
             <span class="help-watch-copy">
               <span class="help-watch-title"><span class="text-zh">视频教程</span><span class="text-en" lang="en">Video tutorials</span></span>
               <span class="help-watch-summary"><span class="text-zh">共 27 集 · 安装、进服、更新与排错</span><span class="text-en" lang="en">27 episodes in Chinese</span></span>
@@ -102,15 +103,15 @@
 <aside role="note" class="keep-first"><div><div><strong><span class="text-zh">先留旧游戏，再排查</span><span class="text-en" lang="en">Keep the old game first</span></strong><p><span class="text-zh">重装或误删？暂停安装，先找原文件和备份。</span><span class="text-en" lang="en">Reinstalled the game or deleted files by mistake? Pause the installation and look for the original files and backups.</span></p><a href="help/migrator.html#missing-game"><span class="text-zh">已误删</span><span class="text-en" lang="en">Deleted files by mistake?</span></a></div></div></aside>
 <div class="help-search catalog-tools" role="search">
           <label class="sr-only" for="help-search-input"><span class="text-zh">搜索帮助</span><span class="text-en" lang="en">Search help</span></label>
-          <div class="catalog-search-wrap">
+          <div class="catalog-search-wrap site-search">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
             <input class="catalog-search" id="help-search-input" type="search" data-placeholder-zh="搜索安装、旧数据、远处地形或入服名单" data-placeholder-en="Search installation, old data, distant terrain or access" data-aria-label-zh="搜索帮助、现象或工具" data-aria-label-en="Search help, symptoms or tools" placeholder="搜索安装、旧数据、远处地形或入服名单" autocomplete="off" spellcheck="false" aria-label="搜索帮助、现象或工具">
-            <span class="catalog-search-icon" aria-hidden="true">⌕</span>
           </div>
           
         </div>
 
-        <div class="help-topic-grid" aria-label="帮助条目 / Help topics" data-help-list>
-          <article class="help-topic-card" data-help-card data-search="安装 首次 小白 新手 解压 下载 杀毒 报毒 木马 解压缩 扩展名 ZIP SmartScreen 7-Zip Defender SHA-256 配置 检查 Windows 安全中心 保护历史记录 antivirus extract warnings 3.5.2 HMCL PCL Prism Launcher CurseForge 安卓 手机 Android Zalith Pojav Java Internal-21 渲染器 Krypton QA2 SFPEW 证书 DNS 超时 installation"><h3><span class="text-zh">首次安装</span><span class="text-en" lang="en">First install</span></h3><p><span class="text-zh">从检查配置和挑选安装包开始。电脑演示解压、文件校验与安全提示，安卓演示两个 APK 和标准 ZIP 的用法。</span><span class="text-en" lang="en">Check your device and choose the right file. See how to handle ZIP files and security warnings on desktop, or use the two APKs and the standard ZIP on Android.</span></p><a class="action-link" data-install-pc href="help/launcher-import.html#pcl-title"><span class="text-zh">电脑</span><span class="text-en" lang="en">Desktop</span></a><a class="action-link" href="help/launcher-import.html#android"><span class="text-zh">手机</span><span class="text-en" lang="en">Mobile</span></a></article>
+        <div class="help-topic-grid" data-site-reveal data-site-lift aria-label="帮助条目 / Help topics" data-help-list>
+          <article class="help-topic-card" data-help-card data-search="安装 首次 小白 新手 解压 下载 杀毒 报毒 木马 解压缩 扩展名 ZIP SmartScreen 7-Zip Defender SHA-256 配置 检查 Windows 安全中心 保护历史记录 antivirus extract warnings 3.5.2 HMCL PCL Prism Launcher CurseForge 安卓 手机 Android Zalith Pojav Java Internal-21 渲染器 Krypton QA2 SFPEW 证书 DNS 超时 installation"><h3><span class="text-zh">首次安装</span><span class="text-en" lang="en">First install</span></h3><p><span class="text-zh">从检查配置和挑选安装包开始。电脑演示解压、文件校验与安全提示，安卓演示两个 APK 和标准 ZIP 的用法。</span><span class="text-en" lang="en">Check your device and choose the right file. See how to handle ZIP files and security warnings on desktop, or use the two APKs and the standard ZIP on Android.</span></p><div class="site-actions"><a class="action-link" data-install-pc href="help/launcher-import.html#pcl-title"><span class="text-zh">电脑</span><span class="text-en" lang="en">Desktop</span></a><a class="action-link" href="help/launcher-import.html#android"><span class="text-zh">手机</span><span class="text-en" lang="en">Mobile</span></a></div></article>
 
           <article class="help-topic-card" data-help-card data-search="最低配置 推荐配置 配置要求 电脑 手机 内存 显卡 Android 安卓 系统要求 8GB 8 GB Java 21 下载 安装步骤 便携版 APK ZIP minimum recommended PC RAM graphics requirements install steps">
             <h3><span class="text-zh">配置要求与安装流程</span><span class="text-en" lang="en">System requirements and installation</span></h3>
@@ -157,7 +158,7 @@
             <div class="help-topic-tags"><span>SHA-256</span><span>ZIP</span><span><span class="text-zh">下载</span><span class="text-en" lang="en">Download</span></span></div>
             <a class="action-link primary" href="server-download.html"><span class="text-zh">打开下载页</span><span class="text-en" lang="en">Open the download page</span></a>
           </article>
-          <article class="help-topic-card" data-help-card data-search="教程 路线 视频 操作指南 日志 练习 分集 弹窗 安装 安卓 绑定 更新 hs_err events support guide lessons chapters video tutorial"><h3><span class="text-zh">视频教程</span><span class="text-en" lang="en">Video tutorials</span></h3><p><span class="text-zh">27 集中文实录，按电脑新手、安卓新手或老玩家选集。也可以搜索具体步骤，练习辨认下载入口和定位弹窗。</span><span class="text-en" lang="en">Explore 27 videos in Chinese. Choose a route, search for a step or practise tracing pop-ups and checking download sources.</span></p><a class="action-link" href="server-guide.html"><span class="text-zh">视频教程</span><span class="text-en" lang="en">Video tutorials</span></a><a class="action-link" href="help/software-practice.html"><span class="text-zh">互动练习</span><span class="text-en" lang="en">Try an exercise</span></a></article>
+          <article class="help-topic-card" data-help-card data-search="教程 路线 视频 操作指南 日志 练习 分集 弹窗 安装 安卓 绑定 更新 hs_err events support guide lessons chapters video tutorial"><h3><span class="text-zh">视频教程</span><span class="text-en" lang="en">Video tutorials</span></h3><p><span class="text-zh">27 集中文实录，按电脑新手、安卓新手或老玩家选集。也可以搜索具体步骤，练习辨认下载入口和定位弹窗。</span><span class="text-en" lang="en">Explore 27 videos in Chinese. Choose a route, search for a step or practise tracing pop-ups and checking download sources.</span></p><div class="site-actions"><a class="action-link" href="server-guide.html"><span class="text-zh">视频教程</span><span class="text-en" lang="en">Video tutorials</span></a><a class="action-link" href="help/software-practice.html"><span class="text-zh">互动练习</span><span class="text-en" lang="en">Try an exercise</span></a></div></article>
 
           
         </div>
@@ -285,11 +286,11 @@
               <h3 id="automatic-updater-title"><span class="text-zh">自动更新原实例</span><span class="text-en" lang="en">Update your existing instance</span></h3>
               <ol>
                 <li><span class="text-zh">在原实例的「选项」开启自动更新。回主菜单等检查结束，正常退出。游戏完全关闭后，从启动器重开同一实例。</span><span class="text-en" lang="en">Turn on automatic updates in the existing instance’s Options. Wait for the main menu check to finish. Quit normally, wait for the game to close, then reopen that instance from the launcher.</span></li>
-                <li><span class="text-zh">从 3.4.3 升级，会先到过渡版，再到 3.5.0。看到「正在升级到 3.5.0」时等校验完成，按提示正常退出再开。随后依次经过 3.5.0、3.5.1。每次都在主菜单等检查完成，按提示退出再开同一实例，直到左下角显示 3.5.2。</span><span class="text-en" lang="en">From 3.4.3, expect bridge builds on the way to 3.5.0. At “Updating to 3.5.0”, wait for verification, quit as prompted and relaunch. At each menu (3.5.0, then 3.5.1), wait for the check to finish and relaunch the same instance as instructed until it shows 3.5.2.</span></li>
-                <li><span class="text-zh">从旧版升级时，这次下载仍受旧版超时限制。自动更新保持开启，到 3.5.2 主菜单后等确认完成，正常退出。再开一次同一实例，等主菜单稳定再正常退出。符合条件的旧更新器会在退出时备份并替换，下次启动后使用新的等待时间。</span><span class="text-en" lang="en">The first download uses the installed updater’s limits. Keep updates enabled. Wait for confirmation on the 3.5.2 main menu, quit normally, then relaunch the same instance. Wait for the menu to settle and quit normally once more. Supported old updaters are backed up and replaced on exit. The new limits apply at the next launch.</span></li>
+                <li><span class="text-zh">看到重启提示时，重开这份游戏即可，无需重启电脑或手机。若仍有后续下载，按新提示操作。</span><span class="text-en" lang="en">When prompted, relaunch the game. You do not need to restart the computer or phone. Follow any further download prompts.</span></li>
+                <li><span class="text-zh">在游戏主菜单左下角核对 <strong>Motiquies 3.5.2</strong>。等加载完成，正常退出并再开一次，让更新器确认结果。启动器里的实例名可以保持原样。</span><span class="text-en" lang="en">Check for <strong>Motiquies 3.5.2</strong> at the bottom left of the main menu. Once loaded, quit normally and relaunch once to confirm the result. You can keep the instance name shown in the launcher.</span></li>
               </ol>
               <nav class="article-actions">
-                <a class="action-link" href="help/migrator.html#migration-upgrades-title"><span class="text-zh">查看过渡画面</span><span class="text-en" lang="en">See update screens</span></a>
+                <a class="action-link" href="help/migrator.html#migration-upgrades-title"><span class="text-zh">看更新进度、重启和重试说明</span><span class="text-en" lang="en">Progress, restarts and retry</span></a>
               </nav>
             </article>
             <article class="content-card" aria-labelledby="bring-data-title">
@@ -340,8 +341,8 @@
               <summary><span class="text-zh">用 HMCL 更新后，游戏已升版，自动更新却一直暂停</span><span class="text-en" lang="en">Automatic updates stay paused after updating through HMCL</span></summary>
               <div class="faq-answer article-flow">
                 <p><span class="text-zh">先看游戏主菜单左下角，再看「选项」里的自动更新开关。启动器显示的是实例名，即使带着旧版本号也可以继续用。</span><span class="text-en" lang="en">Check the version at the bottom left of the game menu, then check Automatic Updates in Options. The launcher can keep an older number in the instance name.</span></p>
-                <p><span class="text-zh">完整装好 3.5.2 后，在主菜单稍候。若自动更新已开启，客户端会核对版本文件和历史记录。只有能确认是旧版留下的回退，才会自动归档。手动关闭的开关会保持关闭。</span><span class="text-en" lang="en">After installing the full 3.5.2 pack, stay on the main menu for a moment. With updates enabled, the client checks the files and rollback history. Only a verified obsolete rollback is archived. If you disabled updates, they stay off.</span></p>
-                <p><span class="text-zh">仍提示失败时，先保存提示画面和这份实例里的 <code>.motiquies-update/events.log</code>。有 <code>support.log</code> 就一并保留。请勿手删 <code>hold</code> 或修改 <code>current</code>。排除故障后再选「重新尝试自动更新」。</span><span class="text-en" lang="en">If it still fails, keep a screenshot and <code>.motiquies-update/events.log</code> from this instance, plus <code>support.log</code> if available. Leave <code>hold</code> and <code>current</code> intact. Choose Retry Automatic Update after resolving the error.</span></p>
+                <p><span class="text-zh">完整安装 3.5.2 后，在主菜单等检查结束。只有能核实的回退记录才会自动归档。例如从 3.4.3 升到 3.4.5 时回退过，即使后来用启动器装好 3.5.2，也可能仍在暂停。手动关闭的开关会保持关闭。</span><span class="text-en" lang="en">After installing 3.5.2, wait for the main menu check. Only recognized rollback records can be archived automatically. A rollback from 3.4.5 to 3.4.3 can leave updates paused even after a full install through the launcher. An update switch you turned off stays off.</span></p>
+                <p><span class="text-zh">仍提示失败时，先保存提示画面和这份实例里的 <code>.motiquies-update/events.log</code>。有 <code>support.log</code> 就一并保留。请勿手删 <code>hold</code> 或修改 <code>current</code>。排除故障后再选「重新尝试自动更新」。</span><span class="text-en" lang="en">If it still fails, keep a screenshot and <code>.motiquies-update/events.log</code> from this instance, plus <code>support.log</code> if available. Leave <code>hold</code> and <code>current</code> intact. Choose Retry Automatic Update after resolving the error.</span></p><p><span class="text-zh">主菜单已是 3.5.2 时，<strong>不要再加装独立恢复组件</strong>。如果没有重试按钮，把日志和升级前后的版本一起交给管理员。</span><span class="text-en" lang="en">If the menu already shows 3.5.2, <strong>do not add the standalone recovery component</strong>. If there is no Retry button, send the logs and both version numbers to the administrators.</span></p>
                 <p><span class="text-zh">急着进服时，可以另建一个空实例安装当前完整包，再用「选项 → Motiquies 数据迁移」导入旧资料。确认资料无误后再清理重复文件。</span><span class="text-en" lang="en">To get back in sooner, install the current full pack in a separate, empty instance. Import your settings in Options → Motiquies Data Migration. Verify the import before removing duplicates.</span></p>
                 <nav class="article-actions"><a class="action-link" href="help/asking-for-help.html#updater-logs"><span class="text-zh">找到更新日志</span><span class="text-en" lang="en">Find the update logs</span></a><a class="action-link" href="help/migrator.html"><span class="text-zh">从旧实例导入资料</span><span class="text-en" lang="en">Import from an older instance</span></a></nav>
               </div>
@@ -793,7 +794,7 @@
               <div class="faq-answer article-flow">
 <aside role="note" class="keep-first"><div><div><strong><span class="text-zh">先留这次报错，再重开</span><span class="text-en" lang="en">Save this error before restarting</span></strong><p><span class="text-zh">截图留存完整提示和时间，复制当次日志。保留游戏和 .motiquies-update 文件夹，别删模组或改状态文件。</span><span class="text-en" lang="en">Capture the full error and time, then copy the logs from that run. Keep the game and .motiquies-update folder. Leave mods and state files alone.</span></p><a href="help/migrator.html#missing-game"><span class="text-zh">已误删</span><span class="text-en" lang="en">Deleted files by mistake?</span></a></div></div></aside>
 
-                <p class="article-wide"><span class="text-zh">在原实例的「选项」开启自动更新。回主菜单等检查结束，正常退出。游戏完全关闭后，从启动器重开同一实例。</span><span class="text-en" lang="en">Turn on automatic updates in the existing instance’s Options. Wait for the main menu check to finish. Quit normally, wait for the game to close, then reopen that instance from the launcher.</span></p><p class="article-wide"><span class="text-zh">从 3.4.3 升级，会先到过渡版，再到 3.5.0。看到「正在升级到 3.5.0」时等校验完成，按提示正常退出再开。随后依次经过 3.5.0、3.5.1。每次都在主菜单等检查完成，按提示退出再开同一实例，直到左下角显示 3.5.2。</span><span class="text-en" lang="en">From 3.4.3, expect bridge builds on the way to 3.5.0. At “Updating to 3.5.0”, wait for verification, quit as prompted and relaunch. At each menu (3.5.0, then 3.5.1), wait for the check to finish and relaunch the same instance as instructed until it shows 3.5.2.</span></p><p class="article-wide"><span class="text-zh">在主菜单左下角核对 <strong>Motiquies 3.5.2</strong>。新实例默认叫 <strong>Motiquies</strong>。旧实例名可能带旧版本号，无需改名或重装。</span><span class="text-en" lang="en">Look for <strong>Motiquies 3.5.2</strong> at the bottom left of the main menu. New instances are named <strong>Motiquies</strong>. An older version in the instance name is fine. No need to rename or reinstall.</span></p>
+                <p class="article-wide"><span class="text-zh">在原实例的「选项」开启自动更新。回主菜单等检查结束，正常退出。游戏完全关闭后，从启动器重开同一实例。</span><span class="text-en" lang="en">Turn on automatic updates in the existing instance’s Options. Wait for the main menu check to finish. Quit normally, wait for the game to close, then reopen that instance from the launcher.</span></p><p class="article-wide"><span class="text-zh">如果提示要重开多次，请按每次提示操作。需要对照过渡画面时，查看<a class="inline-link" href="help/migrator.html#legacy-update-bridge">较早版本的升级过程</a>。</span><span class="text-en" lang="en">Follow each restart prompt. For the intermediate screens, see <a class="inline-link" href="help/migrator.html#legacy-update-bridge">updates from earlier versions</a>.</span></p><p class="article-wide"><span class="text-zh">在主菜单左下角核对 <strong>Motiquies 3.5.2</strong>。新实例默认叫 <strong>Motiquies</strong>。旧实例名可能带旧版本号，无需改名或重装。</span><span class="text-en" lang="en">Look for <strong>Motiquies 3.5.2</strong> at the bottom left of the main menu. New instances are named <strong>Motiquies</strong>. An older version in the instance name is fine. No need to rename or reinstall.</span></p>
                 <p class="article-wide"><span class="text-zh">回退后自动更新会暂停。先保存报错画面和日志，检查可用空间、网络和拦截记录。解决原因后，在失败页、主菜单或「选项」点「重新尝试自动更新」，确认并正常退出，再开同一实例。更新正常时不显示此按钮。</span><span class="text-en" lang="en">A rollback pauses automatic updates. Save the error screen and logs. Check disk space, your connection and blocked files. Fix the cause, then choose Retry automatic update on the error screen, main menu or Options. Confirm, quit normally and reopen the same instance. The button stays hidden when updates work.</span></p><p class="article-wide"><span class="text-zh">在启动器打开本次启动的游戏目录，复制 <code>.motiquies-<wbr>update/events.log</code>。安卓需在文件管理器开启「显示隐藏文件」。若没有该文件，请说明看到的界面，附同一实例的 <code>logs/latest.log</code> 相关片段。</span><span class="text-en" lang="en">In the launcher, open the folder for this session and copy <code>.motiquies-<wbr>update/events.log</code>. On Android, enable Show hidden files. If the file is missing, describe the screen you reached and include the relevant lines from this instance’s <code>logs/latest.log</code>.</span></p>
                 <nav class="article-actions"><a class="action-link" href="help/migrator.html#migration-upgrades-title"><span class="text-zh">对照升级进度和重试画面</span><span class="text-en" lang="en">Progress and retry screens</span></a><a class="action-link" href="help/asking-for-help.html#updater-logs"><span class="text-zh">更新失败怎么反馈</span><span class="text-en" lang="en">Report an update problem</span></a><a class="action-link" href="server-help.html?article=download-help#recover-updates"><span class="text-zh">已回退，找不到重试按钮</span><span class="text-en" lang="en">No Retry after rollback</span></a><a class="action-link" href="server-help.html?article=download-help#manual-updater-title"><span class="text-zh">仅修复 3.5.2 更新器</span><span class="text-en" lang="en">Repair a 3.5.2 updater</span></a></nav>
               </div>
@@ -970,11 +971,11 @@
 
   <footer data-site-footer></footer>
   <script src="assets/help/article-view.js?v=restore350"></script>
-  <script src="assets/site-shell.js?v=352a"></script>
+  <script src="assets/site-shell.js?v=20270102s"></script>
   <script src="assets/site-language.js?v=20270101a"></script>
   <script src="assets/help-disclosures.js?v=20270101b"></script>
   <script src="assets/resource-page.js?v=20261123j"></script>
-  <script src="assets/help-index.js?v=20260828a"></script>
+  <script src="assets/help-index.js?v=20270102m"></script>
   <script src="assets/help/dnd-download.js?v=20270101a"></script>
 <script src="assets/install-path.js?v=20261231c" defer></script></body>
 </html>

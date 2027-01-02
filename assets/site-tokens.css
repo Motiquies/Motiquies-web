@@ -4,7 +4,7 @@
   src: url("fonts/harmonyos-embedded.woff2") format("woff2");
   font-style: normal;
   font-weight: 500;
-  font-display: block;
+  font-display: swap;
 }
 
 :root {
@@ -18,6 +18,17 @@
   --site-cyan: #2ebabc;
   --site-cyan-dark: #238f93;
   --site-blue: #438cff;
+  --site-action-fill: linear-gradient(119deg, #07767b, #086b8f 54%, #2a60b6);
+  --site-action-shadow: 0 12px 28px rgb(20 136 167 / .21), 0 4px 9px rgb(50 127 230 / .13);
+  --site-hover-wash: linear-gradient(104deg, #eaf9f8, #f2f8fd);
+  --site-row-fill: linear-gradient(104deg, #dbf5f3 0%, #edf8fc 67%, #eaf4ff);
+  --site-play-fill: linear-gradient(135deg, #158f93, #06727d);
+  --site-ease-out: cubic-bezier(.16, .82, .24, 1);
+  --site-ease-sweep: cubic-bezier(.2, .76, .18, 1);
+  --site-ease-shift: cubic-bezier(.56, .06, .19, 1);
+  --site-ease-spring: cubic-bezier(.17, .9, .26, 1.14);
+  --site-ease-press: cubic-bezier(.42, 0, .36, 1);
+  --site-accent: linear-gradient(125deg, var(--site-cyan), #24b9d2 52%, var(--site-blue));
   --site-content-max: 1240px;
   --site-content-gutter: clamp(24px, 6vw, 88px);
   --site-section-title-size: clamp(32px, 3.4vw, 52px);

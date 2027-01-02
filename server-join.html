@@ -2,19 +2,20 @@
 <html lang="zh-CN" data-site-lang="zh">
 <head>
   <meta charset="utf-8">
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8fbfb">
   <meta name="description" content="加入动静交映 Motiquies：先在 QQ 群或 Discord 完成 MineAstr 绑定，再用绑定的玩家名进服。" data-content-en="Link your Minecraft name with MineAstr on QQ or Discord, then join Motiquies with that name.">
   <title>动静交映 · 加入服务器</title>
-  <link rel="stylesheet" href="assets/site-tokens.css?v=20261201e">
+  <link rel="stylesheet" href="assets/site-tokens.css?v=20270102s">
   <link rel="stylesheet" href="assets/pages/join.css?v=20261127c">
   <link rel="stylesheet" href="assets/content-system.css?v=20261201e">
-  <link rel="stylesheet" href="assets/site-shell.css?v=20261201d">
-  <link rel="stylesheet" href="assets/site-unified.css?v=20261201e">
+  <link rel="stylesheet" href="assets/site-shell.css?v=20270102t">
+  <link rel="stylesheet" href="assets/site-unified.css?v=20270102s">
   <link rel="stylesheet" href="assets/hero-effects.css?v=20261130a">
   <link rel="stylesheet" href="assets/scroll-cue.css?v=20261122b">
 </head>
-<body class="join-page" data-site-page="join" data-title-zh="动静交映 · 加入" data-title-en="Motiquies · Join">
+<body class="join-page" data-site-page="join" data-site-motion data-title-zh="动静交映 · 加入" data-title-en="Motiquies · Join">
   <header data-site-header></header>
 
   <main>
@@ -71,7 +72,7 @@
         <h2 class="section-heading" id="gateways-title"><span class="text-zh">选择 QQ 或 Discord 群组</span><span class="text-en" lang="en">Choose a QQ or Discord group</span></h2>
         <p class="section-lede"><span class="text-zh">任选 QQ 或 Discord。验证、整合包和联机安排见置顶公告。</span><span class="text-en" lang="en">Choose QQ or Discord. The pinned notice covers verification, the modpack and play sessions.</span></p>
 
-        <div class="community-grid">
+        <div class="community-grid" data-site-reveal data-site-lift>
           <a class="community-card" href="https://discord.gg/mhzNQ4xQWZ" target="_blank" rel="noreferrer">
             <div class="community-card-header">
               <span class="community-icon" aria-hidden="true"><img src="assets/community-icons/discord.svg" alt="" width="34" height="34"></span>
@@ -101,7 +102,7 @@
           <p><span class="text-zh">启动器可选微软账号或离线账号。离线账号免微软登录，仍可联网进服。玩家名公开，请勿填真实姓名。只用英文字母、数字和下划线，建议 3–16 个字符，不含中文或空格。老玩家用原账号和原名绑定、登录。</span><span class="text-en" lang="en">Choose a Microsoft or offline account in the launcher. Offline accounts can join without signing in to Microsoft. Your player name is public, so use a nickname. Use only English letters, digits and underscores. We recommend 3–16 characters. No spaces or Chinese characters. Returning players should link and sign in with their original account and name.</span></p>
         </div>
 
-        <div class="steps">
+        <div class="steps" data-site-reveal>
           <article class="step"><span class="step-number">01</span><div><h3><span class="lang-zh">进入 QQ 或 Discord</span><span class="lang-en" lang="en">Join QQ or Discord</span></h3><p><span class="text-zh">选 QQ，先在门户群填问卷并确认同意服务器规则，Minecraft 游玩信息选填。进入正式群后看置顶公告。选 Discord，直接加入 Discord 社区看公告。</span><span class="text-en" lang="en">On QQ, complete the portal questionnaire and accept the rules. Minecraft questions are optional. Read the pinned notice in the official group. On Discord, join the server and read its notice.</span></p></div></article>
           <article class="step"><span class="step-number">02</span><div><h3><span class="lang-zh">下载并安装整合包</span><span class="lang-en" lang="en">Download and install the pack</span></h3><p><span class="text-zh">Windows 新手选 PCL2 便携版，全部解压后运行 <code>Start-Motiquies.cmd</code>。安卓选 Zalith 2 和渲染器，导入未解压的标准 ZIP。主菜单左下角应显示 3.5.2。</span><span class="text-en" lang="en">On desktop, import the unopened standard ZIP with Prism. On Android, install Zalith 2 and the renderer, then import the same ZIP. Look for 3.5.2 in the bottom left of the main menu.</span></p></div><div class="step-actions"><a class="action-link" href="server-download.html"><span class="lang-zh">下载客户端</span><span class="lang-en" lang="en">Download client</span></a><a class="action-link" href="help/launcher-import.html"><span class="lang-zh">安装步骤</span><span class="lang-en" lang="en">Installation guide</span></a></div></article>
           <article class="step"><span class="step-number">03</span><div><h3><span class="lang-zh">连接一次，取得绑定指令</span><span class="lang-en" lang="en">Connect once to get a code</span></h3><p><span class="text-zh">选好玩家名，点「加入服务器」，双击一条 Motiquies 线路。看到绑定提示后点「复制绑定指令」，把整条 <code>/mc bind &lt;验证码&gt;</code> 发到 QQ 正式群聊或 Discord 的 <code>#bot-calls</code>，等机器人确认。已绑定可跳过。</span><span class="text-en" lang="en">Choose your player name, select Join Server and double-click a Motiquies route. Select Copy linking command and send the full <code>/mc bind &lt;code&gt;</code> command in the official QQ group or Discord’s <code>#bot-calls</code>. Wait for the bot to confirm. Skip this if already linked.</span></p></div><div class="step-actions"><a class="action-link" href="server-help.html?article=common-questions#binding"><span class="lang-zh">查看绑定流程与截图</span><span class="lang-en" lang="en">See linking steps and screenshots</span></a></div></article>
@@ -114,7 +115,7 @@
       <div class="section-inner">
         <div class="section-kicker"><span class="lang-zh">入服前须知</span><span class="lang-en" lang="en">Before you join</span></div>
         <h2 class="section-heading" id="requirements-title"><span class="text-zh">入服前</span><span class="text-en" lang="en">Before joining</span></h2>
-        <div class="requirements">
+        <div class="requirements" data-site-reveal>
           <div class="requirement"><strong><span class="lang-zh">版本</span><span class="lang-en" lang="en">Version</span></strong><p><span class="text-zh">Minecraft 1.21.1 · NeoForge 21.1.248 · 3.5.2 客户端。以当前公告与整合包内配置为准。</span><span class="text-en" lang="en">Minecraft 1.21.1 · NeoForge 21.1.248 · Client 3.5.2. Check the latest notice and the pack settings.</span></p></div>
           <div class="requirement"><strong><span class="lang-zh">游戏内验证</span><span class="lang-en" lang="en">In-game verification</span></strong><p><span class="text-zh">首次提示注册时设置本服密码，之后提示登录时用同一密码。超时可重连。</span><span class="text-en" lang="en">Set a server password at the first registration prompt. Use it whenever the game asks you to sign in. Reconnect if you time out.</span></p></div>
           <div class="requirement"><strong><span class="lang-zh">规则</span><span class="lang-en" lang="en">Rules</span></strong><p><span class="text-zh">先读服务器规则，有疑问可在群里问管理组。</span><span class="text-en" lang="en">Read the server rules first. Ask staff in the group if you have questions.</span></p></div>
@@ -130,7 +131,7 @@
 
   <footer data-site-footer></footer>
 
-  <script src="assets/site-shell.js?v=352a"></script>
+  <script src="assets/site-shell.js?v=20270102s"></script>
   <script src="assets/site-language.js?v=20270101a"></script>
 
   <script src="assets/resource-page.js?v=20261123j"></script>

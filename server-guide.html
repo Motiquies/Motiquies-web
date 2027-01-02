@@ -2,6 +2,7 @@
 <html lang="zh-CN" data-site-lang="zh">
 <head>
   <meta charset="utf-8">
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f8f8">
   <meta name="description" content="27 集实录，按设备和经验选路线。也可以直接搜索集号、操作或报错。" data-content-en="27 videos in Chinese. Choose a route or search for a step, episode or error.">
@@ -13,16 +14,16 @@
       document.documentElement.dataset.siteLang = "zh";
     }
   </script>
-  <link rel="stylesheet" href="assets/site-tokens.css?v=20261201e">
+  <link rel="stylesheet" href="assets/site-tokens.css?v=20270102s">
   <link rel="stylesheet" href="assets/content-system.css?v=20261201e">
-  <link rel="stylesheet" href="assets/site-shell.css?v=20261201d">
-  <link rel="stylesheet" href="assets/site-unified.css?v=20261201e">
+  <link rel="stylesheet" href="assets/site-shell.css?v=20270102t">
+  <link rel="stylesheet" href="assets/site-unified.css?v=20270102s">
   <link rel="stylesheet" href="assets/hero-effects.css?v=20261130a">
   <link rel="stylesheet" href="assets/scroll-cue.css?v=20261122b">
-  <link rel="stylesheet" href="assets/pages/help-articles.css?v=20261219a">
+  <link rel="stylesheet" href="assets/pages/help-articles.css?v=20270102m">
   <link rel="stylesheet" href="assets/pages/guide.css?v=20270102v">
 </head>
-<body class="resource-page article-page help-article-page lesson-home" data-site-page="help" data-title-zh="动静交映 · 视频教程" data-title-en="Motiquies · Video tutorials">
+<body class="resource-page article-page help-article-page lesson-home" data-site-page="help" data-site-motion data-title-zh="动静交映 · 视频教程" data-title-en="Motiquies · Video tutorials">
   <header data-site-header></header>
 
 <main class="article-main" id="main-content">
@@ -32,11 +33,11 @@
         <div class="content-header article-header"><h1 class="content-title article-title" id="article-title"><span class="text-zh">视频教程</span><span class="text-en" lang="en">Video tutorials</span></h1><p class="content-lede"><span class="text-zh">27 集实录，按设备和经验选路线。也可以直接搜索集号、操作或报错。</span><span class="text-en" lang="en">27 videos in Chinese. Choose a route or search for a step, episode or error.</span></p></div>
         <div id="lesson-app" class="g-app">
           <nav class="g-trail" aria-label="帮助 / Help">
-            <a class="g-back" href="server-help.html#topics"><span class="text-zh">全部帮助</span><span class="text-en">Help index</span></a>
-            <button id="g-home" type="button" hidden></button>
-            <button id="g-all" type="button"></button>
-            <button id="g-find" type="button"></button>
-            <label class="g-search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <a class="g-back action-link" href="server-help.html#topics"><span class="text-zh">全部帮助</span><span class="text-en">Help index</span></a>
+            <button id="g-home" class="action-link" type="button" hidden></button>
+            <button id="g-all" class="action-link" type="button"></button>
+            <button id="g-find" class="action-link" type="button"></button>
+            <label class="g-search site-search"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
               <input id="g-q" type="search" autocomplete="off" enterkeyhint="search" maxlength="90" aria-label="搜索分集和章节 / Find a lesson">
             </label>
           </nav>
@@ -56,7 +57,7 @@
   </article>
 </main>
   <footer data-site-footer></footer>
-  <script src="assets/site-shell.js?v=352a"></script>
+  <script src="assets/site-shell.js?v=20270102s"></script>
   <script src="assets/site-language.js?v=20270101a"></script>
   <script src="assets/resource-page.js?v=20261123j"></script>
   <script src="assets/guide/lessons.js?v=20270102v"></script>

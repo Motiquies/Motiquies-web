@@ -2,6 +2,7 @@
 <html lang="zh-CN" data-site-lang="zh">
 <head>
   <meta charset="utf-8">
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f8f8">
   <meta name="description" content="通过图标、真实安装画面和互动练习，识别陌生应用，恢复常用工具。" data-content-en="Recognise apps, trace pop-ups and practise making informed installation choices.">
@@ -14,16 +15,16 @@
       document.documentElement.dataset.siteLang = "zh";
     }
   </script>
-  <link rel="stylesheet" href="assets/site-tokens.css?v=20261201e">
+  <link rel="stylesheet" href="assets/site-tokens.css?v=20270102s">
   <link rel="stylesheet" href="assets/content-system.css?v=20261201e">
-  <link rel="stylesheet" href="assets/site-shell.css?v=20261201d">
-  <link rel="stylesheet" href="assets/site-unified.css?v=20261201e">
+  <link rel="stylesheet" href="assets/site-shell.css?v=20270102t">
+  <link rel="stylesheet" href="assets/site-unified.css?v=20270102s">
   <link rel="stylesheet" href="assets/hero-effects.css?v=20261130a">
   <link rel="stylesheet" href="assets/scroll-cue.css?v=20261122b">
-  <link rel="stylesheet" href="assets/pages/help-articles.css?v=20261219a">
-  <link rel="stylesheet" href="assets/pages/guide-practice.css?v=20270102v">
+  <link rel="stylesheet" href="assets/pages/help-articles.css?v=20270102m">
+  <link rel="stylesheet" href="assets/pages/guide-practice.css?v=20270102m">
 </head>
-<body class="resource-page article-page help-article-page guide-practice" data-site-page="help" data-title-zh="动静交映 · 软件辨认与卸载练习" data-title-en="Motiquies · Software practice">
+<body class="resource-page article-page help-article-page guide-practice" data-site-page="help" data-site-motion data-title-zh="动静交映 · 软件辨认与卸载练习" data-title-en="Motiquies · Software practice">
   <header data-site-header></header>
 
 <main class="article-main" id="main-content"><div id="top"><article class="windows-cleanup-page" id="windows-cleanup"><section class="content-section article-intro section-tone-light"><div class="content-inner article-inner"><div class="content-header article-header"><h1 class="content-title article-title" id="article-title"><span class="text-zh">清理弹窗，选对软件</span><span class="text-en" lang="en">Remove clutter and choose tools</span></h1><p class="content-lede"><span class="text-zh">先认清要用的工具。保存资料，卸载不用的软件，重启复查，再决定要不要装新的。</span><span class="text-en" lang="en">Identify the tools you need. Back up your files, uninstall unwanted apps and restart to check what still needs replacing.</span></p></div>
@@ -33,7 +34,7 @@
     <h2 id="tool-overview"><span class="text-zh">认图标，选对工具</span><span class="text-en" lang="en">Match the icon to the job</span></h2>
     <p><span class="text-zh">悬停、按 Tab 或轻点图标看名称。这里不会下载软件。</span><span class="text-en" lang="en">Hover, press Tab or tap to see a name. No downloads start here.</span></p>
   </div>
-  <div class="tool-tray">
+  <div class="tool-tray" data-site-reveal>
     <div class="tool-pair">
       <h3><span class="text-zh">浏览网页</span><span class="text-en" lang="en">Web browsing</span></h3>
         <div class="tool-prior">
@@ -143,7 +144,7 @@
     </div>
   </div>
   <p class="tool-foot"><span class="text-zh">先按用途找你碰到的问题。每栏上方列了几个例子。只卸载你确认不用的软件，重启后先试系统自带的工具。能用就不用再装。若想更换杀毒软件，先看<a href="help/software-practice.html#replace-protection">谁来接手防护</a>。</span><span class="text-en" lang="en">Find the task you need. The top row gives examples of apps you may see. Only remove apps you no longer need. Restart and try the built-in tools first. Before changing antivirus apps, <a href="help/software-practice.html#replace-protection">plan the handover</a>.</span></p>
-  <details class="tool-more"><summary><span class="text-zh">再看 5 类日常工具</span><span class="text-en" lang="en">Five more everyday tasks</span></summary><p class="tool-foot"><span class="text-zh">这里展示的是常见例子。已有工具能用就保留，办公软件按授权情况选择。有些电脑的图标和名称会不同。</span><span class="text-en" lang="en">These are examples. Keep tools that work, and check licensing for office apps. Names and icons vary by system.</span></p><div class="tool-tray">
+  <details class="tool-more"><summary><span class="text-zh">再看 5 类日常工具</span><span class="text-en" lang="en">Five more everyday tasks</span></summary><p class="tool-foot"><span class="text-zh">这里展示的是常见例子。已有工具能用就保留，办公软件按授权情况选择。有些电脑的图标和名称会不同。</span><span class="text-en" lang="en">These are examples. Keep tools that work, and check licensing for office apps. Names and icons vary by system.</span></p><div class="tool-tray" data-site-reveal>
     <div class="tool-pair"><h3><span class="text-zh">开机与桌面</span><span class="text-en" lang="en">Startup and desktop</span></h3>
       <button type="button" class="tool-tile" data-tool="taskmgr" aria-pressed="false">
       <img src="assets/guide/lab/89fcdd90a9b65eaf1544.png" width="64" height="64" alt="" draggable="false">
@@ -568,7 +569,7 @@
 <a class="action-link" href="server-help.html"><span class="text-zh">更多帮助</span><span class="text-en" lang="en">More help</span></a></nav>
 </div></section>
     </article></div></main><dialog id="zoom" aria-label="实拍 / Image"><button type="button"><span class="text-zh">关闭大图</span><span class="text-en" lang="en">Close image</span></button><img alt=""></dialog>  <footer data-site-footer></footer>
-  <script src="assets/site-shell.js?v=352a"></script>
+  <script src="assets/site-shell.js?v=20270102s"></script>
   <script src="assets/site-language.js?v=20270101a"></script>
   <script src="assets/resource-page.js?v=20261123j"></script>
   <script src="assets/guide/practice.js?v=20270102v"></script>
