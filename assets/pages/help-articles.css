@@ -20,6 +20,12 @@ body.help-article-page .article-main .article-inner > .content-header + :is(ol,u
 body.help-article-page .article-main .article-inner > .article-actions + :is(p,div,ol,figure) {
   margin-block-start: var(--article-gap);
 }
+body.help-article-page .article-main .disclosure-body > .article-actions:first-child {
+  margin-block-start: 0;
+}
+body.help-article-page .guide-disclosure .faq-answer > p + .article-step-detail {
+  margin-block-start: var(--article-gap);
+}
 #common-questions .auth-flow + .binding-captures,
 #common-questions .binding-captures > figure + figure {
   margin-block-start: var(--article-gap);
@@ -59,6 +65,7 @@ body.help-article-page .article-main .guide-overview > div > p {
   padding-block: clamp(14px, 1.4vw, 20px);
 }
 body.help-article-page .article-main :is(.help-cards > * > h3,.help-cards dt,.guide-overview p strong:first-child) {
+  text-wrap: balance;
   margin: 0;
   color: var(--site-ink);
   font-size: clamp(18px, 1.5vw, 22px);

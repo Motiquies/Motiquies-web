@@ -1794,19 +1794,6 @@ html::before {
     opacity: 1;
     transition: none;
   }
-  body[data-site-motion] :is(.guide-disclosure,.project-disclosure,.release-archive) > summary::after {
-    transition: transform .38s var(--site-ease-spring);
-  }
-  @supports (interpolate-size: allow-keywords) and (transition-behavior:allow-discrete) {
-    body[data-site-motion] :is(.guide-disclosure,.project-disclosure)::details-content {
-      interpolate-size: allow-keywords;
-      block-size: 0;
-      overflow: clip;
-      transition: block-size .38s var(--site-ease-sweep), content-visibility .38s var(--site-ease-shift) allow-discrete;
-    }
-    body[data-site-motion] :is(.guide-disclosure,.project-disclosure)[open]::details-content { block-size: auto; }
-    body[data-site-motion] :is(.guide-disclosure,.project-disclosure):has(:target)::details-content { transition: none; }
-  }
   /* Native disclosure is immediate for the long archive. Deep links and
      Expand All must be readable before the next frame. */
   .release-archive[open]:not(:has(:target)) > .archive-notes {
@@ -1881,15 +1868,13 @@ html::before {
   transition: color .24s var(--site-ease-out), background-size .36s var(--site-ease-sweep);
 }
 .site-footer-links a:is(:hover,:focus-visible,.site-departing) { background-size: 100% 2px; }
-.toc a.site-row-fx[aria-current="location"]::before,
 .catalog-item.site-row-fx:focus-within::before { transform: none; }
-body .site-row-fx:is(.join-link,.community-card,.mod-portal-row,.catalog-item,.archive-toggle),
-body .toc a.site-row-fx {
+body .site-row-fx:is(.join-link,.community-card,.mod-portal-row,.catalog-item,.archive-toggle) {
   transition: transform .4s var(--site-ease-spring), color .28s var(--site-ease-out),
     box-shadow .38s var(--site-ease-out), border-color .34s var(--site-ease-sweep);
 }
 body .site-row-fx:active { transition: transform .09s var(--site-ease-press); }
-.site-row-fx:is(.join-link,.mod-portal-row,.toc a,.archive-toggle)::before {
+.site-row-fx:is(.join-link,.mod-portal-row,.archive-toggle)::before {
   border-inline-start: 0;
   box-shadow: inset 0 -2px var(--site-cyan);
 }
@@ -1909,19 +1894,140 @@ body .catalog-search-icon { transition: scale .38s var(--site-ease-spring); }
 body .site-search:focus-within .catalog-search-icon { scale: 1.2; }
 body .catalog-maintenance-link { transition: background-color .25s var(--site-ease-out), border-color .28s var(--site-ease-out); }
 
-/* Summaries keep their own icon and native keyboard semantics. Animate only
-   the surface and the expanded content. A targeted link opens immediately. */
-body[data-site-motion] :is(.project-disclosure,.release-archive) > summary {
-  background-image: var(--site-row-fill);
-  background-size: 0 100%;
-  background-position: left center;
-  background-repeat: no-repeat;
-  transition: background-size .39s var(--site-ease-sweep), color .28s var(--site-ease-out);
+/* Balance short labels when a card has room for two lines. */
+main :is(.step h3, .home-service-project-title > span, .tool-use, .zip-trial h3, .g-entry .g-name, .g-issue .g-name) {
+  text-wrap: balance;
 }
-body[data-site-motion] :is(.project-disclosure,.release-archive) > summary:is(:hover,:active,:focus-visible),
-body[data-site-motion] :is(.project-disclosure,.release-archive)[open] > summary { background-size: 100% 100%; }
-body[data-site-motion] .project-disclosure > summary::after { content: "+"; }
-body[data-site-motion] .project-disclosure[open] > summary::after { transform: rotate(45deg); }
+
+/* One chip for the whole command, including angle brackets on narrow screens. */
+main code.chat-command {
+  display: inline-block;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+  vertical-align: baseline;
+  line-height: 1.55;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* All expandable rows use the native details/summary control. One frame
+   encloses the heading and body. Grids may supply their own inner padding. */
+main details {
+  --disclosure-inset: 20px;
+  min-inline-size: 0;
+  box-sizing: border-box;
+  padding: 0;
+  overflow: hidden;
+  overflow: clip;
+  border: 1px solid var(--site-line);
+  border-radius: var(--site-card-radius);
+  background: var(--content-surface-strong);
+  overflow-wrap: anywhere;
+}
+main details[open] {
+  border-color: rgba(39, 92, 98, .18);
+  box-shadow: var(--site-card-shadow);
+}
+main details > summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-sizing: border-box;
+  min-height: 56px;
+  margin: 0;
+  padding: 16px var(--disclosure-inset);
+  list-style: none;
+  cursor: pointer;
+  color: var(--site-ink);
+  background: var(--site-row-fill) left center / 0 100% no-repeat;
+  font-family: var(--site-font-family);
+  font-size: clamp(15px, 1.35vw, 19px);
+  font-weight: 600;
+  line-height: 1.55;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+main details > summary::-webkit-details-marker { display: none; }
+main details > summary::marker { content: ""; }
+main details > summary > * { min-inline-size: 0; text-wrap: pretty; }
+main details > summary::after {
+  content: "";
+  flex: 0 0 auto;
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin-inline-start: auto;
+  color: var(--site-cyan-dark);
+  background:
+    linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+    linear-gradient(currentColor 0 0) center / 2px 100% no-repeat;
+  transform-origin: center;
+}
+main details[open] > summary::after { transform: rotate(45deg); }
+main details[open] > summary,
+main details > summary:is(:active, :focus-visible) {
+  background-size: 100% 100%;
+  color: #175d63;
+}
+main details > summary:focus-visible {
+  outline: 2px solid var(--site-cyan-dark);
+  outline-offset: -3px;
+}
+@media (hover: hover) {
+  main details > summary:hover { background-size: 100% 100%; color: #175d63; }
+}
+@media (forced-colors: active) {
+  main details > summary::after {
+    content: "+";
+    background: none;
+    font: bold 20px/16px sans-serif;
+    text-align: center;
+  }
+}
+main details:not(.project-disclosure) > div {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--disclosure-inset);
+  border-block-start: 1px solid var(--site-line);
+}
+main details > div > :first-child { margin-block-start: 0; }
+main details > div > :last-child { margin-block-end: 0; }
+main .disclosure-body > * + *,
+main .guide-disclosure-body > * + * { margin-block-start: var(--article-gap, 16px); }
+main .guide-disclosures {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+@media (max-width: 620px) {
+  main details > summary { gap: 10px; }
+  main details details, main .article-step details { --disclosure-inset: 14px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  main details {
+    transition: border-color .28s var(--site-ease-out), box-shadow .38s var(--site-ease-out);
+  }
+  main details > summary {
+    transition: background-size .39s var(--site-ease-sweep), color .28s var(--site-ease-out);
+  }
+  main details > summary::after { transition: transform .38s var(--site-ease-spring); }
+  @supports (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) {
+    /* Long release archives, printing and direct links must open immediately. */
+    @media screen {
+      main details:not(.release-archive)::details-content {
+        interpolate-size: allow-keywords;
+        block-size: 0;
+        overflow: clip;
+        transition: block-size .38s var(--site-ease-sweep), content-visibility .38s var(--site-ease-shift) allow-discrete;
+      }
+      main details:not(.release-archive)[open]::details-content { block-size: auto; }
+      main details:is(:target, :has(:target))::details-content { transition: none; }
+    }
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   @media (min-width: 961px) {
     .site-nav .nav-links .site-nav-mark { view-transition-name: site-nav-mark; }
@@ -1964,7 +2070,7 @@ body[data-site-motion] .project-disclosure[open] > summary::after { transform: r
   :where(.toc, .content-card, .fact-card, .media-frame, .release-mark, .code-value,
     .intro-item, .guide-basics, .guide-step, .help-topic-card, .help-watch, .keep-first,
     .step, .requirement, .community-card, .thanks-card, .penalty-step, .warning,
-    .enforcement, .question-template, .release-archive, .release-archive > summary,
+    .enforcement, .question-template, main details,
     .download-package, .release-next-steps, .archive-toggle, .auth-flow > li,
     .auth-outcomes > div, .keep-steps > div, .help-cards > *, .mod-portal-row,
     .mod-icon-link, .mods-origin, .catalog-icon, .catalog-icon-fallback, .site-search,
@@ -1972,7 +2078,7 @@ body[data-site-motion] .project-disclosure[open] > summary::after { transform: r
     .g-focus, .g-zoom-open, .g-lightbox, .g-dismiss, code, kbd, [data-smooth-corners]),
   :where(.guide-practice,.windows-cleanup-page) :where(.mark-frame,.content-section,
     #zoom, #zoom button, .lab-photo, .tool-card, .tool-result, .tool-pair, .tool-tile,
-    .tool-tile img, .tool-walk > li, .tool-more, .proof-grid figure, .zip-trial, details,
+    .tool-tile img, .tool-walk > li, .tool-more, .proof-grid figure, .zip-trial,
     .os-deck, .os-library, .os-reason, .os-evidence figure, .os-triage > div, .os-bar input,
     .origin-lab button, .window-lab, [data-finder-drag], [data-window-target],
     .finder-thumb img, .finder-id b, .vlc-lab, .vlc-bench, .vlc-bench img, .locator-stills,

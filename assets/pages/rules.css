@@ -12,10 +12,6 @@ body.rules-page {
   width: min(var(--site-content-max), calc(100% - var(--site-content-gutter) * 2));
   margin: clamp(40px, 5vw, 72px) auto 0;
 }
-.rules-page .toc {
-  position: sticky;
-  top: calc(var(--site-nav-height) + 22px);
-}
 .rules-page .rules-stack {
   display: grid;
   min-width: 0;
@@ -163,17 +159,7 @@ body.rules-page {
     gap: 28px;
   }
   .rules-page .toc {
-    position: static;
-    display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 4px;
-    padding: 16px;
-  }
-  .rules-page .toc-label {
-    grid-column: 1 / -1;
-  }
-  .rules-page .toc a {
-    text-align: center;
   }
   .rules-page .toc a[href="#zero-tolerance"], .rules-page .toc a[href="#enforcement"] {
     grid-column: span 3;

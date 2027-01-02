@@ -327,7 +327,7 @@
   // Keep the native link, grid and disclosure semantics. Only the visual
   // treatment is shared. Catalog rows use these same classes when re-rendered.
   document.querySelectorAll([
-    "a.mod-portal-row", "a.join-link", "a.community-card", ".toc a", ".archive-toggle"
+    "a.mod-portal-row", "a.join-link", "a.community-card", ".archive-toggle"
   ].join(",")).forEach(item => item.classList.add("site-surface-fx", "site-row-fx"));
 
   const motionButtons = document.querySelectorAll([

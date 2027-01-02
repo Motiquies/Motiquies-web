@@ -1,17 +1,4 @@
 /* First-time installation. Keep the same width and rhythm as the help articles. */
-body.help-article-page [data-installer-guide] .article-step > details.guide-basics {
-  grid-column: 2 / -1;
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-  overflow-wrap: anywhere;
-  margin-top: var(--article-gap);
-}
-@media (max-width: 800px) {
-  body.help-article-page [data-installer-guide] .article-step > details.guide-basics {
-    grid-column: 1 / -1;
-  }
-}
 body.help-article-page [data-installer-guide] :is(.first-basics, .guide-basics, [id]) {
   scroll-margin-top: calc(var(--site-header-height, 76px) + 20px);
 }
@@ -20,26 +7,9 @@ body.help-article-page [data-installer-guide] .first-basics {
 }
 body.help-article-page [data-installer-guide] .first-basics > * + *,
 body.help-article-page [data-installer-guide] .article-inner > * + :is(h3, .intro-shots, p, .guide-disclosure, .article-actions, dl),
-body.help-article-page [data-installer-guide] .guide-basics[open] > * + * {
+body.help-article-page [data-installer-guide] .guide-basics .disclosure-body > * + * {
   margin-top: var(--article-gap);
 }
-body.help-article-page [data-installer-guide] .article-inner > .guide-disclosure:not(.guide-basics){
-  border: none;
-  background: transparent;
-  padding: 0;
-  box-shadow: none;
-}
-body.help-article-page [data-installer-guide] .guide-disclosure > summary {
-  font-weight: 600;
-  font-size: clamp(15px, 1.08vw, 19px);
-  line-height: 1.6;
-  color: var(--site-ink);
-  cursor: pointer;
-  padding: .35em 0;
-}
-body.help-article-page [data-installer-guide] summary::marker { color: var(--site-cyan-dark); }
-body.help-article-page [data-installer-guide] summary:focus-visible { outline: 2px solid var(--site-cyan-dark); outline-offset: 3px; }
-body.help-article-page [data-installer-guide] .guide-disclosure[open] > .article-actions {margin-top: 14px;}
 body.help-article-page [data-installer-guide] :is(.intro-cards, .intro-shots) {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
@@ -49,7 +19,7 @@ body.help-article-page [data-installer-guide] :is(.intro-cards, .intro-shots) {
   max-width: none;
   margin-block-end: var(--article-gap);
 }
-body.help-article-page [data-installer-guide] :is(.intro-item,.guide-basics) {
+body.help-article-page [data-installer-guide] .intro-item {
   min-width: 0;
   padding: var(--article-inset);
   border: 1px solid var(--site-line);
@@ -58,8 +28,6 @@ body.help-article-page [data-installer-guide] :is(.intro-item,.guide-basics) {
   overflow-wrap: anywhere;
 }
 body.help-article-page [data-installer-guide] .intro-item { border-top: 3px solid var(--site-cyan-dark); }
-body.help-article-page [data-installer-guide] .guide-basics {padding-block: clamp(10px,1.6vw,18px);}
-body.help-article-page [data-installer-guide] .guide-basics[open] {padding-bottom: var(--article-inset);}
 body.help-article-page [data-installer-guide] .guide-basics .intro-item { background: white; }
 body.help-article-page [data-installer-guide] .intro-item h4 {
   color: var(--site-ink);
@@ -96,6 +64,6 @@ body.help-article-page [data-installer-guide] .first-photo figcaption { color:va
 body.help-article-page [data-installer-guide] .article-inner > h3 { margin-top: clamp(28px,3.4vw,52px); }
 body.help-article-page [data-installer-guide] [data-route][aria-current] {border-color:var(--site-cyan-dark);}
 @media (max-width: 540px) {
-  body.help-article-page [data-installer-guide] :is(.intro-item,.guide-basics){padding:14px;}
+  body.help-article-page [data-installer-guide] .intro-item{padding:14px;}
   body.help-article-page [data-installer-guide] .guide-basics .intro-item {padding:12px;}
 }

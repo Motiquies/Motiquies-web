@@ -1,77 +1,67 @@
 
 .toc {
-  padding: 18px;
-  border: 1px solid var(--site-line);
-  border-radius: var(--site-card-radius);
-  background: #fff;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 8px;
 }
 .toc-label {
-  margin: 0 0 10px;
-  color: var(--site-muted);
-  font-size: 12px;
-}
-.toc a {
-  display: block;
-  padding: 7px 8px;
+  grid-column: 1 / -1;
+  margin: 0;
   color: var(--site-muted);
   font-size: 13px;
+}
+.toc a.action-link {
+  --site-action-padding: 8px 4px;
+  min-width: 0;
+  font-size: 13px;
   line-height: 1.6;
-  text-decoration: none;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 .toc a[aria-current="location"] {
   color: var(--site-cyan-dark);
-  background: var(--site-paper-alt);
+  font-weight: 600;
 }
 .toc a:focus-visible {
-  outline: 2px solid var(--site-cyan);
+  outline: 2px solid var(--site-cyan-dark);
   outline-offset: 2px;
+}
+@media (min-width: 861px) {
+  .toc {
+    position: sticky;
+    top: calc(var(--site-nav-height) + 22px);
+    max-height: calc(100vh - var(--site-nav-height) - 44px);
+    max-height: calc(100dvh - var(--site-nav-height) - 44px);
+    box-sizing: border-box;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: max-content;
+    gap: 0;
+    padding: 14px;
+    overflow: auto;
+    scrollbar-width: thin;
+    border: 1px solid var(--site-line);
+    border-radius: var(--site-card-radius);
+    background: #fff;
+  }
+  .toc-label { padding: 4px 8px 8px; }
+  nav.toc a.action-link {
+    --site-action-padding: 8px;
+    justify-content: flex-start;
+    text-align: start;
+  }
+  nav.toc a.action-link.site-button-fx:not(:hover,:focus-visible,[aria-current])::before {
+    opacity: .18;
+  }
+}
+nav.toc a.action-link[aria-current="location"]:not(:hover,:focus-visible)::after {
+  background: var(--site-row-fill);
+  opacity: 1;
 }
 
 .guide-disclosures,
 #android-downloads + .article-step-list {
   margin-block-start: 24px;
-}
-.guide-disclosure {
-  border-block-end: 1px solid var(--site-line);
-}
-.guide-disclosure > summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  min-height: 44px;
-  padding-block: 10px;
-  cursor: pointer;
-  list-style: none;
-  color: var(--site-ink);
-  font-weight: 600;
-  text-wrap: wrap;
-}
-.guide-disclosure:first-of-type {
-  border-block-start: 1px solid var(--site-line);
-}
-.guide-disclosure > summary::-webkit-details-marker {
-  display: none;
-}
-.guide-disclosure > summary::after {
-  content: "";
-  flex: 0 0 7px;
-  block-size: 7px;
-  margin-inline-end: 3px;
-  border: solid var(--site-cyan-dark);
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
-}
-.guide-disclosure[open] > summary::after {
-  transform: rotate(225deg);
-}
-.guide-disclosure > summary:focus-visible {
-  outline: 2px solid var(--site-cyan-dark);
-  outline-offset: 2px;
-}
-.guide-disclosure-body {
-  min-width: 0;
-  padding-block: 2px 18px;
 }
 
 .download-android-note {
@@ -387,7 +377,6 @@
   max-width: 100%;
   height: auto;
   max-height: 460px;
-  aspect-ratio: 16 / 9;
   object-fit: contain;
   background: #f8fbfb;
 }

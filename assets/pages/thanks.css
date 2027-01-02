@@ -72,10 +72,6 @@
   .thanks-page .thanks-list-inner > .content-header {
     grid-column: 1 / -1;
   }
-  .thanks-page .thanks-category-nav {
-    position: sticky;
-    top: calc(var(--site-nav-height) + 22px);
-  }
   .thanks-page .thanks-group:first-child {
     margin-top: 0;
   }
@@ -95,14 +91,7 @@
 
 @media (max-width: 860px) {
   .thanks-page .thanks-category-nav {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 4px;
     margin-top: clamp(16px, 2.8vw, 28px);
-    padding: 16px;
-  }
-  .thanks-page .thanks-category-nav .toc-label {
-    grid-column: 1 / -1;
   }
 }
 

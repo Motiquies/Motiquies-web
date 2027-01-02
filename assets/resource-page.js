@@ -159,8 +159,18 @@ document.querySelectorAll("nav.toc").forEach((nav) => {
 
   const setCurrent = (hash) => {
     for (const link of links) {
-      if (link.hash === hash) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
+      if (link.hash !== hash) {
+        link.removeAttribute("aria-current");
+        continue;
+      }
+      link.setAttribute("aria-current", "location");
+      // Only reveal the selected entry inside a short, sticky sidebar.
+      // Never move the article or interrupt a keyboard user reading the index.
+      if (nav.scrollHeight <= nav.clientHeight || nav.contains(document.activeElement)) continue;
+      const bounds = nav.getBoundingClientRect();
+      const item = link.getBoundingClientRect();
+      if (item.top < bounds.top) nav.scrollTop -= bounds.top - item.top + 8;
+      if (item.bottom > bounds.bottom) nav.scrollTop += item.bottom - bounds.bottom + 8;
     }
   };
 
